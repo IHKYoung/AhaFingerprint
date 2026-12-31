@@ -1,0 +1,15 @@
+{
+  "id": "core-v1",
+  "bank": "1.1",
+  "variant": "A",
+  "ids": ["N01", "P01", "G01", "P02", "W05", "P03", "S01", "P04"],
+  "languages": ["zh-Hans", "en"],
+  "reference_rounds": [1, 2],
+  "test_round": 3,
+  "unit": "qid,language,variant",
+  "normalization": "first: NFKC, casefold, collapse whitespace, strip final punctuation",
+  "score": "equal-weight mean histogram intersection, complete common panel only",
+  "ranking": "unique maximum, shared maximum counts as tie, no match if all zero",
+  "codex_effort": "max",
+  "requested_codex_models": ["gpt-6.3-astra","gpt-6.2-astra","gpt-6.2-sol","gpt-6.1-terra","gpt-6.1-sol","gpt-6-astra","gpt-6-sol","gpt-6-luna","gpt-5.6-luna"]
+}

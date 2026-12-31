@@ -1,5 +1,5 @@
 PRAGMA foreign_keys = ON;
-PRAGMA user_version = 1;
+PRAGMA user_version = 2;
 CREATE TABLE questions (
     qid TEXT PRIMARY KEY NOT NULL,
     topic TEXT NOT NULL,
@@ -43,7 +43,7 @@ CREATE TABLE observations (
     raw TEXT NOT NULL,
     first TEXT NOT NULL,
     concept TEXT NOT NULL,
-    status TEXT NOT NULL CHECK(status IN ('single','multiple','invalid','error')),
+    status TEXT NOT NULL CHECK(status IN ('single','multiple','invalid','error','raw_only')),
     PRIMARY KEY(run_id,round,qid,lang),
     FOREIGN KEY(run_id,variant) REFERENCES runs(id,variant),
     FOREIGN KEY(qid,variant,lang) REFERENCES prompts,
@@ -86,5 +86,5 @@ CREATE VIEW coverage AS
     SELECT run_id,qid,lang,variant,count(*) AS attempts,
            sum(status IN ('single','multiple')) AS valid,
            sum(status='multiple') AS multiple,sum(status='invalid') AS invalid,
-           sum(status='error') AS errors
+           sum(status='error') AS errors, sum(status='raw_only') AS unscored
     FROM observations GROUP BY run_id,qid,lang,variant;

@@ -76,6 +76,9 @@ def review(path):
         exact(row, [*ROW, 'prompt'])
         if row['status'] != 'pending':
             continue
+        if header['note']=='survey-v1':
+            row['status'] = 'raw_only'
+            continue
         print(f"\n第 {row['round']} 轮 · {row['qid']} · {row['lang']}　{row['prompt']}\n{row['raw']!r}")
         choices = {'': 'single', 'm': 'multiple', 'i': 'invalid'}
         while (choice := input('回车单答 / m 多答 / i 无效　').strip()) not in choices:
@@ -119,7 +122,11 @@ def insert_run(db, path):
         require(key in cells and 1<=r['round']<=h['repeats'], f'第 {n} 条超出批次计划')
         require(r['prompt']==prompts[key], f'第 {n} 条题面与题库不一致')
         require(datetime.fromisoformat(r['at'].replace('Z','+00:00')).tzinfo is not None, '缺少时区')
-        require(r['status'] in ('single','multiple','invalid','error'), f'第 {n} 条尚未核对首答')
+        if h['note']=='survey-v1':
+            require(r['status']=='raw_only' and r['raw'].strip() and h['repeats']==1,
+                    '全题库单次采集须有原文且不计票')
+        else:
+            require(r['status'] in ('single','multiple','invalid','error'), f'第 {n} 条尚未核对首答')
         if r['status'] in ('single','multiple'):
             require(r['first'].strip() and r['first'].strip()==r['first']
                     and r['first'] in r['raw'], f'第 {n} 条首答须从原文摘取')

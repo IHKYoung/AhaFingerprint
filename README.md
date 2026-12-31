@@ -1,4 +1,8 @@
-# AhaFingerprint · 模型指纹库
+# AhaFingerprint · 多语言模型指纹库
+
+**[实验与比较方法](METHOD.md)　·　[固定测试设计](bench/core-v1.json)　·　[原始回答](records/first)　·　[题库](bank)**
+
+Multilingual LLM behavioral fingerprinting. Compare independent first answers across languages, prompt variants and model labels. Includes raw observations, a reproducible SQLite build and an offline viewer. Model labels describe requests. They do not authenticate a backend.
 
 同一个模型，换种语言问，还会想起同一座城市吗？
 
@@ -53,6 +57,19 @@ open local/index.html
 问得更宽时，英文的 “Say a number.” 三轮依次得到 42、7、37。上述复测属于事后选题，单一模型、少量样本只能描述本次现象。要评估能否区分模型，还要预先固定题组和轮数，在不同模型上保留未参与选题的独立批次。
 
 此前使用 [Dubias](https://github.com/Ikaleio/dubias) 进行的长数字序列测试只保留[两轮摘要](records/external/dubias-20261231-1438.jsonl)，单独存入 `external_checks`。它的分数取决于当时的候选库，不参与首答计数。
+
+## 重复多模型实验
+
+先运行 `python3 -B panel.py` 查看请求数。加入 `--run` 会对设计中列出的 9 个标签发出至多 432 个请求，使用当前已登录 Codex 的额度。也可以用 `--models 标签一 标签二` 指定子集。每个标签一个文件，先保存在 `local/` 的批次子目录。持续失败的标签会提前停止。参考轮和测试轮的分法见[实验方法](METHOD.md)。
+
+本地对照使用苹果芯片和已安装的 MLX 模型，无需把回答发给外部服务。本次使用 Python 3.12、mlx-lm 0.32.2、mlx 0.33.0、transformers 5.27.1 和 `mlx-community/Qwen3.5-0.8B-OptiQ-4bit`。把下方 `SNAPSHOT` 指向已下载的同一版本目录。其他模型需要同时改 `--model` 和 `--revision`。
+
+```sh
+python3 -B mlx_panel.py "$SNAPSHOT" --revision c43b02896708f9dba8671b4b2b400c5501de5199 --run
+python3 -B mlx_panel.py "$SNAPSHOT" --revision c43b02896708f9dba8671b4b2b400c5501de5199 --survey --seed 14731 --run
+```
+
+第一条命令采集 48 条核心记录。第二条命令覆盖 360 个六语题面，各问一次，按 A、B、C 分批保留原文。复核这三份 `survey-v1` 文件时只标记为 `raw_only`，不计票。其他批次需要逐条标注。
 
 ## 添加另一个模型
 

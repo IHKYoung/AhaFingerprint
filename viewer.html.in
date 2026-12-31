@@ -101,7 +101,7 @@ const data=JSON.parse($('source').textContent)
 document.querySelector('.status').textContent+=' · '+data.samples.filter(s=>s.first).length+' 条首答'
 const language={'zh-Hans':'中文',en:'英语',ja:'日语',es:'西语',fr:'法语',de:'德语'}
 const el=(tag,cls='',text='')=>{const n=document.createElement(tag);n.className=cls;n.textContent=text;return n}
-const labels={single:'单答',multiple:'多答',error:'请求失败',invalid:'无有效答案'}
+const labels={single:'单答',multiple:'多答',error:'请求失败',invalid:'无有效答案',raw_only:'仅保留原文'}
 const titles=new Map(data.questions.map(q=>[q.qid,q.topic]))
 const pairOrder=data.pairs.flatMap(g=>[g.wide,g.narrow])
 const order=[...new Set([...pairOrder,...data.questions.map(q=>q.qid)])]
@@ -158,7 +158,11 @@ function cell(list,second){
   line.append(bar,el('strong','',answer),el('span','mono',n+'/'+total))
   wrap.append(line)
  }
- const invalid=list.filter(x=>x.status==='invalid').length, errors=list.length-total-invalid
+ const invalid=list.filter(x=>x.status==='invalid').length, errors=list.filter(x=>x.status==='error').length
+ for(const s of list.filter(x=>x.status==='raw_only')){
+  const text=s.raw.trim().replace(/\s+/g,' ')
+  wrap.append(el('span','small',Array.from(text).slice(0,40).join('')+(Array.from(text).length>40?'…':'')))
+ }
  if(invalid||errors)wrap.append(el('span','small','无效 '+invalid+' · 失败 '+errors))
  return wrap
 }
@@ -170,7 +174,8 @@ function draw(){
  $('detail').textContent=[r.provider,r.client,r.effort,'问法 '+r.variant,r.note].filter(Boolean).join(' · ')
  metric('metrics',new Set(items.map(s=>s.qid)).size,'题目')
  metric('metrics',r.repeats,'每题轮数')
- metric('metrics',items.filter(x=>x.first).length+'/'+items.length,'有效回答')
+ if(r.note==='survey-v1')metric('metrics',items.length,'原文 · 未计分')
+ else metric('metrics',items.filter(x=>x.first).length+'/'+items.length,'有效回答')
  const left=$('left').value,right=$('right').value
  const head=el('div','hd topic')
  head.append(el('span','','题目'),el('span','green',language[left]),el('span','rust',language[right]),el('span'))
@@ -207,7 +212,7 @@ for(const r of data.runs){
  const items=data.samples.filter(s=>s.run_id===r.id)
  const at=items.map(s=>s.at).sort()[0]
  const n=new Date(at).toLocaleString('zh-CN',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false})
- $('batch').add(new Option(n+'  ·  '+r.model+'  ·  '+items.length+' 条',r.id))
+ $('batch').add(new Option(n+'  ·  '+r.model+'  ·  '+r.variant+'  ·  '+items.length+' 条',r.id))
 }
 function pick(){
  const choices=[...new Set(data.samples.filter(x=>x.run_id===$('batch').value).map(x=>x.lang))]
@@ -216,8 +221,8 @@ function pick(){
  draw()
 }
 if(data.runs.length){
- const largest=data.runs.slice().sort((a,b)=>data.samples.filter(s=>s.run_id===b.id).length-data.samples.filter(s=>s.run_id===a.id).length)[0]
- $('batch').value=largest.id
+ const initial=data.runs.find(r=>r.note==='core-v1'&&r.client==='codex-exec')||data.runs.find(r=>r.note==='核心首测')||data.runs[0]
+ $('batch').value=initial.id
 }
 $('batch').onchange=pick
 for(const id of ['left','right','norm'])$(id).onchange=draw

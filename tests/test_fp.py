@@ -93,6 +93,17 @@ class FingerprintTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             fp.build(self.write([head, row]))
 
+    def test_survey_keeps_text_without_votes(self):
+        head, row = self.batch()
+        row.update(status='raw_only', first='')
+        with self.assertRaises(ValueError):
+            fp.build(self.write([head, row]))
+        head.update(note='survey-v1')
+        with closing(sqlite3.connect(':memory:')) as db:
+            fp.populate(db, [self.write([head, row])], [])
+            self.assertEqual(tuple(db.execute('SELECT valid,unscored FROM coverage').fetchone()), (0, 1))
+            self.assertEqual(db.execute('SELECT count(*) FROM distribution').fetchone()[0], 0)
+
     def test_idempotent_add_and_conflicting_batch(self):
         path = self.write(self.batch())
         self.assertEqual(fp.build(path), fp.build(path))
