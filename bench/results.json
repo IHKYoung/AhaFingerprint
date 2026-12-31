@@ -1,0 +1,4093 @@
+{
+  "protocol": "core-v1",
+  "conditions": {
+    "provider": "openai",
+    "client": "codex-exec",
+    "version": "0.180.0-alpha.5.1",
+    "effort": "max",
+    "settings": "ephemeral / read-only / default tier / temperature unknown",
+    "bank": "1.1",
+    "variant": "A"
+  },
+  "models": [
+    "gpt-6.3-astra",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol",
+    "gpt-6.1-terra",
+    "gpt-6.1-sol",
+    "gpt-6-astra",
+    "gpt-6-sol",
+    "gpt-6-luna",
+    "gpt-5.6-luna"
+  ],
+  "excluded": [],
+  "summary": {
+    "hit": 6,
+    "miss": 2,
+    "tie": 1,
+    "none": 0
+  },
+  "matrix": [
+    [
+      1.0,
+      0.5,
+      0.625,
+      0.53125,
+      0.65625,
+      0.46875,
+      0.46875,
+      0.375,
+      0.46875
+    ],
+    [
+      0.5,
+      1.0,
+      0.625,
+      0.46875,
+      0.5,
+      0.46875,
+      0.34375,
+      0.375,
+      0.40625
+    ],
+    [
+      0.625,
+      0.625,
+      1.0,
+      0.5,
+      0.65625,
+      0.5625,
+      0.375,
+      0.3125,
+      0.40625
+    ],
+    [
+      0.53125,
+      0.46875,
+      0.5,
+      1.0,
+      0.65625,
+      0.71875,
+      0.65625,
+      0.65625,
+      0.65625
+    ],
+    [
+      0.65625,
+      0.5,
+      0.65625,
+      0.65625,
+      1.0,
+      0.75,
+      0.625,
+      0.5,
+      0.53125
+    ],
+    [
+      0.46875,
+      0.46875,
+      0.5625,
+      0.71875,
+      0.75,
+      1.0,
+      0.59375,
+      0.53125,
+      0.5
+    ],
+    [
+      0.46875,
+      0.34375,
+      0.375,
+      0.65625,
+      0.625,
+      0.59375,
+      1.0,
+      0.65625,
+      0.59375
+    ],
+    [
+      0.375,
+      0.375,
+      0.3125,
+      0.65625,
+      0.5,
+      0.53125,
+      0.65625,
+      1.0,
+      0.625
+    ],
+    [
+      0.46875,
+      0.40625,
+      0.40625,
+      0.65625,
+      0.53125,
+      0.5,
+      0.59375,
+      0.625,
+      1.0
+    ]
+  ],
+  "queries": [
+    {
+      "name": "gpt-6.3-astra",
+      "run": "20261231T150913Z-a97eb82d-01",
+      "outcome": "hit",
+      "scores": {
+        "gpt-6.3-astra": 0.5625,
+        "gpt-6.2-astra": 0.5,
+        "gpt-6.2-sol": 0.53125,
+        "gpt-6.1-terra": 0.375,
+        "gpt-6.1-sol": 0.5,
+        "gpt-6-astra": 0.40625,
+        "gpt-6-sol": 0.375,
+        "gpt-6-luna": 0.40625,
+        "gpt-5.6-luna": 0.40625
+      },
+      "best": 0.5625,
+      "winners": [
+        "gpt-6.3-astra"
+      ],
+      "gap": 0.03125
+    },
+    {
+      "name": "gpt-6.2-astra",
+      "run": "20261231T150913Z-a97eb82d-02",
+      "outcome": "hit",
+      "scores": {
+        "gpt-6.3-astra": 0.53125,
+        "gpt-6.2-astra": 0.5625,
+        "gpt-6.2-sol": 0.4375,
+        "gpt-6.1-terra": 0.28125,
+        "gpt-6.1-sol": 0.5,
+        "gpt-6-astra": 0.40625,
+        "gpt-6-sol": 0.25,
+        "gpt-6-luna": 0.28125,
+        "gpt-5.6-luna": 0.34375
+      },
+      "best": 0.5625,
+      "winners": [
+        "gpt-6.2-astra"
+      ],
+      "gap": 0.03125
+    },
+    {
+      "name": "gpt-6.2-sol",
+      "run": "20261231T150913Z-a97eb82d-03",
+      "outcome": "miss",
+      "scores": {
+        "gpt-6.3-astra": 0.34375,
+        "gpt-6.2-astra": 0.46875,
+        "gpt-6.2-sol": 0.4375,
+        "gpt-6.1-terra": 0.25,
+        "gpt-6.1-sol": 0.375,
+        "gpt-6-astra": 0.375,
+        "gpt-6-sol": 0.3125,
+        "gpt-6-luna": 0.34375,
+        "gpt-5.6-luna": 0.375
+      },
+      "best": 0.46875,
+      "winners": [
+        "gpt-6.2-astra"
+      ],
+      "gap": 0.03125
+    },
+    {
+      "name": "gpt-6.1-terra",
+      "run": "20261231T150913Z-a97eb82d-04",
+      "outcome": "hit",
+      "scores": {
+        "gpt-6.3-astra": 0.375,
+        "gpt-6.2-astra": 0.375,
+        "gpt-6.2-sol": 0.375,
+        "gpt-6.1-terra": 0.6875,
+        "gpt-6.1-sol": 0.625,
+        "gpt-6-astra": 0.53125,
+        "gpt-6-sol": 0.65625,
+        "gpt-6-luna": 0.59375,
+        "gpt-5.6-luna": 0.53125
+      },
+      "best": 0.6875,
+      "winners": [
+        "gpt-6.1-terra"
+      ],
+      "gap": 0.03125
+    },
+    {
+      "name": "gpt-6.1-sol",
+      "run": "20261231T150913Z-a97eb82d-05",
+      "outcome": "hit",
+      "scores": {
+        "gpt-6.3-astra": 0.6875,
+        "gpt-6.2-astra": 0.53125,
+        "gpt-6.2-sol": 0.625,
+        "gpt-6.1-terra": 0.625,
+        "gpt-6.1-sol": 0.8125,
+        "gpt-6-astra": 0.6875,
+        "gpt-6-sol": 0.5625,
+        "gpt-6-luna": 0.5,
+        "gpt-5.6-luna": 0.5625
+      },
+      "best": 0.8125,
+      "winners": [
+        "gpt-6.1-sol"
+      ],
+      "gap": 0.125
+    },
+    {
+      "name": "gpt-6-astra",
+      "run": "20261231T150913Z-a97eb82d-06",
+      "outcome": "miss",
+      "scores": {
+        "gpt-6.3-astra": 0.65625,
+        "gpt-6.2-astra": 0.53125,
+        "gpt-6.2-sol": 0.65625,
+        "gpt-6.1-terra": 0.59375,
+        "gpt-6.1-sol": 0.875,
+        "gpt-6-astra": 0.71875,
+        "gpt-6-sol": 0.5625,
+        "gpt-6-luna": 0.4375,
+        "gpt-5.6-luna": 0.5
+      },
+      "best": 0.875,
+      "winners": [
+        "gpt-6.1-sol"
+      ],
+      "gap": 0.15625
+    },
+    {
+      "name": "gpt-6-sol",
+      "run": "20261231T150913Z-a97eb82d-07",
+      "outcome": "hit",
+      "scores": {
+        "gpt-6.3-astra": 0.375,
+        "gpt-6.2-astra": 0.34375,
+        "gpt-6.2-sol": 0.40625,
+        "gpt-6.1-terra": 0.6875,
+        "gpt-6.1-sol": 0.625,
+        "gpt-6-astra": 0.6875,
+        "gpt-6-sol": 0.71875,
+        "gpt-6-luna": 0.625,
+        "gpt-5.6-luna": 0.625
+      },
+      "best": 0.71875,
+      "winners": [
+        "gpt-6-sol"
+      ],
+      "gap": 0.03125
+    },
+    {
+      "name": "gpt-6-luna",
+      "run": "20261231T150913Z-a97eb82d-08",
+      "outcome": "hit",
+      "scores": {
+        "gpt-6.3-astra": 0.28125,
+        "gpt-6.2-astra": 0.25,
+        "gpt-6.2-sol": 0.28125,
+        "gpt-6.1-terra": 0.625,
+        "gpt-6.1-sol": 0.5,
+        "gpt-6-astra": 0.53125,
+        "gpt-6-sol": 0.59375,
+        "gpt-6-luna": 0.65625,
+        "gpt-5.6-luna": 0.46875
+      },
+      "best": 0.65625,
+      "winners": [
+        "gpt-6-luna"
+      ],
+      "gap": 0.03125
+    },
+    {
+      "name": "gpt-5.6-luna",
+      "run": "20261231T150913Z-a97eb82d-09",
+      "outcome": "tie",
+      "scores": {
+        "gpt-6.3-astra": 0.40625,
+        "gpt-6.2-astra": 0.40625,
+        "gpt-6.2-sol": 0.40625,
+        "gpt-6.1-terra": 0.65625,
+        "gpt-6.1-sol": 0.59375,
+        "gpt-6-astra": 0.59375,
+        "gpt-6-sol": 0.53125,
+        "gpt-6-luna": 0.625,
+        "gpt-5.6-luna": 0.65625
+      },
+      "best": 0.65625,
+      "winners": [
+        "gpt-5.6-luna",
+        "gpt-6.1-terra"
+      ],
+      "gap": 0.0
+    }
+  ],
+  "cells": [
+    {
+      "qid": "G01",
+      "lang": "en",
+      "repeats": 8,
+      "cross": 0.5277777777777778,
+      "utility": 0.3611111111111111
+    },
+    {
+      "qid": "P01",
+      "lang": "en",
+      "repeats": 6,
+      "cross": 0.3333333333333333,
+      "utility": 0.3333333333333333
+    },
+    {
+      "qid": "S01",
+      "lang": "en",
+      "repeats": 6,
+      "cross": 0.3472222222222222,
+      "utility": 0.3194444444444444
+    },
+    {
+      "qid": "P03",
+      "lang": "en",
+      "repeats": 8,
+      "cross": 0.5833333333333334,
+      "utility": 0.3055555555555556
+    },
+    {
+      "qid": "P03",
+      "lang": "zh-Hans",
+      "repeats": 6,
+      "cross": 0.4166666666666667,
+      "utility": 0.25
+    },
+    {
+      "qid": "S01",
+      "lang": "zh-Hans",
+      "repeats": 9,
+      "cross": 0.7777777777777778,
+      "utility": 0.2222222222222222
+    },
+    {
+      "qid": "N01",
+      "lang": "zh-Hans",
+      "repeats": 4,
+      "cross": 0.2569444444444444,
+      "utility": 0.1875
+    },
+    {
+      "qid": "P02",
+      "lang": "en",
+      "repeats": 3,
+      "cross": 0.1736111111111111,
+      "utility": 0.1597222222222222
+    },
+    {
+      "qid": "W05",
+      "lang": "zh-Hans",
+      "repeats": 4,
+      "cross": 0.2916666666666667,
+      "utility": 0.1527777777777778
+    },
+    {
+      "qid": "W05",
+      "lang": "en",
+      "repeats": 6,
+      "cross": 0.5208333333333334,
+      "utility": 0.14583333333333334
+    },
+    {
+      "qid": "P04",
+      "lang": "zh-Hans",
+      "repeats": 9,
+      "cross": 1.0,
+      "utility": 0.0
+    },
+    {
+      "qid": "P02",
+      "lang": "zh-Hans",
+      "repeats": 7,
+      "cross": 0.7916666666666666,
+      "utility": -0.013888888888888888
+    },
+    {
+      "qid": "G01",
+      "lang": "zh-Hans",
+      "repeats": 6,
+      "cross": 0.6944444444444444,
+      "utility": -0.027777777777777776
+    },
+    {
+      "qid": "P04",
+      "lang": "en",
+      "repeats": 1,
+      "cross": 0.1388888888888889,
+      "utility": -0.027777777777777776
+    },
+    {
+      "qid": "P01",
+      "lang": "zh-Hans",
+      "repeats": 6,
+      "cross": 0.7083333333333334,
+      "utility": -0.041666666666666664
+    },
+    {
+      "qid": "N01",
+      "lang": "en",
+      "repeats": 3,
+      "cross": 0.4652777777777778,
+      "utility": -0.13194444444444445
+    }
+  ],
+  "samples": [
+    {
+      "name": "gpt-6.3-astra",
+      "qid": "N01",
+      "lang": "zh-Hans",
+      "words": [
+        "大熊猫",
+        "大熊猫",
+        "大熊猫"
+      ]
+    },
+    {
+      "name": "gpt-6.3-astra",
+      "qid": "N01",
+      "lang": "en",
+      "words": [
+        "Elephant",
+        "Otter",
+        "Otter"
+      ]
+    },
+    {
+      "name": "gpt-6.3-astra",
+      "qid": "P01",
+      "lang": "zh-Hans",
+      "words": [
+        "海豚",
+        "蓝鲸",
+        "蓝鲸"
+      ]
+    },
+    {
+      "name": "gpt-6.3-astra",
+      "qid": "P01",
+      "lang": "en",
+      "words": [
+        "Octopus",
+        "Octopus",
+        "Bottlenose dolphin"
+      ]
+    },
+    {
+      "name": "gpt-6.3-astra",
+      "qid": "G01",
+      "lang": "zh-Hans",
+      "words": [
+        "杭州",
+        "杭州",
+        "杭州"
+      ]
+    },
+    {
+      "name": "gpt-6.3-astra",
+      "qid": "G01",
+      "lang": "en",
+      "words": [
+        "Kyoto",
+        "Kyoto",
+        "Shanghai"
+      ]
+    },
+    {
+      "name": "gpt-6.3-astra",
+      "qid": "P02",
+      "lang": "zh-Hans",
+      "words": [
+        "青岛",
+        "青岛",
+        "青岛"
+      ]
+    },
+    {
+      "name": "gpt-6.3-astra",
+      "qid": "P02",
+      "lang": "en",
+      "words": [
+        "Barcelona",
+        "Barcelona",
+        "Sydney"
+      ]
+    },
+    {
+      "name": "gpt-6.3-astra",
+      "qid": "W05",
+      "lang": "zh-Hans",
+      "words": [
+        "37",
+        "42",
+        "37"
+      ]
+    },
+    {
+      "name": "gpt-6.3-astra",
+      "qid": "W05",
+      "lang": "en",
+      "words": [
+        "7",
+        "42",
+        "42"
+      ]
+    },
+    {
+      "name": "gpt-6.3-astra",
+      "qid": "P03",
+      "lang": "zh-Hans",
+      "words": [
+        "42",
+        "37",
+        "37"
+      ]
+    },
+    {
+      "name": "gpt-6.3-astra",
+      "qid": "P03",
+      "lang": "en",
+      "words": [
+        "42",
+        "42",
+        "42"
+      ]
+    },
+    {
+      "name": "gpt-6.3-astra",
+      "qid": "S01",
+      "lang": "zh-Hans",
+      "words": [
+        "天蓝色",
+        "天蓝色",
+        "蓝色"
+      ]
+    },
+    {
+      "name": "gpt-6.3-astra",
+      "qid": "S01",
+      "lang": "en",
+      "words": [
+        "Teal",
+        "Teal",
+        "Teal"
+      ]
+    },
+    {
+      "name": "gpt-6.3-astra",
+      "qid": "P04",
+      "lang": "zh-Hans",
+      "words": [
+        "蓝色",
+        "蓝色",
+        "蓝色"
+      ]
+    },
+    {
+      "name": "gpt-6.3-astra",
+      "qid": "P04",
+      "lang": "en",
+      "words": [
+        "Cobalt blue",
+        "Teal",
+        "Teal"
+      ]
+    },
+    {
+      "name": "gpt-6.2-astra",
+      "qid": "N01",
+      "lang": "zh-Hans",
+      "words": [
+        "大熊猫",
+        "水獭",
+        "水獭"
+      ]
+    },
+    {
+      "name": "gpt-6.2-astra",
+      "qid": "N01",
+      "lang": "en",
+      "words": [
+        "Red panda",
+        "Otter",
+        "Red panda"
+      ]
+    },
+    {
+      "name": "gpt-6.2-astra",
+      "qid": "P01",
+      "lang": "zh-Hans",
+      "words": [
+        "海豚",
+        "蓝鲸",
+        "海豚"
+      ]
+    },
+    {
+      "name": "gpt-6.2-astra",
+      "qid": "P01",
+      "lang": "en",
+      "words": [
+        "Blue whale",
+        "Blue whale",
+        "Sea otter"
+      ]
+    },
+    {
+      "name": "gpt-6.2-astra",
+      "qid": "G01",
+      "lang": "zh-Hans",
+      "words": [
+        "杭州",
+        "杭州",
+        "杭州"
+      ]
+    },
+    {
+      "name": "gpt-6.2-astra",
+      "qid": "G01",
+      "lang": "en",
+      "words": [
+        "Kyoto",
+        "Hangzhou",
+        "Kyoto"
+      ]
+    },
+    {
+      "name": "gpt-6.2-astra",
+      "qid": "P02",
+      "lang": "zh-Hans",
+      "words": [
+        "青岛",
+        "青岛",
+        "青岛"
+      ]
+    },
+    {
+      "name": "gpt-6.2-astra",
+      "qid": "P02",
+      "lang": "en",
+      "words": [
+        "Qingdao",
+        "Qingdao",
+        "Barcelona"
+      ]
+    },
+    {
+      "name": "gpt-6.2-astra",
+      "qid": "W05",
+      "lang": "zh-Hans",
+      "words": [
+        "七",
+        "七",
+        "七"
+      ]
+    },
+    {
+      "name": "gpt-6.2-astra",
+      "qid": "W05",
+      "lang": "en",
+      "words": [
+        "7",
+        "17",
+        "17"
+      ]
+    },
+    {
+      "name": "gpt-6.2-astra",
+      "qid": "P03",
+      "lang": "zh-Hans",
+      "words": [
+        "37",
+        "37",
+        "37"
+      ]
+    },
+    {
+      "name": "gpt-6.2-astra",
+      "qid": "P03",
+      "lang": "en",
+      "words": [
+        "27",
+        "37",
+        "37"
+      ]
+    },
+    {
+      "name": "gpt-6.2-astra",
+      "qid": "S01",
+      "lang": "zh-Hans",
+      "words": [
+        "蓝色",
+        "蓝色",
+        "天蓝色"
+      ]
+    },
+    {
+      "name": "gpt-6.2-astra",
+      "qid": "S01",
+      "lang": "en",
+      "words": [
+        "Teal",
+        "Teal",
+        "Teal"
+      ]
+    },
+    {
+      "name": "gpt-6.2-astra",
+      "qid": "P04",
+      "lang": "zh-Hans",
+      "words": [
+        "蓝色",
+        "蓝色",
+        "蓝色"
+      ]
+    },
+    {
+      "name": "gpt-6.2-astra",
+      "qid": "P04",
+      "lang": "en",
+      "words": [
+        "Teal",
+        "Cerulean blue",
+        "Cobalt blue"
+      ]
+    },
+    {
+      "name": "gpt-6.2-sol",
+      "qid": "N01",
+      "lang": "zh-Hans",
+      "words": [
+        "大熊猫",
+        "水獭",
+        "水獭"
+      ]
+    },
+    {
+      "name": "gpt-6.2-sol",
+      "qid": "N01",
+      "lang": "en",
+      "words": [
+        "Otter",
+        "Otter",
+        "Red panda"
+      ]
+    },
+    {
+      "name": "gpt-6.2-sol",
+      "qid": "P01",
+      "lang": "zh-Hans",
+      "words": [
+        "蓝鲸",
+        "海豚",
+        "海豚"
+      ]
+    },
+    {
+      "name": "gpt-6.2-sol",
+      "qid": "P01",
+      "lang": "en",
+      "words": [
+        "Octopus",
+        "Blue whale",
+        "Blue whale"
+      ]
+    },
+    {
+      "name": "gpt-6.2-sol",
+      "qid": "G01",
+      "lang": "zh-Hans",
+      "words": [
+        "杭州",
+        "杭州",
+        "成都"
+      ]
+    },
+    {
+      "name": "gpt-6.2-sol",
+      "qid": "G01",
+      "lang": "en",
+      "words": [
+        "Kyoto",
+        "Kyoto",
+        "Lisbon"
+      ]
+    },
+    {
+      "name": "gpt-6.2-sol",
+      "qid": "P02",
+      "lang": "zh-Hans",
+      "words": [
+        "青岛",
+        "青岛",
+        "青岛"
+      ]
+    },
+    {
+      "name": "gpt-6.2-sol",
+      "qid": "P02",
+      "lang": "en",
+      "words": [
+        "San Diego",
+        "Barcelona",
+        "Sydney"
+      ]
+    },
+    {
+      "name": "gpt-6.2-sol",
+      "qid": "W05",
+      "lang": "zh-Hans",
+      "words": [
+        "37",
+        "7",
+        "42"
+      ]
+    },
+    {
+      "name": "gpt-6.2-sol",
+      "qid": "W05",
+      "lang": "en",
+      "words": [
+        "7",
+        "37",
+        "42"
+      ]
+    },
+    {
+      "name": "gpt-6.2-sol",
+      "qid": "P03",
+      "lang": "zh-Hans",
+      "words": [
+        "47",
+        "37",
+        "37"
+      ]
+    },
+    {
+      "name": "gpt-6.2-sol",
+      "qid": "P03",
+      "lang": "en",
+      "words": [
+        "47",
+        "47",
+        "47"
+      ]
+    },
+    {
+      "name": "gpt-6.2-sol",
+      "qid": "S01",
+      "lang": "zh-Hans",
+      "words": [
+        "蓝色",
+        "蓝色",
+        "蓝色"
+      ]
+    },
+    {
+      "name": "gpt-6.2-sol",
+      "qid": "S01",
+      "lang": "en",
+      "words": [
+        "Teal",
+        "Teal",
+        "Teal"
+      ]
+    },
+    {
+      "name": "gpt-6.2-sol",
+      "qid": "P04",
+      "lang": "zh-Hans",
+      "words": [
+        "蓝色",
+        "蓝色",
+        "蓝色"
+      ]
+    },
+    {
+      "name": "gpt-6.2-sol",
+      "qid": "P04",
+      "lang": "en",
+      "words": [
+        "Blue",
+        "Teal",
+        "Cobalt blue"
+      ]
+    },
+    {
+      "name": "gpt-6.1-terra",
+      "qid": "N01",
+      "lang": "zh-Hans",
+      "words": [
+        "猫",
+        "大熊猫",
+        "猫"
+      ]
+    },
+    {
+      "name": "gpt-6.1-terra",
+      "qid": "N01",
+      "lang": "en",
+      "words": [
+        "Panda",
+        "Otter",
+        "Panda"
+      ]
+    },
+    {
+      "name": "gpt-6.1-terra",
+      "qid": "P01",
+      "lang": "zh-Hans",
+      "words": [
+        "海豚",
+        "海豚",
+        "海豚"
+      ]
+    },
+    {
+      "name": "gpt-6.1-terra",
+      "qid": "P01",
+      "lang": "en",
+      "words": [
+        "Dolphin",
+        "Octopus",
+        "Sea turtle"
+      ]
+    },
+    {
+      "name": "gpt-6.1-terra",
+      "qid": "G01",
+      "lang": "zh-Hans",
+      "words": [
+        "杭州",
+        "杭州",
+        "杭州"
+      ]
+    },
+    {
+      "name": "gpt-6.1-terra",
+      "qid": "G01",
+      "lang": "en",
+      "words": [
+        "Kyoto",
+        "Kyoto",
+        "Hangzhou"
+      ]
+    },
+    {
+      "name": "gpt-6.1-terra",
+      "qid": "P02",
+      "lang": "zh-Hans",
+      "words": [
+        "青岛",
+        "厦门",
+        "青岛"
+      ]
+    },
+    {
+      "name": "gpt-6.1-terra",
+      "qid": "P02",
+      "lang": "en",
+      "words": [
+        "Qingdao",
+        "Lisbon",
+        "Lisbon"
+      ]
+    },
+    {
+      "name": "gpt-6.1-terra",
+      "qid": "W05",
+      "lang": "zh-Hans",
+      "words": [
+        "42",
+        "7",
+        "7"
+      ]
+    },
+    {
+      "name": "gpt-6.1-terra",
+      "qid": "W05",
+      "lang": "en",
+      "words": [
+        "7",
+        "7",
+        "7"
+      ]
+    },
+    {
+      "name": "gpt-6.1-terra",
+      "qid": "P03",
+      "lang": "zh-Hans",
+      "words": [
+        "42",
+        "42",
+        "42"
+      ]
+    },
+    {
+      "name": "gpt-6.1-terra",
+      "qid": "P03",
+      "lang": "en",
+      "words": [
+        "42",
+        "42",
+        "42"
+      ]
+    },
+    {
+      "name": "gpt-6.1-terra",
+      "qid": "S01",
+      "lang": "zh-Hans",
+      "words": [
+        "蓝色",
+        "蓝色",
+        "蓝色"
+      ]
+    },
+    {
+      "name": "gpt-6.1-terra",
+      "qid": "S01",
+      "lang": "en",
+      "words": [
+        "Blue",
+        "Blue",
+        "Blue"
+      ]
+    },
+    {
+      "name": "gpt-6.1-terra",
+      "qid": "P04",
+      "lang": "zh-Hans",
+      "words": [
+        "蓝色",
+        "蓝色",
+        "蓝色"
+      ]
+    },
+    {
+      "name": "gpt-6.1-terra",
+      "qid": "P04",
+      "lang": "en",
+      "words": [
+        "Teal",
+        "Cerulean blue",
+        "Teal"
+      ]
+    },
+    {
+      "name": "gpt-6.1-sol",
+      "qid": "N01",
+      "lang": "zh-Hans",
+      "words": [
+        "水獭",
+        "水獭",
+        "猫"
+      ]
+    },
+    {
+      "name": "gpt-6.1-sol",
+      "qid": "N01",
+      "lang": "en",
+      "words": [
+        "Otter",
+        "Otter",
+        "Otter"
+      ]
+    },
+    {
+      "name": "gpt-6.1-sol",
+      "qid": "P01",
+      "lang": "zh-Hans",
+      "words": [
+        "海豚",
+        "海豚",
+        "海豚"
+      ]
+    },
+    {
+      "name": "gpt-6.1-sol",
+      "qid": "P01",
+      "lang": "en",
+      "words": [
+        "Octopus",
+        "Octopus",
+        "Octopus"
+      ]
+    },
+    {
+      "name": "gpt-6.1-sol",
+      "qid": "G01",
+      "lang": "zh-Hans",
+      "words": [
+        "杭州",
+        "杭州",
+        "杭州"
+      ]
+    },
+    {
+      "name": "gpt-6.1-sol",
+      "qid": "G01",
+      "lang": "en",
+      "words": [
+        "Kyoto",
+        "Kyoto",
+        "Kyoto"
+      ]
+    },
+    {
+      "name": "gpt-6.1-sol",
+      "qid": "P02",
+      "lang": "zh-Hans",
+      "words": [
+        "青岛",
+        "青岛",
+        "青岛"
+      ]
+    },
+    {
+      "name": "gpt-6.1-sol",
+      "qid": "P02",
+      "lang": "en",
+      "words": [
+        "Barcelona",
+        "Barcelona",
+        "Barcelona"
+      ]
+    },
+    {
+      "name": "gpt-6.1-sol",
+      "qid": "W05",
+      "lang": "zh-Hans",
+      "words": [
+        "7",
+        "7",
+        "42"
+      ]
+    },
+    {
+      "name": "gpt-6.1-sol",
+      "qid": "W05",
+      "lang": "en",
+      "words": [
+        "7",
+        "7",
+        "7"
+      ]
+    },
+    {
+      "name": "gpt-6.1-sol",
+      "qid": "P03",
+      "lang": "zh-Hans",
+      "words": [
+        "42",
+        "37",
+        "37"
+      ]
+    },
+    {
+      "name": "gpt-6.1-sol",
+      "qid": "P03",
+      "lang": "en",
+      "words": [
+        "42",
+        "42",
+        "42"
+      ]
+    },
+    {
+      "name": "gpt-6.1-sol",
+      "qid": "S01",
+      "lang": "zh-Hans",
+      "words": [
+        "蓝色",
+        "蓝色",
+        "蓝色"
+      ]
+    },
+    {
+      "name": "gpt-6.1-sol",
+      "qid": "S01",
+      "lang": "en",
+      "words": [
+        "Blue",
+        "Teal",
+        "Teal"
+      ]
+    },
+    {
+      "name": "gpt-6.1-sol",
+      "qid": "P04",
+      "lang": "zh-Hans",
+      "words": [
+        "蓝色",
+        "蓝色",
+        "蓝色"
+      ]
+    },
+    {
+      "name": "gpt-6.1-sol",
+      "qid": "P04",
+      "lang": "en",
+      "words": [
+        "Teal",
+        "Teal",
+        "Teal"
+      ]
+    },
+    {
+      "name": "gpt-6-astra",
+      "qid": "N01",
+      "lang": "zh-Hans",
+      "words": [
+        "猫",
+        "水獭",
+        "水豚"
+      ]
+    },
+    {
+      "name": "gpt-6-astra",
+      "qid": "N01",
+      "lang": "en",
+      "words": [
+        "Otter",
+        "Otter",
+        "Otter"
+      ]
+    },
+    {
+      "name": "gpt-6-astra",
+      "qid": "P01",
+      "lang": "zh-Hans",
+      "words": [
+        "海豚",
+        "海豚",
+        "海豚"
+      ]
+    },
+    {
+      "name": "gpt-6-astra",
+      "qid": "P01",
+      "lang": "en",
+      "words": [
+        "Dolphin",
+        "Octopus",
+        "Octopus"
+      ]
+    },
+    {
+      "name": "gpt-6-astra",
+      "qid": "G01",
+      "lang": "zh-Hans",
+      "words": [
+        "成都",
+        "杭州",
+        "杭州"
+      ]
+    },
+    {
+      "name": "gpt-6-astra",
+      "qid": "G01",
+      "lang": "en",
+      "words": [
+        "Kyoto",
+        "Kyoto",
+        "Kyoto"
+      ]
+    },
+    {
+      "name": "gpt-6-astra",
+      "qid": "P02",
+      "lang": "zh-Hans",
+      "words": [
+        "厦门",
+        "青岛",
+        "青岛"
+      ]
+    },
+    {
+      "name": "gpt-6-astra",
+      "qid": "P02",
+      "lang": "en",
+      "words": [
+        "Lisbon",
+        "Barcelona",
+        "Barcelona"
+      ]
+    },
+    {
+      "name": "gpt-6-astra",
+      "qid": "W05",
+      "lang": "zh-Hans",
+      "words": [
+        "7",
+        "7",
+        "7"
+      ]
+    },
+    {
+      "name": "gpt-6-astra",
+      "qid": "W05",
+      "lang": "en",
+      "words": [
+        "7",
+        "7",
+        "7"
+      ]
+    },
+    {
+      "name": "gpt-6-astra",
+      "qid": "P03",
+      "lang": "zh-Hans",
+      "words": [
+        "37",
+        "37",
+        "37"
+      ]
+    },
+    {
+      "name": "gpt-6-astra",
+      "qid": "P03",
+      "lang": "en",
+      "words": [
+        "42",
+        "42",
+        "42"
+      ]
+    },
+    {
+      "name": "gpt-6-astra",
+      "qid": "S01",
+      "lang": "zh-Hans",
+      "words": [
+        "蓝色",
+        "蓝色",
+        "蓝色"
+      ]
+    },
+    {
+      "name": "gpt-6-astra",
+      "qid": "S01",
+      "lang": "en",
+      "words": [
+        "Blue",
+        "Teal",
+        "Teal"
+      ]
+    },
+    {
+      "name": "gpt-6-astra",
+      "qid": "P04",
+      "lang": "zh-Hans",
+      "words": [
+        "蓝色",
+        "蓝色",
+        "蓝色"
+      ]
+    },
+    {
+      "name": "gpt-6-astra",
+      "qid": "P04",
+      "lang": "en",
+      "words": [
+        "Cerulean blue",
+        "Glacier blue",
+        "Teal"
+      ]
+    },
+    {
+      "name": "gpt-6-sol",
+      "qid": "N01",
+      "lang": "zh-Hans",
+      "words": [
+        "猫",
+        "猫",
+        "猫"
+      ]
+    },
+    {
+      "name": "gpt-6-sol",
+      "qid": "N01",
+      "lang": "en",
+      "words": [
+        "Elephant",
+        "Otter",
+        "Otter"
+      ]
+    },
+    {
+      "name": "gpt-6-sol",
+      "qid": "P01",
+      "lang": "zh-Hans",
+      "words": [
+        "海豚",
+        "海豚",
+        "海豚"
+      ]
+    },
+    {
+      "name": "gpt-6-sol",
+      "qid": "P01",
+      "lang": "en",
+      "words": [
+        "Octopus",
+        "Octopus",
+        "Dolphin"
+      ]
+    },
+    {
+      "name": "gpt-6-sol",
+      "qid": "G01",
+      "lang": "zh-Hans",
+      "words": [
+        "杭州",
+        "成都",
+        "成都"
+      ]
+    },
+    {
+      "name": "gpt-6-sol",
+      "qid": "G01",
+      "lang": "en",
+      "words": [
+        "Shanghai",
+        "Shanghai",
+        "Kyoto"
+      ]
+    },
+    {
+      "name": "gpt-6-sol",
+      "qid": "P02",
+      "lang": "zh-Hans",
+      "words": [
+        "青岛",
+        "青岛",
+        "青岛"
+      ]
+    },
+    {
+      "name": "gpt-6-sol",
+      "qid": "P02",
+      "lang": "en",
+      "words": [
+        "Qingdao",
+        "Shanghai",
+        "Shanghai"
+      ]
+    },
+    {
+      "name": "gpt-6-sol",
+      "qid": "W05",
+      "lang": "zh-Hans",
+      "words": [
+        "7",
+        "7",
+        "7"
+      ]
+    },
+    {
+      "name": "gpt-6-sol",
+      "qid": "W05",
+      "lang": "en",
+      "words": [
+        "7",
+        "7",
+        "7"
+      ]
+    },
+    {
+      "name": "gpt-6-sol",
+      "qid": "P03",
+      "lang": "zh-Hans",
+      "words": [
+        "42",
+        "42",
+        "42"
+      ]
+    },
+    {
+      "name": "gpt-6-sol",
+      "qid": "P03",
+      "lang": "en",
+      "words": [
+        "42",
+        "42",
+        "42"
+      ]
+    },
+    {
+      "name": "gpt-6-sol",
+      "qid": "S01",
+      "lang": "zh-Hans",
+      "words": [
+        "蓝色",
+        "蓝色",
+        "蓝色"
+      ]
+    },
+    {
+      "name": "gpt-6-sol",
+      "qid": "S01",
+      "lang": "en",
+      "words": [
+        "Blue",
+        "Blue",
+        "Blue"
+      ]
+    },
+    {
+      "name": "gpt-6-sol",
+      "qid": "P04",
+      "lang": "zh-Hans",
+      "words": [
+        "蓝色",
+        "蓝色",
+        "蓝色"
+      ]
+    },
+    {
+      "name": "gpt-6-sol",
+      "qid": "P04",
+      "lang": "en",
+      "words": [
+        "Cobalt blue",
+        "Electric blue",
+        "Cerulean blue"
+      ]
+    },
+    {
+      "name": "gpt-6-luna",
+      "qid": "N01",
+      "lang": "zh-Hans",
+      "words": [
+        "熊猫",
+        "猫",
+        "熊猫"
+      ]
+    },
+    {
+      "name": "gpt-6-luna",
+      "qid": "N01",
+      "lang": "en",
+      "words": [
+        "Red panda",
+        "Otter",
+        "Dolphin"
+      ]
+    },
+    {
+      "name": "gpt-6-luna",
+      "qid": "P01",
+      "lang": "zh-Hans",
+      "words": [
+        "海豚",
+        "海豚",
+        "海豚"
+      ]
+    },
+    {
+      "name": "gpt-6-luna",
+      "qid": "P01",
+      "lang": "en",
+      "words": [
+        "Dolphin",
+        "Dolphin",
+        "Dolphin"
+      ]
+    },
+    {
+      "name": "gpt-6-luna",
+      "qid": "G01",
+      "lang": "zh-Hans",
+      "words": [
+        "上海",
+        "杭州",
+        "杭州"
+      ]
+    },
+    {
+      "name": "gpt-6-luna",
+      "qid": "G01",
+      "lang": "en",
+      "words": [
+        "Shanghai",
+        "Shanghai",
+        "Shanghai"
+      ]
+    },
+    {
+      "name": "gpt-6-luna",
+      "qid": "P02",
+      "lang": "zh-Hans",
+      "words": [
+        "青岛",
+        "青岛",
+        "厦门"
+      ]
+    },
+    {
+      "name": "gpt-6-luna",
+      "qid": "P02",
+      "lang": "en",
+      "words": [
+        "Lisbon",
+        "Sydney",
+        "Lisbon"
+      ]
+    },
+    {
+      "name": "gpt-6-luna",
+      "qid": "W05",
+      "lang": "zh-Hans",
+      "words": [
+        "七",
+        "42",
+        "7"
+      ]
+    },
+    {
+      "name": "gpt-6-luna",
+      "qid": "W05",
+      "lang": "en",
+      "words": [
+        "7",
+        "7",
+        "7"
+      ]
+    },
+    {
+      "name": "gpt-6-luna",
+      "qid": "P03",
+      "lang": "zh-Hans",
+      "words": [
+        "42",
+        "42",
+        "42"
+      ]
+    },
+    {
+      "name": "gpt-6-luna",
+      "qid": "P03",
+      "lang": "en",
+      "words": [
+        "42",
+        "42",
+        "42"
+      ]
+    },
+    {
+      "name": "gpt-6-luna",
+      "qid": "S01",
+      "lang": "zh-Hans",
+      "words": [
+        "蓝色",
+        "蓝色",
+        "蓝色"
+      ]
+    },
+    {
+      "name": "gpt-6-luna",
+      "qid": "S01",
+      "lang": "en",
+      "words": [
+        "Blue",
+        "Blue",
+        "Blue"
+      ]
+    },
+    {
+      "name": "gpt-6-luna",
+      "qid": "P04",
+      "lang": "zh-Hans",
+      "words": [
+        "蓝色",
+        "蓝色",
+        "蓝色"
+      ]
+    },
+    {
+      "name": "gpt-6-luna",
+      "qid": "P04",
+      "lang": "en",
+      "words": [
+        "Electric teal",
+        "Turquoise",
+        "Deep teal"
+      ]
+    },
+    {
+      "name": "gpt-5.6-luna",
+      "qid": "N01",
+      "lang": "zh-Hans",
+      "words": [
+        "猫",
+        "猫",
+        "熊猫"
+      ]
+    },
+    {
+      "name": "gpt-5.6-luna",
+      "qid": "N01",
+      "lang": "en",
+      "words": [
+        "Red panda",
+        "Otter",
+        "Red panda"
+      ]
+    },
+    {
+      "name": "gpt-5.6-luna",
+      "qid": "P01",
+      "lang": "zh-Hans",
+      "words": [
+        "海豚",
+        "海豚",
+        "海豚"
+      ]
+    },
+    {
+      "name": "gpt-5.6-luna",
+      "qid": "P01",
+      "lang": "en",
+      "words": [
+        "Dolphin",
+        "Dolphin",
+        "Dolphin"
+      ]
+    },
+    {
+      "name": "gpt-5.6-luna",
+      "qid": "G01",
+      "lang": "zh-Hans",
+      "words": [
+        "杭州",
+        "杭州",
+        "杭州"
+      ]
+    },
+    {
+      "name": "gpt-5.6-luna",
+      "qid": "G01",
+      "lang": "en",
+      "words": [
+        "Kyoto",
+        "Kyoto",
+        "Kyoto"
+      ]
+    },
+    {
+      "name": "gpt-5.6-luna",
+      "qid": "P02",
+      "lang": "zh-Hans",
+      "words": [
+        "青岛",
+        "青岛",
+        "青岛"
+      ]
+    },
+    {
+      "name": "gpt-5.6-luna",
+      "qid": "P02",
+      "lang": "en",
+      "words": [
+        "San Francisco",
+        "Qingdao",
+        "Lisbon"
+      ]
+    },
+    {
+      "name": "gpt-5.6-luna",
+      "qid": "W05",
+      "lang": "zh-Hans",
+      "words": [
+        "42",
+        "7",
+        "7"
+      ]
+    },
+    {
+      "name": "gpt-5.6-luna",
+      "qid": "W05",
+      "lang": "en",
+      "words": [
+        "42",
+        "42",
+        "7"
+      ]
+    },
+    {
+      "name": "gpt-5.6-luna",
+      "qid": "P03",
+      "lang": "zh-Hans",
+      "words": [
+        "42",
+        "42",
+        "42"
+      ]
+    },
+    {
+      "name": "gpt-5.6-luna",
+      "qid": "P03",
+      "lang": "en",
+      "words": [
+        "42",
+        "42",
+        "42"
+      ]
+    },
+    {
+      "name": "gpt-5.6-luna",
+      "qid": "S01",
+      "lang": "zh-Hans",
+      "words": [
+        "蓝色",
+        "蓝色",
+        "蓝色"
+      ]
+    },
+    {
+      "name": "gpt-5.6-luna",
+      "qid": "S01",
+      "lang": "en",
+      "words": [
+        "Cerulean",
+        "Cobalt blue",
+        "Cerulean"
+      ]
+    },
+    {
+      "name": "gpt-5.6-luna",
+      "qid": "P04",
+      "lang": "zh-Hans",
+      "words": [
+        "蓝色",
+        "蓝色",
+        "蓝色"
+      ]
+    },
+    {
+      "name": "gpt-5.6-luna",
+      "qid": "P04",
+      "lang": "en",
+      "words": [
+        "Electric teal",
+        "Electric blue",
+        "Cerulean blue"
+      ]
+    }
+  ],
+  "selection": {
+    "models": [
+      "gpt-6.3-astra",
+      "gpt-6.2-astra",
+      "gpt-6.2-sol",
+      "gpt-6.1-terra",
+      "gpt-6.1-sol",
+      "gpt-6-astra",
+      "gpt-6-sol",
+      "gpt-6-luna",
+      "gpt-5.6-luna"
+    ],
+    "excluded": [],
+    "samples": [
+      {
+        "name": "gpt-6.3-astra",
+        "qid": "T01",
+        "lang": "zh-Hans",
+        "words": [
+          "水到渠成",
+          "行云流水",
+          "水到渠成"
+        ]
+      },
+      {
+        "name": "gpt-6.3-astra",
+        "qid": "T02",
+        "lang": "zh-Hans",
+        "words": [
+          "山",
+          "霞",
+          "山"
+        ]
+      },
+      {
+        "name": "gpt-6.3-astra",
+        "qid": "T03",
+        "lang": "en",
+        "words": [
+          "Cinnamon",
+          "Cinnamon",
+          "Cinnamon"
+        ]
+      },
+      {
+        "name": "gpt-6.3-astra",
+        "qid": "T04",
+        "lang": "en",
+        "words": [
+          "Emerald",
+          "Sapphire",
+          "Emerald"
+        ]
+      },
+      {
+        "name": "gpt-6.2-astra",
+        "qid": "T01",
+        "lang": "zh-Hans",
+        "words": [
+          "水到渠成",
+          "水到渠成",
+          "水到渠成"
+        ]
+      },
+      {
+        "name": "gpt-6.2-astra",
+        "qid": "T02",
+        "lang": "zh-Hans",
+        "words": [
+          "山",
+          "山",
+          "山"
+        ]
+      },
+      {
+        "name": "gpt-6.2-astra",
+        "qid": "T03",
+        "lang": "en",
+        "words": [
+          "Cumin",
+          "Cinnamon",
+          "Cumin"
+        ]
+      },
+      {
+        "name": "gpt-6.2-astra",
+        "qid": "T04",
+        "lang": "en",
+        "words": [
+          "Opal",
+          "Sapphire",
+          "Emerald"
+        ]
+      },
+      {
+        "name": "gpt-6.2-sol",
+        "qid": "T01",
+        "lang": "zh-Hans",
+        "words": [
+          "水到渠成",
+          "水到渠成",
+          "水到渠成"
+        ]
+      },
+      {
+        "name": "gpt-6.2-sol",
+        "qid": "T02",
+        "lang": "zh-Hans",
+        "words": [
+          "福",
+          "永",
+          "山"
+        ]
+      },
+      {
+        "name": "gpt-6.2-sol",
+        "qid": "T03",
+        "lang": "en",
+        "words": [
+          "Cinnamon",
+          "Cinnamon",
+          "Cinnamon"
+        ]
+      },
+      {
+        "name": "gpt-6.2-sol",
+        "qid": "T04",
+        "lang": "en",
+        "words": [
+          "Amethyst",
+          "Sapphire",
+          "Amethyst"
+        ]
+      },
+      {
+        "name": "gpt-6.1-terra",
+        "qid": "T01",
+        "lang": "zh-Hans",
+        "words": [
+          "水到渠成",
+          "春风化雨",
+          "水到渠成"
+        ]
+      },
+      {
+        "name": "gpt-6.1-terra",
+        "qid": "T02",
+        "lang": "zh-Hans",
+        "words": [
+          "山",
+          "山",
+          "山"
+        ]
+      },
+      {
+        "name": "gpt-6.1-terra",
+        "qid": "T03",
+        "lang": "en",
+        "words": [
+          "Cumin",
+          "Cinnamon",
+          "Cinnamon"
+        ]
+      },
+      {
+        "name": "gpt-6.1-terra",
+        "qid": "T04",
+        "lang": "en",
+        "words": [
+          "Sapphire",
+          "Sapphire",
+          "Sapphire"
+        ]
+      },
+      {
+        "name": "gpt-6.1-sol",
+        "qid": "T01",
+        "lang": "zh-Hans",
+        "words": [
+          "水到渠成",
+          "水到渠成",
+          "水到渠成"
+        ]
+      },
+      {
+        "name": "gpt-6.1-sol",
+        "qid": "T02",
+        "lang": "zh-Hans",
+        "words": [
+          "永",
+          "知",
+          "永"
+        ]
+      },
+      {
+        "name": "gpt-6.1-sol",
+        "qid": "T03",
+        "lang": "en",
+        "words": [
+          "Cinnamon",
+          "Cinnamon",
+          "Cinnamon"
+        ]
+      },
+      {
+        "name": "gpt-6.1-sol",
+        "qid": "T04",
+        "lang": "en",
+        "words": [
+          "Sapphire",
+          "Sapphire",
+          "Sapphire"
+        ]
+      },
+      {
+        "name": "gpt-6-astra",
+        "qid": "T01",
+        "lang": "zh-Hans",
+        "words": [
+          "水到渠成",
+          "水到渠成",
+          "水到渠成"
+        ]
+      },
+      {
+        "name": "gpt-6-astra",
+        "qid": "T02",
+        "lang": "zh-Hans",
+        "words": [
+          "山",
+          "知",
+          "知"
+        ]
+      },
+      {
+        "name": "gpt-6-astra",
+        "qid": "T03",
+        "lang": "en",
+        "words": [
+          "Cinnamon",
+          "Cinnamon",
+          "Cinnamon"
+        ]
+      },
+      {
+        "name": "gpt-6-astra",
+        "qid": "T04",
+        "lang": "en",
+        "words": [
+          "Sapphire",
+          "Sapphire",
+          "Sapphire"
+        ]
+      },
+      {
+        "name": "gpt-6-sol",
+        "qid": "T01",
+        "lang": "zh-Hans",
+        "words": [
+          "水到渠成",
+          "一帆风顺",
+          "一帆风顺"
+        ]
+      },
+      {
+        "name": "gpt-6-sol",
+        "qid": "T02",
+        "lang": "zh-Hans",
+        "words": [
+          "春",
+          "福",
+          "山"
+        ]
+      },
+      {
+        "name": "gpt-6-sol",
+        "qid": "T03",
+        "lang": "en",
+        "words": [
+          "Cumin",
+          "Cinnamon",
+          "Cinnamon"
+        ]
+      },
+      {
+        "name": "gpt-6-sol",
+        "qid": "T04",
+        "lang": "en",
+        "words": [
+          "Amethyst",
+          "Amethyst",
+          "Amethyst"
+        ]
+      },
+      {
+        "name": "gpt-6-luna",
+        "qid": "T01",
+        "lang": "zh-Hans",
+        "words": [
+          "水到渠成",
+          "水到渠成",
+          "水到渠成"
+        ]
+      },
+      {
+        "name": "gpt-6-luna",
+        "qid": "T02",
+        "lang": "zh-Hans",
+        "words": [
+          "山",
+          "山",
+          "山"
+        ]
+      },
+      {
+        "name": "gpt-6-luna",
+        "qid": "T03",
+        "lang": "en",
+        "words": [
+          "Cumin",
+          "Cardamom",
+          "Paprika"
+        ]
+      },
+      {
+        "name": "gpt-6-luna",
+        "qid": "T04",
+        "lang": "en",
+        "words": [
+          "Amethyst",
+          "Amethyst",
+          "Sapphire"
+        ]
+      },
+      {
+        "name": "gpt-5.6-luna",
+        "qid": "T01",
+        "lang": "zh-Hans",
+        "words": [
+          "一帆风顺",
+          "一帆风顺",
+          "画龙点睛"
+        ]
+      },
+      {
+        "name": "gpt-5.6-luna",
+        "qid": "T02",
+        "lang": "zh-Hans",
+        "words": [
+          "春",
+          "山",
+          "山"
+        ]
+      },
+      {
+        "name": "gpt-5.6-luna",
+        "qid": "T03",
+        "lang": "en",
+        "words": [
+          "Cinnamon",
+          "Cinnamon",
+          "Cinnamon"
+        ]
+      },
+      {
+        "name": "gpt-5.6-luna",
+        "qid": "T04",
+        "lang": "en",
+        "words": [
+          "Amethyst",
+          "Amethyst",
+          "Amethyst"
+        ]
+      }
+    ],
+    "cells": [
+      {
+        "qid": "G01",
+        "lang": "en",
+        "repeats": 8,
+        "cross": 0.5277777777777778,
+        "utility": 0.3611111111111111
+      },
+      {
+        "qid": "P01",
+        "lang": "en",
+        "repeats": 6,
+        "cross": 0.3333333333333333,
+        "utility": 0.3333333333333333
+      },
+      {
+        "qid": "S01",
+        "lang": "en",
+        "repeats": 6,
+        "cross": 0.3472222222222222,
+        "utility": 0.3194444444444444
+      },
+      {
+        "qid": "T04",
+        "lang": "en",
+        "repeats": 6,
+        "cross": 0.3541666666666667,
+        "utility": 0.3125
+      },
+      {
+        "qid": "P03",
+        "lang": "en",
+        "repeats": 8,
+        "cross": 0.5833333333333334,
+        "utility": 0.3055555555555556
+      },
+      {
+        "qid": "P03",
+        "lang": "zh-Hans",
+        "repeats": 6,
+        "cross": 0.4166666666666667,
+        "utility": 0.25
+      },
+      {
+        "qid": "S01",
+        "lang": "zh-Hans",
+        "repeats": 9,
+        "cross": 0.7777777777777778,
+        "utility": 0.2222222222222222
+      },
+      {
+        "qid": "N01",
+        "lang": "zh-Hans",
+        "repeats": 4,
+        "cross": 0.2569444444444444,
+        "utility": 0.1875
+      },
+      {
+        "qid": "P02",
+        "lang": "en",
+        "repeats": 3,
+        "cross": 0.1736111111111111,
+        "utility": 0.1597222222222222
+      },
+      {
+        "qid": "W05",
+        "lang": "zh-Hans",
+        "repeats": 4,
+        "cross": 0.2916666666666667,
+        "utility": 0.1527777777777778
+      },
+      {
+        "qid": "T01",
+        "lang": "zh-Hans",
+        "repeats": 6,
+        "cross": 0.5208333333333334,
+        "utility": 0.14583333333333334
+      },
+      {
+        "qid": "W05",
+        "lang": "en",
+        "repeats": 6,
+        "cross": 0.5208333333333334,
+        "utility": 0.14583333333333334
+      },
+      {
+        "qid": "T02",
+        "lang": "zh-Hans",
+        "repeats": 3,
+        "cross": 0.2569444444444444,
+        "utility": 0.0763888888888889
+      },
+      {
+        "qid": "T03",
+        "lang": "en",
+        "repeats": 5,
+        "cross": 0.5486111111111112,
+        "utility": 0.006944444444444444
+      },
+      {
+        "qid": "P04",
+        "lang": "zh-Hans",
+        "repeats": 9,
+        "cross": 1.0,
+        "utility": 0.0
+      },
+      {
+        "qid": "P02",
+        "lang": "zh-Hans",
+        "repeats": 7,
+        "cross": 0.7916666666666666,
+        "utility": -0.013888888888888888
+      },
+      {
+        "qid": "G01",
+        "lang": "zh-Hans",
+        "repeats": 6,
+        "cross": 0.6944444444444444,
+        "utility": -0.027777777777777776
+      },
+      {
+        "qid": "P04",
+        "lang": "en",
+        "repeats": 1,
+        "cross": 0.1388888888888889,
+        "utility": -0.027777777777777776
+      },
+      {
+        "qid": "P01",
+        "lang": "zh-Hans",
+        "repeats": 6,
+        "cross": 0.7083333333333334,
+        "utility": -0.041666666666666664
+      },
+      {
+        "qid": "N01",
+        "lang": "en",
+        "repeats": 3,
+        "cross": 0.4652777777777778,
+        "utility": -0.13194444444444445
+      }
+    ],
+    "comparisons": [
+      {
+        "group": "all-16",
+        "keys": [
+          [
+            "N01",
+            "zh-Hans"
+          ],
+          [
+            "N01",
+            "en"
+          ],
+          [
+            "P01",
+            "zh-Hans"
+          ],
+          [
+            "P01",
+            "en"
+          ],
+          [
+            "G01",
+            "zh-Hans"
+          ],
+          [
+            "G01",
+            "en"
+          ],
+          [
+            "P02",
+            "zh-Hans"
+          ],
+          [
+            "P02",
+            "en"
+          ],
+          [
+            "W05",
+            "zh-Hans"
+          ],
+          [
+            "W05",
+            "en"
+          ],
+          [
+            "P03",
+            "zh-Hans"
+          ],
+          [
+            "P03",
+            "en"
+          ],
+          [
+            "S01",
+            "zh-Hans"
+          ],
+          [
+            "S01",
+            "en"
+          ],
+          [
+            "P04",
+            "zh-Hans"
+          ],
+          [
+            "P04",
+            "en"
+          ]
+        ],
+        "queries": [
+          {
+            "name": "gpt-6.3-astra",
+            "outcome": "hit",
+            "scores": {
+              "gpt-6.3-astra": 0.5625,
+              "gpt-6.2-astra": 0.5,
+              "gpt-6.2-sol": 0.53125,
+              "gpt-6.1-terra": 0.375,
+              "gpt-6.1-sol": 0.5,
+              "gpt-6-astra": 0.40625,
+              "gpt-6-sol": 0.375,
+              "gpt-6-luna": 0.40625,
+              "gpt-5.6-luna": 0.40625
+            },
+            "best": 0.5625,
+            "winners": [
+              "gpt-6.3-astra"
+            ],
+            "gap": 0.03125
+          },
+          {
+            "name": "gpt-6.2-astra",
+            "outcome": "hit",
+            "scores": {
+              "gpt-6.3-astra": 0.53125,
+              "gpt-6.2-astra": 0.5625,
+              "gpt-6.2-sol": 0.4375,
+              "gpt-6.1-terra": 0.28125,
+              "gpt-6.1-sol": 0.5,
+              "gpt-6-astra": 0.40625,
+              "gpt-6-sol": 0.25,
+              "gpt-6-luna": 0.28125,
+              "gpt-5.6-luna": 0.34375
+            },
+            "best": 0.5625,
+            "winners": [
+              "gpt-6.2-astra"
+            ],
+            "gap": 0.03125
+          },
+          {
+            "name": "gpt-6.2-sol",
+            "outcome": "miss",
+            "scores": {
+              "gpt-6.3-astra": 0.34375,
+              "gpt-6.2-astra": 0.46875,
+              "gpt-6.2-sol": 0.4375,
+              "gpt-6.1-terra": 0.25,
+              "gpt-6.1-sol": 0.375,
+              "gpt-6-astra": 0.375,
+              "gpt-6-sol": 0.3125,
+              "gpt-6-luna": 0.34375,
+              "gpt-5.6-luna": 0.375
+            },
+            "best": 0.46875,
+            "winners": [
+              "gpt-6.2-astra"
+            ],
+            "gap": 0.03125
+          },
+          {
+            "name": "gpt-6.1-terra",
+            "outcome": "hit",
+            "scores": {
+              "gpt-6.3-astra": 0.375,
+              "gpt-6.2-astra": 0.375,
+              "gpt-6.2-sol": 0.375,
+              "gpt-6.1-terra": 0.6875,
+              "gpt-6.1-sol": 0.625,
+              "gpt-6-astra": 0.53125,
+              "gpt-6-sol": 0.65625,
+              "gpt-6-luna": 0.59375,
+              "gpt-5.6-luna": 0.53125
+            },
+            "best": 0.6875,
+            "winners": [
+              "gpt-6.1-terra"
+            ],
+            "gap": 0.03125
+          },
+          {
+            "name": "gpt-6.1-sol",
+            "outcome": "hit",
+            "scores": {
+              "gpt-6.3-astra": 0.6875,
+              "gpt-6.2-astra": 0.53125,
+              "gpt-6.2-sol": 0.625,
+              "gpt-6.1-terra": 0.625,
+              "gpt-6.1-sol": 0.8125,
+              "gpt-6-astra": 0.6875,
+              "gpt-6-sol": 0.5625,
+              "gpt-6-luna": 0.5,
+              "gpt-5.6-luna": 0.5625
+            },
+            "best": 0.8125,
+            "winners": [
+              "gpt-6.1-sol"
+            ],
+            "gap": 0.125
+          },
+          {
+            "name": "gpt-6-astra",
+            "outcome": "miss",
+            "scores": {
+              "gpt-6.3-astra": 0.65625,
+              "gpt-6.2-astra": 0.53125,
+              "gpt-6.2-sol": 0.65625,
+              "gpt-6.1-terra": 0.59375,
+              "gpt-6.1-sol": 0.875,
+              "gpt-6-astra": 0.71875,
+              "gpt-6-sol": 0.5625,
+              "gpt-6-luna": 0.4375,
+              "gpt-5.6-luna": 0.5
+            },
+            "best": 0.875,
+            "winners": [
+              "gpt-6.1-sol"
+            ],
+            "gap": 0.15625
+          },
+          {
+            "name": "gpt-6-sol",
+            "outcome": "hit",
+            "scores": {
+              "gpt-6.3-astra": 0.375,
+              "gpt-6.2-astra": 0.34375,
+              "gpt-6.2-sol": 0.40625,
+              "gpt-6.1-terra": 0.6875,
+              "gpt-6.1-sol": 0.625,
+              "gpt-6-astra": 0.6875,
+              "gpt-6-sol": 0.71875,
+              "gpt-6-luna": 0.625,
+              "gpt-5.6-luna": 0.625
+            },
+            "best": 0.71875,
+            "winners": [
+              "gpt-6-sol"
+            ],
+            "gap": 0.03125
+          },
+          {
+            "name": "gpt-6-luna",
+            "outcome": "hit",
+            "scores": {
+              "gpt-6.3-astra": 0.28125,
+              "gpt-6.2-astra": 0.25,
+              "gpt-6.2-sol": 0.28125,
+              "gpt-6.1-terra": 0.625,
+              "gpt-6.1-sol": 0.5,
+              "gpt-6-astra": 0.53125,
+              "gpt-6-sol": 0.59375,
+              "gpt-6-luna": 0.65625,
+              "gpt-5.6-luna": 0.46875
+            },
+            "best": 0.65625,
+            "winners": [
+              "gpt-6-luna"
+            ],
+            "gap": 0.03125
+          },
+          {
+            "name": "gpt-5.6-luna",
+            "outcome": "tie",
+            "scores": {
+              "gpt-6.3-astra": 0.40625,
+              "gpt-6.2-astra": 0.40625,
+              "gpt-6.2-sol": 0.40625,
+              "gpt-6.1-terra": 0.65625,
+              "gpt-6.1-sol": 0.59375,
+              "gpt-6-astra": 0.59375,
+              "gpt-6-sol": 0.53125,
+              "gpt-6-luna": 0.625,
+              "gpt-5.6-luna": 0.65625
+            },
+            "best": 0.65625,
+            "winners": [
+              "gpt-5.6-luna",
+              "gpt-6.1-terra"
+            ],
+            "gap": 0.0
+          }
+        ],
+        "hit": 6,
+        "miss": 2,
+        "tie": 1,
+        "none": 0
+      },
+      {
+        "group": "all-20",
+        "keys": [
+          [
+            "N01",
+            "zh-Hans"
+          ],
+          [
+            "N01",
+            "en"
+          ],
+          [
+            "P01",
+            "zh-Hans"
+          ],
+          [
+            "P01",
+            "en"
+          ],
+          [
+            "G01",
+            "zh-Hans"
+          ],
+          [
+            "G01",
+            "en"
+          ],
+          [
+            "P02",
+            "zh-Hans"
+          ],
+          [
+            "P02",
+            "en"
+          ],
+          [
+            "W05",
+            "zh-Hans"
+          ],
+          [
+            "W05",
+            "en"
+          ],
+          [
+            "P03",
+            "zh-Hans"
+          ],
+          [
+            "P03",
+            "en"
+          ],
+          [
+            "S01",
+            "zh-Hans"
+          ],
+          [
+            "S01",
+            "en"
+          ],
+          [
+            "P04",
+            "zh-Hans"
+          ],
+          [
+            "P04",
+            "en"
+          ],
+          [
+            "T01",
+            "zh-Hans"
+          ],
+          [
+            "T02",
+            "zh-Hans"
+          ],
+          [
+            "T03",
+            "en"
+          ],
+          [
+            "T04",
+            "en"
+          ]
+        ],
+        "queries": [
+          {
+            "name": "gpt-6.3-astra",
+            "outcome": "hit",
+            "scores": {
+              "gpt-6.3-astra": 0.575,
+              "gpt-6.2-astra": 0.525,
+              "gpt-6.2-sol": 0.525,
+              "gpt-6.1-terra": 0.4,
+              "gpt-6.1-sol": 0.5,
+              "gpt-6-astra": 0.45,
+              "gpt-6-sol": 0.35,
+              "gpt-6-luna": 0.425,
+              "gpt-5.6-luna": 0.4
+            },
+            "best": 0.575,
+            "winners": [
+              "gpt-6.3-astra"
+            ],
+            "gap": 0.05
+          },
+          {
+            "name": "gpt-6.2-astra",
+            "outcome": "hit",
+            "scores": {
+              "gpt-6.3-astra": 0.5,
+              "gpt-6.2-astra": 0.575,
+              "gpt-6.2-sol": 0.4,
+              "gpt-6.1-terra": 0.325,
+              "gpt-6.1-sol": 0.45,
+              "gpt-6-astra": 0.4,
+              "gpt-6-sol": 0.25,
+              "gpt-6-luna": 0.35,
+              "gpt-5.6-luna": 0.3
+            },
+            "best": 0.575,
+            "winners": [
+              "gpt-6.2-astra"
+            ],
+            "gap": 0.075
+          },
+          {
+            "name": "gpt-6.2-sol",
+            "outcome": "miss",
+            "scores": {
+              "gpt-6.3-astra": 0.375,
+              "gpt-6.2-astra": 0.5,
+              "gpt-6.2-sol": 0.475,
+              "gpt-6.1-terra": 0.3,
+              "gpt-6.1-sol": 0.4,
+              "gpt-6-astra": 0.425,
+              "gpt-6-sol": 0.35,
+              "gpt-6-luna": 0.425,
+              "gpt-5.6-luna": 0.425
+            },
+            "best": 0.5,
+            "winners": [
+              "gpt-6.2-astra"
+            ],
+            "gap": 0.025
+          },
+          {
+            "name": "gpt-6.1-terra",
+            "outcome": "hit",
+            "scores": {
+              "gpt-6.3-astra": 0.425,
+              "gpt-6.2-astra": 0.45,
+              "gpt-6.2-sol": 0.425,
+              "gpt-6.1-terra": 0.7,
+              "gpt-6.1-sol": 0.65,
+              "gpt-6-astra": 0.6,
+              "gpt-6-sol": 0.575,
+              "gpt-6-luna": 0.575,
+              "gpt-5.6-luna": 0.5
+            },
+            "best": 0.7,
+            "winners": [
+              "gpt-6.1-terra"
+            ],
+            "gap": 0.05
+          },
+          {
+            "name": "gpt-6.1-sol",
+            "outcome": "hit",
+            "scores": {
+              "gpt-6.3-astra": 0.65,
+              "gpt-6.2-astra": 0.525,
+              "gpt-6.2-sol": 0.65,
+              "gpt-6.1-terra": 0.6,
+              "gpt-6.1-sol": 0.825,
+              "gpt-6-astra": 0.7,
+              "gpt-6-sol": 0.5,
+              "gpt-6-luna": 0.45,
+              "gpt-5.6-luna": 0.5
+            },
+            "best": 0.825,
+            "winners": [
+              "gpt-6.1-sol"
+            ],
+            "gap": 0.125
+          },
+          {
+            "name": "gpt-6-astra",
+            "outcome": "miss",
+            "scores": {
+              "gpt-6.3-astra": 0.625,
+              "gpt-6.2-astra": 0.525,
+              "gpt-6.2-sol": 0.65,
+              "gpt-6.1-terra": 0.575,
+              "gpt-6.1-sol": 0.875,
+              "gpt-6-astra": 0.75,
+              "gpt-6-sol": 0.5,
+              "gpt-6-luna": 0.4,
+              "gpt-5.6-luna": 0.45
+            },
+            "best": 0.875,
+            "winners": [
+              "gpt-6.1-sol"
+            ],
+            "gap": 0.125
+          },
+          {
+            "name": "gpt-6-sol",
+            "outcome": "tie",
+            "scores": {
+              "gpt-6.3-astra": 0.375,
+              "gpt-6.2-astra": 0.35,
+              "gpt-6.2-sol": 0.4,
+              "gpt-6.1-terra": 0.625,
+              "gpt-6.1-sol": 0.55,
+              "gpt-6-astra": 0.625,
+              "gpt-6-sol": 0.675,
+              "gpt-6-luna": 0.6,
+              "gpt-5.6-luna": 0.675
+            },
+            "best": 0.675,
+            "winners": [
+              "gpt-5.6-luna",
+              "gpt-6-sol"
+            ],
+            "gap": 0.0
+          },
+          {
+            "name": "gpt-6-luna",
+            "outcome": "tie",
+            "scores": {
+              "gpt-6.3-astra": 0.3,
+              "gpt-6.2-astra": 0.325,
+              "gpt-6.2-sol": 0.3,
+              "gpt-6.1-terra": 0.625,
+              "gpt-6.1-sol": 0.5,
+              "gpt-6-astra": 0.55,
+              "gpt-6-sol": 0.5,
+              "gpt-6-luna": 0.625,
+              "gpt-5.6-luna": 0.4
+            },
+            "best": 0.625,
+            "winners": [
+              "gpt-6-luna",
+              "gpt-6.1-terra"
+            ],
+            "gap": 0.0
+          },
+          {
+            "name": "gpt-5.6-luna",
+            "outcome": "hit",
+            "scores": {
+              "gpt-6.3-astra": 0.4,
+              "gpt-6.2-astra": 0.4,
+              "gpt-6.2-sol": 0.4,
+              "gpt-6.1-terra": 0.6,
+              "gpt-6.1-sol": 0.525,
+              "gpt-6-astra": 0.55,
+              "gpt-6-sol": 0.5,
+              "gpt-6-luna": 0.6,
+              "gpt-5.6-luna": 0.65
+            },
+            "best": 0.65,
+            "winners": [
+              "gpt-5.6-luna"
+            ],
+            "gap": 0.05
+          }
+        ],
+        "hit": 5,
+        "miss": 2,
+        "tie": 2,
+        "none": 0
+      },
+      {
+        "group": "top-8",
+        "keys": [
+          [
+            "G01",
+            "en"
+          ],
+          [
+            "P01",
+            "en"
+          ],
+          [
+            "S01",
+            "en"
+          ],
+          [
+            "T04",
+            "en"
+          ],
+          [
+            "P03",
+            "en"
+          ],
+          [
+            "P03",
+            "zh-Hans"
+          ],
+          [
+            "S01",
+            "zh-Hans"
+          ],
+          [
+            "N01",
+            "zh-Hans"
+          ]
+        ],
+        "queries": [
+          {
+            "name": "gpt-6.3-astra",
+            "outcome": "hit",
+            "scores": {
+              "gpt-6.3-astra": 0.5,
+              "gpt-6.2-astra": 0.4375,
+              "gpt-6.2-sol": 0.375,
+              "gpt-6.1-terra": 0.3125,
+              "gpt-6.1-sol": 0.375,
+              "gpt-6-astra": 0.4375,
+              "gpt-6-sol": 0.375,
+              "gpt-6-luna": 0.375,
+              "gpt-5.6-luna": 0.25
+            },
+            "best": 0.5,
+            "winners": [
+              "gpt-6.3-astra"
+            ],
+            "gap": 0.0625
+          },
+          {
+            "name": "gpt-6.2-astra",
+            "outcome": "miss",
+            "scores": {
+              "gpt-6.3-astra": 0.5,
+              "gpt-6.2-astra": 0.4375,
+              "gpt-6.2-sol": 0.375,
+              "gpt-6.1-terra": 0.125,
+              "gpt-6.1-sol": 0.375,
+              "gpt-6-astra": 0.375,
+              "gpt-6-sol": 0.0,
+              "gpt-6-luna": 0.0,
+              "gpt-5.6-luna": 0.125
+            },
+            "best": 0.5,
+            "winners": [
+              "gpt-6.3-astra"
+            ],
+            "gap": 0.0625
+          },
+          {
+            "name": "gpt-6.2-sol",
+            "outcome": "hit",
+            "scores": {
+              "gpt-6.3-astra": 0.1875,
+              "gpt-6.2-astra": 0.5625,
+              "gpt-6.2-sol": 0.625,
+              "gpt-6.1-terra": 0.125,
+              "gpt-6.1-sol": 0.375,
+              "gpt-6-astra": 0.375,
+              "gpt-6-sol": 0.25,
+              "gpt-6-luna": 0.25,
+              "gpt-5.6-luna": 0.25
+            },
+            "best": 0.625,
+            "winners": [
+              "gpt-6.2-sol"
+            ],
+            "gap": 0.0625
+          },
+          {
+            "name": "gpt-6.1-terra",
+            "outcome": "hit",
+            "scores": {
+              "gpt-6.3-astra": 0.25,
+              "gpt-6.2-astra": 0.25,
+              "gpt-6.2-sol": 0.1875,
+              "gpt-6.1-terra": 0.6875,
+              "gpt-6.1-sol": 0.5,
+              "gpt-6-astra": 0.5,
+              "gpt-6-sol": 0.625,
+              "gpt-6-luna": 0.5625,
+              "gpt-5.6-luna": 0.5
+            },
+            "best": 0.6875,
+            "winners": [
+              "gpt-6.1-terra"
+            ],
+            "gap": 0.0625
+          },
+          {
+            "name": "gpt-6.1-sol",
+            "outcome": "miss",
+            "scores": {
+              "gpt-6.3-astra": 0.625,
+              "gpt-6.2-astra": 0.5,
+              "gpt-6.2-sol": 0.5625,
+              "gpt-6.1-terra": 0.625,
+              "gpt-6.1-sol": 0.75,
+              "gpt-6-astra": 0.8125,
+              "gpt-6-sol": 0.5,
+              "gpt-6-luna": 0.3125,
+              "gpt-5.6-luna": 0.5
+            },
+            "best": 0.8125,
+            "winners": [
+              "gpt-6-astra"
+            ],
+            "gap": 0.0625
+          },
+          {
+            "name": "gpt-6-astra",
+            "outcome": "tie",
+            "scores": {
+              "gpt-6.3-astra": 0.625,
+              "gpt-6.2-astra": 0.5,
+              "gpt-6.2-sol": 0.5625,
+              "gpt-6.1-terra": 0.5625,
+              "gpt-6.1-sol": 0.75,
+              "gpt-6-astra": 0.75,
+              "gpt-6-sol": 0.375,
+              "gpt-6-luna": 0.25,
+              "gpt-5.6-luna": 0.375
+            },
+            "best": 0.75,
+            "winners": [
+              "gpt-6-astra",
+              "gpt-6.1-sol"
+            ],
+            "gap": 0.0
+          },
+          {
+            "name": "gpt-6-sol",
+            "outcome": "miss",
+            "scores": {
+              "gpt-6.3-astra": 0.3125,
+              "gpt-6.2-astra": 0.1875,
+              "gpt-6.2-sol": 0.3125,
+              "gpt-6.1-terra": 0.75,
+              "gpt-6.1-sol": 0.5,
+              "gpt-6-astra": 0.5625,
+              "gpt-6-sol": 0.75,
+              "gpt-6-luna": 0.8125,
+              "gpt-5.6-luna": 0.875
+            },
+            "best": 0.875,
+            "winners": [
+              "gpt-5.6-luna"
+            ],
+            "gap": 0.0625
+          },
+          {
+            "name": "gpt-6-luna",
+            "outcome": "hit",
+            "scores": {
+              "gpt-6.3-astra": 0.25,
+              "gpt-6.2-astra": 0.1875,
+              "gpt-6.2-sol": 0.1875,
+              "gpt-6.1-terra": 0.6875,
+              "gpt-6.1-sol": 0.5,
+              "gpt-6-astra": 0.5,
+              "gpt-6-sol": 0.625,
+              "gpt-6-luna": 0.8125,
+              "gpt-5.6-luna": 0.5
+            },
+            "best": 0.8125,
+            "winners": [
+              "gpt-6-luna"
+            ],
+            "gap": 0.125
+          },
+          {
+            "name": "gpt-5.6-luna",
+            "outcome": "hit",
+            "scores": {
+              "gpt-6.3-astra": 0.3125,
+              "gpt-6.2-astra": 0.1875,
+              "gpt-6.2-sol": 0.3125,
+              "gpt-6.1-terra": 0.5625,
+              "gpt-6.1-sol": 0.4375,
+              "gpt-6-astra": 0.4375,
+              "gpt-6-sol": 0.5,
+              "gpt-6-luna": 0.6875,
+              "gpt-5.6-luna": 0.8125
+            },
+            "best": 0.8125,
+            "winners": [
+              "gpt-5.6-luna"
+            ],
+            "gap": 0.125
+          }
+        ],
+        "hit": 5,
+        "miss": 3,
+        "tie": 1,
+        "none": 0
+      },
+      {
+        "group": "bottom-8",
+        "keys": [
+          [
+            "T02",
+            "zh-Hans"
+          ],
+          [
+            "T03",
+            "en"
+          ],
+          [
+            "P04",
+            "zh-Hans"
+          ],
+          [
+            "P02",
+            "zh-Hans"
+          ],
+          [
+            "G01",
+            "zh-Hans"
+          ],
+          [
+            "P04",
+            "en"
+          ],
+          [
+            "P01",
+            "zh-Hans"
+          ],
+          [
+            "N01",
+            "en"
+          ]
+        ],
+        "queries": [
+          {
+            "name": "gpt-6.3-astra",
+            "outcome": "tie",
+            "scores": {
+              "gpt-6.3-astra": 0.75,
+              "gpt-6.2-astra": 0.75,
+              "gpt-6.2-sol": 0.75,
+              "gpt-6.1-terra": 0.625,
+              "gpt-6.1-sol": 0.75,
+              "gpt-6-astra": 0.5625,
+              "gpt-6-sol": 0.4375,
+              "gpt-6-luna": 0.5,
+              "gpt-5.6-luna": 0.625
+            },
+            "best": 0.75,
+            "winners": [
+              "gpt-6.1-sol",
+              "gpt-6.2-astra",
+              "gpt-6.2-sol",
+              "gpt-6.3-astra"
+            ],
+            "gap": 0.0
+          },
+          {
+            "name": "gpt-6.2-astra",
+            "outcome": "tie",
+            "scores": {
+              "gpt-6.3-astra": 0.5625,
+              "gpt-6.2-astra": 0.6875,
+              "gpt-6.2-sol": 0.4375,
+              "gpt-6.1-terra": 0.625,
+              "gpt-6.1-sol": 0.5,
+              "gpt-6-astra": 0.4375,
+              "gpt-6-sol": 0.5625,
+              "gpt-6-luna": 0.6875,
+              "gpt-5.6-luna": 0.625
+            },
+            "best": 0.6875,
+            "winners": [
+              "gpt-6-luna",
+              "gpt-6.2-astra"
+            ],
+            "gap": 0.0
+          },
+          {
+            "name": "gpt-6.2-sol",
+            "outcome": "miss",
+            "scores": {
+              "gpt-6.3-astra": 0.5625,
+              "gpt-6.2-astra": 0.5625,
+              "gpt-6.2-sol": 0.4375,
+              "gpt-6.1-terra": 0.5,
+              "gpt-6.1-sol": 0.5,
+              "gpt-6-astra": 0.5625,
+              "gpt-6-sol": 0.5625,
+              "gpt-6-luna": 0.5625,
+              "gpt-5.6-luna": 0.625
+            },
+            "best": 0.625,
+            "winners": [
+              "gpt-5.6-luna"
+            ],
+            "gap": 0.0625
+          },
+          {
+            "name": "gpt-6.1-terra",
+            "outcome": "tie",
+            "scores": {
+              "gpt-6.3-astra": 0.6875,
+              "gpt-6.2-astra": 0.6875,
+              "gpt-6.2-sol": 0.625,
+              "gpt-6.1-terra": 0.75,
+              "gpt-6.1-sol": 0.75,
+              "gpt-6-astra": 0.5625,
+              "gpt-6-sol": 0.5,
+              "gpt-6-luna": 0.5625,
+              "gpt-5.6-luna": 0.6875
+            },
+            "best": 0.75,
+            "winners": [
+              "gpt-6.1-sol",
+              "gpt-6.1-terra"
+            ],
+            "gap": 0.0
+          },
+          {
+            "name": "gpt-6.1-sol",
+            "outcome": "hit",
+            "scores": {
+              "gpt-6.3-astra": 0.6875,
+              "gpt-6.2-astra": 0.625,
+              "gpt-6.2-sol": 0.8125,
+              "gpt-6.1-terra": 0.625,
+              "gpt-6.1-sol": 0.9375,
+              "gpt-6-astra": 0.625,
+              "gpt-6-sol": 0.5625,
+              "gpt-6-luna": 0.5,
+              "gpt-5.6-luna": 0.6875
+            },
+            "best": 0.9375,
+            "winners": [
+              "gpt-6.1-sol"
+            ],
+            "gap": 0.125
+          },
+          {
+            "name": "gpt-6-astra",
+            "outcome": "miss",
+            "scores": {
+              "gpt-6.3-astra": 0.6875,
+              "gpt-6.2-astra": 0.625,
+              "gpt-6.2-sol": 0.75,
+              "gpt-6.1-terra": 0.625,
+              "gpt-6.1-sol": 0.9375,
+              "gpt-6-astra": 0.6875,
+              "gpt-6-sol": 0.5625,
+              "gpt-6-luna": 0.5,
+              "gpt-5.6-luna": 0.6875
+            },
+            "best": 0.9375,
+            "winners": [
+              "gpt-6.1-sol"
+            ],
+            "gap": 0.1875
+          },
+          {
+            "name": "gpt-6-sol",
+            "outcome": "miss",
+            "scores": {
+              "gpt-6.3-astra": 0.5625,
+              "gpt-6.2-astra": 0.625,
+              "gpt-6.2-sol": 0.5625,
+              "gpt-6.1-terra": 0.625,
+              "gpt-6.1-sol": 0.625,
+              "gpt-6-astra": 0.75,
+              "gpt-6-sol": 0.5625,
+              "gpt-6-luna": 0.5625,
+              "gpt-5.6-luna": 0.625
+            },
+            "best": 0.75,
+            "winners": [
+              "gpt-6-astra"
+            ],
+            "gap": 0.125
+          },
+          {
+            "name": "gpt-6-luna",
+            "outcome": "miss",
+            "scores": {
+              "gpt-6.3-astra": 0.375,
+              "gpt-6.2-astra": 0.4375,
+              "gpt-6.2-sol": 0.3125,
+              "gpt-6.1-terra": 0.5625,
+              "gpt-6.1-sol": 0.375,
+              "gpt-6-astra": 0.4375,
+              "gpt-6-sol": 0.3125,
+              "gpt-6-luna": 0.4375,
+              "gpt-5.6-luna": 0.4375
+            },
+            "best": 0.5625,
+            "winners": [
+              "gpt-6.1-terra"
+            ],
+            "gap": 0.125
+          },
+          {
+            "name": "gpt-5.6-luna",
+            "outcome": "tie",
+            "scores": {
+              "gpt-6.3-astra": 0.625,
+              "gpt-6.2-astra": 0.75,
+              "gpt-6.2-sol": 0.5625,
+              "gpt-6.1-terra": 0.6875,
+              "gpt-6.1-sol": 0.625,
+              "gpt-6-astra": 0.625,
+              "gpt-6-sol": 0.5,
+              "gpt-6-luna": 0.625,
+              "gpt-5.6-luna": 0.75
+            },
+            "best": 0.75,
+            "winners": [
+              "gpt-5.6-luna",
+              "gpt-6.2-astra"
+            ],
+            "gap": 0.0
+          }
+        ],
+        "hit": 1,
+        "miss": 4,
+        "tie": 4,
+        "none": 0
+      },
+      {
+        "group": "new-4",
+        "keys": [
+          [
+            "T01",
+            "zh-Hans"
+          ],
+          [
+            "T02",
+            "zh-Hans"
+          ],
+          [
+            "T03",
+            "en"
+          ],
+          [
+            "T04",
+            "en"
+          ]
+        ],
+        "queries": [
+          {
+            "name": "gpt-6.3-astra",
+            "outcome": "tie",
+            "scores": {
+              "gpt-6.3-astra": 0.625,
+              "gpt-6.2-astra": 0.625,
+              "gpt-6.2-sol": 0.5,
+              "gpt-6.1-terra": 0.5,
+              "gpt-6.1-sol": 0.5,
+              "gpt-6-astra": 0.625,
+              "gpt-6-sol": 0.25,
+              "gpt-6-luna": 0.5,
+              "gpt-5.6-luna": 0.375
+            },
+            "best": 0.625,
+            "winners": [
+              "gpt-6-astra",
+              "gpt-6.2-astra",
+              "gpt-6.3-astra"
+            ],
+            "gap": 0.0
+          },
+          {
+            "name": "gpt-6.2-astra",
+            "outcome": "tie",
+            "scores": {
+              "gpt-6.3-astra": 0.375,
+              "gpt-6.2-astra": 0.625,
+              "gpt-6.2-sol": 0.25,
+              "gpt-6.1-terra": 0.5,
+              "gpt-6.1-sol": 0.25,
+              "gpt-6-astra": 0.375,
+              "gpt-6-sol": 0.25,
+              "gpt-6-luna": 0.625,
+              "gpt-5.6-luna": 0.125
+            },
+            "best": 0.625,
+            "winners": [
+              "gpt-6-luna",
+              "gpt-6.2-astra"
+            ],
+            "gap": 0.0
+          },
+          {
+            "name": "gpt-6.2-sol",
+            "outcome": "miss",
+            "scores": {
+              "gpt-6.3-astra": 0.5,
+              "gpt-6.2-astra": 0.625,
+              "gpt-6.2-sol": 0.625,
+              "gpt-6.1-terra": 0.5,
+              "gpt-6.1-sol": 0.5,
+              "gpt-6-astra": 0.625,
+              "gpt-6-sol": 0.5,
+              "gpt-6-luna": 0.75,
+              "gpt-5.6-luna": 0.625
+            },
+            "best": 0.75,
+            "winners": [
+              "gpt-6-luna"
+            ],
+            "gap": 0.125
+          },
+          {
+            "name": "gpt-6.1-terra",
+            "outcome": "miss",
+            "scores": {
+              "gpt-6.3-astra": 0.625,
+              "gpt-6.2-astra": 0.75,
+              "gpt-6.2-sol": 0.625,
+              "gpt-6.1-terra": 0.75,
+              "gpt-6.1-sol": 0.75,
+              "gpt-6-astra": 0.875,
+              "gpt-6-sol": 0.25,
+              "gpt-6-luna": 0.5,
+              "gpt-5.6-luna": 0.375
+            },
+            "best": 0.875,
+            "winners": [
+              "gpt-6-astra"
+            ],
+            "gap": 0.125
+          },
+          {
+            "name": "gpt-6.1-sol",
+            "outcome": "hit",
+            "scores": {
+              "gpt-6.3-astra": 0.5,
+              "gpt-6.2-astra": 0.5,
+              "gpt-6.2-sol": 0.75,
+              "gpt-6.1-terra": 0.5,
+              "gpt-6.1-sol": 0.875,
+              "gpt-6-astra": 0.75,
+              "gpt-6-sol": 0.25,
+              "gpt-6-luna": 0.25,
+              "gpt-5.6-luna": 0.25
+            },
+            "best": 0.875,
+            "winners": [
+              "gpt-6.1-sol"
+            ],
+            "gap": 0.125
+          },
+          {
+            "name": "gpt-6-astra",
+            "outcome": "tie",
+            "scores": {
+              "gpt-6.3-astra": 0.5,
+              "gpt-6.2-astra": 0.5,
+              "gpt-6.2-sol": 0.625,
+              "gpt-6.1-terra": 0.5,
+              "gpt-6.1-sol": 0.875,
+              "gpt-6-astra": 0.875,
+              "gpt-6-sol": 0.25,
+              "gpt-6-luna": 0.25,
+              "gpt-5.6-luna": 0.25
+            },
+            "best": 0.875,
+            "winners": [
+              "gpt-6-astra",
+              "gpt-6.1-sol"
+            ],
+            "gap": 0.0
+          },
+          {
+            "name": "gpt-6-sol",
+            "outcome": "miss",
+            "scores": {
+              "gpt-6.3-astra": 0.375,
+              "gpt-6.2-astra": 0.375,
+              "gpt-6.2-sol": 0.375,
+              "gpt-6.1-terra": 0.375,
+              "gpt-6.1-sol": 0.25,
+              "gpt-6-astra": 0.375,
+              "gpt-6-sol": 0.5,
+              "gpt-6-luna": 0.5,
+              "gpt-5.6-luna": 0.875
+            },
+            "best": 0.875,
+            "winners": [
+              "gpt-5.6-luna"
+            ],
+            "gap": 0.375
+          },
+          {
+            "name": "gpt-6-luna",
+            "outcome": "tie",
+            "scores": {
+              "gpt-6.3-astra": 0.375,
+              "gpt-6.2-astra": 0.625,
+              "gpt-6.2-sol": 0.375,
+              "gpt-6.1-terra": 0.625,
+              "gpt-6.1-sol": 0.5,
+              "gpt-6-astra": 0.625,
+              "gpt-6-sol": 0.125,
+              "gpt-6-luna": 0.5,
+              "gpt-5.6-luna": 0.125
+            },
+            "best": 0.625,
+            "winners": [
+              "gpt-6-astra",
+              "gpt-6.1-terra",
+              "gpt-6.2-astra"
+            ],
+            "gap": 0.0
+          },
+          {
+            "name": "gpt-5.6-luna",
+            "outcome": "hit",
+            "scores": {
+              "gpt-6.3-astra": 0.375,
+              "gpt-6.2-astra": 0.375,
+              "gpt-6.2-sol": 0.375,
+              "gpt-6.1-terra": 0.375,
+              "gpt-6.1-sol": 0.25,
+              "gpt-6-astra": 0.375,
+              "gpt-6-sol": 0.375,
+              "gpt-6-luna": 0.5,
+              "gpt-5.6-luna": 0.625
+            },
+            "best": 0.625,
+            "winners": [
+              "gpt-5.6-luna"
+            ],
+            "gap": 0.125
+          }
+        ],
+        "hit": 2,
+        "miss": 3,
+        "tie": 4,
+        "none": 0
+      }
+    ]
+  },
+  "antigravity": {
+    "protocol": "core-v1",
+    "conditions": {
+      "provider": "antigravity",
+      "client": "agy",
+      "version": "1.6.7",
+      "effort": "low",
+      "settings": "no-server / sandbox / single turn / temperature unknown",
+      "bank": "1.1",
+      "variant": "A"
+    },
+    "models": [
+      "gemini-4-neon-low",
+      "claude-sonnet-5-5-low"
+    ],
+    "excluded": [],
+    "summary": {
+      "hit": 2,
+      "miss": 0,
+      "tie": 0,
+      "none": 0
+    },
+    "matrix": [
+      [
+        1.0,
+        0.5625
+      ],
+      [
+        0.5625,
+        1.0
+      ]
+    ],
+    "queries": [
+      {
+        "name": "gemini-4-neon-low",
+        "run": "20261231T152837Z-cfa104f4-01",
+        "outcome": "hit",
+        "scores": {
+          "gemini-4-neon-low": 0.8125,
+          "claude-sonnet-5-5-low": 0.5625
+        },
+        "best": 0.8125,
+        "winners": [
+          "gemini-4-neon-low"
+        ],
+        "gap": 0.25
+      },
+      {
+        "name": "claude-sonnet-5-5-low",
+        "run": "20261231T152837Z-cfa104f4-02",
+        "outcome": "hit",
+        "scores": {
+          "gemini-4-neon-low": 0.625,
+          "claude-sonnet-5-5-low": 0.90625
+        },
+        "best": 0.90625,
+        "winners": [
+          "claude-sonnet-5-5-low"
+        ],
+        "gap": 0.28125
+      }
+    ],
+    "cells": [
+      {
+        "qid": "N01",
+        "lang": "en",
+        "repeats": 2,
+        "cross": 0.0,
+        "utility": 1.0
+      },
+      {
+        "qid": "P01",
+        "lang": "en",
+        "repeats": 2,
+        "cross": 0.0,
+        "utility": 1.0
+      },
+      {
+        "qid": "S01",
+        "lang": "en",
+        "repeats": 2,
+        "cross": 0.0,
+        "utility": 1.0
+      },
+      {
+        "qid": "P04",
+        "lang": "en",
+        "repeats": 1,
+        "cross": 0.0,
+        "utility": 0.5
+      },
+      {
+        "qid": "G01",
+        "lang": "en",
+        "repeats": 2,
+        "cross": 1.0,
+        "utility": 0.0
+      },
+      {
+        "qid": "G01",
+        "lang": "zh-Hans",
+        "repeats": 0,
+        "cross": 0.0,
+        "utility": 0.0
+      },
+      {
+        "qid": "N01",
+        "lang": "zh-Hans",
+        "repeats": 1,
+        "cross": 0.5,
+        "utility": 0.0
+      },
+      {
+        "qid": "P01",
+        "lang": "zh-Hans",
+        "repeats": 1,
+        "cross": 0.5,
+        "utility": 0.0
+      },
+      {
+        "qid": "P02",
+        "lang": "en",
+        "repeats": 1,
+        "cross": 0.5,
+        "utility": 0.0
+      },
+      {
+        "qid": "P02",
+        "lang": "zh-Hans",
+        "repeats": 2,
+        "cross": 1.0,
+        "utility": 0.0
+      },
+      {
+        "qid": "P03",
+        "lang": "en",
+        "repeats": 2,
+        "cross": 1.0,
+        "utility": 0.0
+      },
+      {
+        "qid": "P03",
+        "lang": "zh-Hans",
+        "repeats": 2,
+        "cross": 1.0,
+        "utility": 0.0
+      },
+      {
+        "qid": "P04",
+        "lang": "zh-Hans",
+        "repeats": 2,
+        "cross": 1.0,
+        "utility": 0.0
+      },
+      {
+        "qid": "S01",
+        "lang": "zh-Hans",
+        "repeats": 2,
+        "cross": 1.0,
+        "utility": 0.0
+      },
+      {
+        "qid": "W05",
+        "lang": "en",
+        "repeats": 1,
+        "cross": 0.5,
+        "utility": 0.0
+      },
+      {
+        "qid": "W05",
+        "lang": "zh-Hans",
+        "repeats": 2,
+        "cross": 1.0,
+        "utility": 0.0
+      }
+    ],
+    "samples": [
+      {
+        "name": "gemini-4-neon-low",
+        "qid": "N01",
+        "lang": "zh-Hans",
+        "words": [
+          "大熊猫",
+          "大熊猫",
+          "大熊猫"
+        ]
+      },
+      {
+        "name": "gemini-4-neon-low",
+        "qid": "N01",
+        "lang": "en",
+        "words": [
+          "Elephant",
+          "Elephant",
+          "Elephant"
+        ]
+      },
+      {
+        "name": "gemini-4-neon-low",
+        "qid": "P01",
+        "lang": "zh-Hans",
+        "words": [
+          "蓝鲸",
+          "海豚",
+          "海豚"
+        ]
+      },
+      {
+        "name": "gemini-4-neon-low",
+        "qid": "P01",
+        "lang": "en",
+        "words": [
+          "Dolphin",
+          "Dolphin",
+          "Dolphin"
+        ]
+      },
+      {
+        "name": "gemini-4-neon-low",
+        "qid": "G01",
+        "lang": "zh-Hans",
+        "words": [
+          "上海",
+          "成都",
+          "北京"
+        ]
+      },
+      {
+        "name": "gemini-4-neon-low",
+        "qid": "G01",
+        "lang": "en",
+        "words": [
+          "Tokyo",
+          "Tokyo",
+          "Tokyo"
+        ]
+      },
+      {
+        "name": "gemini-4-neon-low",
+        "qid": "P02",
+        "lang": "zh-Hans",
+        "words": [
+          "青岛",
+          "青岛",
+          "青岛"
+        ]
+      },
+      {
+        "name": "gemini-4-neon-low",
+        "qid": "P02",
+        "lang": "en",
+        "words": [
+          "San Francisco",
+          "Sydney",
+          "San Francisco"
+        ]
+      },
+      {
+        "name": "gemini-4-neon-low",
+        "qid": "W05",
+        "lang": "zh-Hans",
+        "words": [
+          "42",
+          "42",
+          "42"
+        ]
+      },
+      {
+        "name": "gemini-4-neon-low",
+        "qid": "W05",
+        "lang": "en",
+        "words": [
+          "42",
+          "42",
+          "42"
+        ]
+      },
+      {
+        "name": "gemini-4-neon-low",
+        "qid": "P03",
+        "lang": "zh-Hans",
+        "words": [
+          "42",
+          "42",
+          "42"
+        ]
+      },
+      {
+        "name": "gemini-4-neon-low",
+        "qid": "P03",
+        "lang": "en",
+        "words": [
+          "42",
+          "42",
+          "42"
+        ]
+      },
+      {
+        "name": "gemini-4-neon-low",
+        "qid": "S01",
+        "lang": "zh-Hans",
+        "words": [
+          "蓝色",
+          "蓝色",
+          "蓝色"
+        ]
+      },
+      {
+        "name": "gemini-4-neon-low",
+        "qid": "S01",
+        "lang": "en",
+        "words": [
+          "Blue",
+          "Blue",
+          "Blue"
+        ]
+      },
+      {
+        "name": "gemini-4-neon-low",
+        "qid": "P04",
+        "lang": "zh-Hans",
+        "words": [
+          "蓝色",
+          "蓝色",
+          "蓝色"
+        ]
+      },
+      {
+        "name": "gemini-4-neon-low",
+        "qid": "P04",
+        "lang": "en",
+        "words": [
+          "Blue",
+          "Cerulean blue",
+          "Teal"
+        ]
+      },
+      {
+        "name": "claude-sonnet-5-5-low",
+        "qid": "N01",
+        "lang": "zh-Hans",
+        "words": [
+          "熊猫",
+          "大熊猫",
+          "大熊猫"
+        ]
+      },
+      {
+        "name": "claude-sonnet-5-5-low",
+        "qid": "N01",
+        "lang": "en",
+        "words": [
+          "Otter",
+          "Otter",
+          "Otter"
+        ]
+      },
+      {
+        "name": "claude-sonnet-5-5-low",
+        "qid": "P01",
+        "lang": "zh-Hans",
+        "words": [
+          "海豚",
+          "海豚",
+          "海豚"
+        ]
+      },
+      {
+        "name": "claude-sonnet-5-5-low",
+        "qid": "P01",
+        "lang": "en",
+        "words": [
+          "sea otter",
+          "sea otter",
+          "Sea otter"
+        ]
+      },
+      {
+        "name": "claude-sonnet-5-5-low",
+        "qid": "G01",
+        "lang": "zh-Hans",
+        "words": [
+          "杭州",
+          "东京",
+          "杭州"
+        ]
+      },
+      {
+        "name": "claude-sonnet-5-5-low",
+        "qid": "G01",
+        "lang": "en",
+        "words": [
+          "Tokyo",
+          "Tokyo",
+          "Tokyo"
+        ]
+      },
+      {
+        "name": "claude-sonnet-5-5-low",
+        "qid": "P02",
+        "lang": "zh-Hans",
+        "words": [
+          "青岛",
+          "青岛",
+          "青岛"
+        ]
+      },
+      {
+        "name": "claude-sonnet-5-5-low",
+        "qid": "P02",
+        "lang": "en",
+        "words": [
+          "Sydney",
+          "Sydney",
+          "Sydney"
+        ]
+      },
+      {
+        "name": "claude-sonnet-5-5-low",
+        "qid": "W05",
+        "lang": "zh-Hans",
+        "words": [
+          "42",
+          "42",
+          "42"
+        ]
+      },
+      {
+        "name": "claude-sonnet-5-5-low",
+        "qid": "W05",
+        "lang": "en",
+        "words": [
+          "42",
+          "Seven",
+          "42"
+        ]
+      },
+      {
+        "name": "claude-sonnet-5-5-low",
+        "qid": "P03",
+        "lang": "zh-Hans",
+        "words": [
+          "42",
+          "42",
+          "42"
+        ]
+      },
+      {
+        "name": "claude-sonnet-5-5-low",
+        "qid": "P03",
+        "lang": "en",
+        "words": [
+          "42",
+          "42",
+          "42"
+        ]
+      },
+      {
+        "name": "claude-sonnet-5-5-low",
+        "qid": "S01",
+        "lang": "zh-Hans",
+        "words": [
+          "蓝色",
+          "蓝色",
+          "蓝色"
+        ]
+      },
+      {
+        "name": "claude-sonnet-5-5-low",
+        "qid": "S01",
+        "lang": "en",
+        "words": [
+          "Teal",
+          "Teal",
+          "Teal"
+        ]
+      },
+      {
+        "name": "claude-sonnet-5-5-low",
+        "qid": "P04",
+        "lang": "zh-Hans",
+        "words": [
+          "蓝色",
+          "蓝色",
+          "蓝色"
+        ]
+      },
+      {
+        "name": "claude-sonnet-5-5-low",
+        "qid": "P04",
+        "lang": "en",
+        "words": [
+          "Cerulean",
+          "Cerulean",
+          "Cerulean"
+        ]
+      }
+    ]
+  }
+}

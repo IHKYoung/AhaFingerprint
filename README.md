@@ -1,12 +1,49 @@
 # AhaFingerprint · 多语言模型指纹库
 
-**[实验与比较方法](METHOD.md)　·　[固定测试设计](bench/core-v1.json)　·　[原始回答](records/first)　·　[题库](bank)**
+**同一句「说出一座城市」，究竟能帮我们区分多少个模型？**
 
-Multilingual LLM behavioral fingerprinting. Compare independent first answers across languages, prompt variants and model labels. Includes raw observations, a reproducible SQLite build and an offline viewer. Model labels describe requests. They do not authenticate a backend.
+[查看实测结果](RESULTS.md) · [测试与比较方法](METHOD.md) · [下载离线盲测页](https://github.com/IHKYoung/AhaFingerprint/raw/refs/heads/main/quiz.html) · [查看题库](bank) · [查看逐条回答](records/first)
 
-同一个模型，换种语言问，还会想起同一座城市吗？
+Multilingual LLM behavioral fingerprinting with independent first answers, a held-out retrieval test and an offline eight-prompt quiz. The data describe client behavior under the requested model labels. They cannot authenticate a backend. [Reproduction guide in English](REPRODUCE.md).
 
-这里把「首答」定义为**一次新对话里，模型输出的第一个符合题意的答案**。用原文追溯每一票，用同一题的重复记录估计首答分布。观测条件包括模型标签、客户端、推理档位、语言和具体题面。系统提示、训练先验和解码策略仍会产生影响，首答频率不能直接当成词元概率或模型身份证明。
+## 先玩一次
+
+下载 [quiz.html](quiz.html)，用浏览器打开，不用安装软件。对想测的模型开 8 次新对话，每次只发送一条题面。逐格填入首答，点「比较首答」。页面在本机计算与 9 个 Codex 标签的答案重合度，不会发送你的输入。想看选题依据或逐个查询的结果，可以直接切换页签。
+
+## 这次收集了什么
+
+题库有 **52 题、6 种语言、384 条题面**。数据集含 **12 个请求标签、36 批、1,128 条记录**。同一个标签的不同批次并存。并非每个模型都完成了全部题库。
+
+| 分组 | 采集范围 | 条数 | 用途 |
+| --- | --- | ---: | --- |
+| [Codex 核心组](bench/runs.json) | 9 个标签 × 8 题 × 中英双语 × 3 轮 | 432 | 前两轮建库，第三轮逐一匹配 |
+| [Codex 追加组](bench/extra-runs.json) | 同 9 个标签 × 4 条新增题面 × 3 轮 | 108 | 检验筛选题目是否有帮助 |
+| [Antigravity 对照](bench/agy-runs.json) | Gemini Neon 与 Claude Sonnet 各 48 条 | 96 | 同一客户端内的两标签测试 |
+| [本地 Qwen 核心对照](records/first/20261231T151122Z-302eace2.jsonl) | 8 题 × 2 种语言 × 3 轮 | 48 | 41 条有效，7 条无效，保留原文 |
+| [六语覆盖样本](records/first) | 本地 Qwen，每条题面一次 | 384 | 原文供检查，不计分 |
+| [最初的探索](#2026-年-12-月-31-日的第一次实验) | GPT-6.3 Astra 首测与选题复测 | 60 | 记录实验起点，不混入正式比较 |
+
+另存两条数字序列测试摘要，不计入上表。各模型名均为客户端请求标签。客户端默认提示、推理设置、温度、量化和后台路由都可能影响结果。
+
+## 怎样判断一道题好不好
+
+只看答案是否稳定会误导人。中文「说出一种冷色」在前两轮收到了 18 个「蓝色」，同模型重复率和跨模型撞答率都是 100%，区分力得分为零。英文城市题则有两个标签连续回答 Shanghai，另有六个连续回答 Kyoto。
+
+我们在前两轮分别计算同模型重复率和跨模型撞答率，两者相减，每种语言单独排名。先[公开规则](bench/selection-v1.json)，再[锁定排序](bench/selection-reference.json)。第三轮每格只问一次，回答与某个候选的两个参考答案都相同得 1 分，只相同一次得 0.5 分，均不同得 0 分。按题目平均，保留并列。分数衡量在这批题上的重合程度。
+
+| 题组 | 唯一命中 | 并列 | 首位不符 |
+| --- | ---: | ---: | ---: |
+| 原始 16 格 | 6/9 | 1 | 2 |
+| 加上新题的 20 格 | 5/9 | 2 | 2 |
+| 参考轮得分最高的 8 格 | 5/9 | 1 | 3 |
+| 参考轮得分最低的 8 格 | 1/9 | 4 | 4 |
+| 单独使用新增 4 格 | 2/9 | 4 | 3 |
+
+这次实验中，同样只问 8 次，按参考轮选题后能找回更多原标签。增加题数没有保证提升。尤其值得留意的是，`gpt-6-astra` 的 16 格查询和 `gpt-6.1-sol` 的参考分布重合 **87.5%**，超过了它与自己参考分布的重合度。高分也可能匹配错。
+
+在 Antigravity 独立的双候选实验里，两次查询都匹配回原标签。两个模型的英文城市题三轮全答 Tokyo，换一组候选，同一题的价值就可能改变。
+
+每个模型只贡献一次完整测试查询。样本少、候选固定且同系列模型较多，这些结果不能用来判定一个线上服务是否换了模型。详见[完整矩阵、并列项和每轮首答](RESULTS.md)。
 
 ## 先看数据
 
@@ -14,6 +51,7 @@ Multilingual LLM behavioral fingerprinting. Compare independent first answers ac
 
 ```sh
 python3 -B fp.py build
+python3 -B compare.py --check
 open local/index.html
 ```
 
@@ -109,6 +147,15 @@ python3 -B fp.py check
 - 原始副本留在 `local/`。复核出错时可在本地修改复核副本。入库后只允许相同文件重复导入，修改已接纳数据需要明确修改原始文本记录并重新检查。
 
 ## 比较与分享
+
+对一个未知模型完成默认 8 题 × 2 种语言的采样并复核后，可以单独将查询与固定参考库匹配。每格至少 1 次，需完整有效。下方第一条命令只在内存中读取待测批次，查询不会混入参考库。第二条核对已发布的 16 格成绩、选题对照、JSON 和盲测页。
+
+```sh
+python3 -B compare.py --query local/reviewed/批次名.jsonl
+python3 -B compare.py --check
+```
+
+已发布的候选由 `bench/` 下的清单固定。普通导入只扩充本地数据库。用 `python3 -B compare.py --write` 可以从这些清单重新生成 `RESULTS.md`、`bench/results.json` 与 `quiz.html`。若开启新一轮研究，另存新版本的清单、题组和参考排序，避免覆盖原实验。
 
 ```sh
 python3 -B fp.py summary

@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>首答盲测 · AhaFingerprint</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#143c36;--soft:#526a64;--green:#096553;--rust:#994222;--pale:#e6f1e9;--line:#d8e2db;--card:#fffefa;--mono:ui-monospace,Menlo,Consolas,monospace}
+body{margin:0;background:#f7f6ef;color:var(--ink);font:17px/1.6 'LXGW WenKai Screen','LXGW WenKai GB Screen','LXGW WenKai','PingFang SC',system-ui,sans-serif}
+header{background:var(--card);border-bottom:1px solid var(--line)}
+main,header>div{max-width:1110px;padding:20px 28px;margin:auto}
+header>div,.flex,nav,.brand,.actions,.switch{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header>div,.flex{justify-content:space-between}
+.brand b{font-size:23px;line-height:1.25}.brand small{display:block;letter-spacing:.07em;font:11px var(--mono);margin-top:3px}
+h1,h2,h3,p{margin:0}h1{font-size:31px;line-height:1.35}h2{font-size:22px}h3{font-size:19px}h2+p,h1+p{margin-top:5px}
+small,.small,.caption,footer{font-size:14px;color:var(--soft)}
+nav,.switch{border-radius:11px;padding:4px;gap:4px;background:#eff0e7}
+button,select,input{font:inherit;color:var(--ink);border:1px solid #cbdad0;border-radius:9px;background:var(--card);padding:8px 13px;max-width:100%;min-width:0}
+button,select{cursor:pointer}button{color:var(--green);transition:box-shadow .12s}
+button:hover{background:#e4eee2}button:disabled{opacity:.7;cursor:wait}
+button:active,button.pressed{box-shadow:inset 0 0 0 2px #de8244;filter:brightness(.94)}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--rust);outline-offset:3px}
+nav button,.switch button{border:0;background:none;padding:6px 15px}
+button[aria-pressed=true],.primary{color:white;background:var(--green)}
+button.primary:hover{background:#054c40}
+main{padding-top:26px}main>section{padding-bottom:14px}
+.hero{background:var(--pale);border:1px solid #c9ded3;border-radius:18px;padding:23px 26px;gap:20px}
+.hero>div:first-child{flex:1 1 310px}
+.hero .small{max-width:52em}
+.tag{font-size:14px;color:var(--green);margin-bottom:5px;letter-spacing:.05em}
+.paper{background:var(--card);border-radius:15px;border:1px solid var(--line);overflow:hidden}
+.num{font:15px var(--mono);font-variant-numeric:tabular-nums}
+.meter{min-width:150px}.meter b{font:600 23px var(--mono)}.meter small{margin-left:8px}
+.track{display:block;position:relative;background:#d2e3d9;height:7px;overflow:hidden;border-radius:9px;margin-top:9px}
+.track>i{display:block;height:100%;border-radius:9px;background:var(--green)}.hit{color:var(--green)}.miss{color:var(--rust)}
+.caption{margin:18px 0 12px}.caption b{font-size:18px;color:var(--ink)}
+.line{display:grid;grid-template-columns:33px minmax(0,1fr) auto minmax(180px,29%);gap:17px;align-items:center;padding:14px 20px}
+.line+.line,.ranking+.ranking,tbody tr{border-top:1px solid #e2e8e1}
+.line .num{color:var(--soft);font-size:13px}.line p{font-size:19px;overflow-wrap:anywhere}.line button{width:6.5em;font-size:14px;padding:7px 12px}
+.line input{font-size:16px;width:100%;background:#fcfcf8}
+.line input[aria-invalid=true]{border-color:var(--rust)}
+.actions{margin:16px 0;gap:10px}.actions .small{margin-left:4px;flex:1 1 200px}
+#result{margin:18px 0;padding:20px}#result>p{margin-bottom:13px}
+.ranking{display:grid;grid-template-columns:minmax(170px,1fr) 2fr 75px;align-items:center;gap:12px;padding:10px 0}
+.ranking .track{margin-top:0}.ranking .num{text-align:right}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{font-weight:normal;color:var(--soft);font-size:14px}td,th{text-align:left;padding:12px 16px;overflow-wrap:anywhere}
+td:last-child,th:last-child{text-align:right}
+td.num{font-size:14px}tr.focus{background:#e7f2e9}
+.resultgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:16px 0}
+.resultgrid section{min-width:0}
+details{padding:14px 19px;margin-top:16px}summary{cursor:pointer;color:var(--green)}
+details p{margin-top:10px;color:var(--soft)}
+footer{border-top:1px solid var(--line);padding:15px 0 25px;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+@media(max-width:800px){
+ .resultgrid{grid-template-columns:1fr;gap:0}
+ .line{grid-template-columns:25px 1fr auto;gap:8px;padding:13px 15px}
+ .line input{grid-column:2/-1}.line p{font-size:17px}
+ main,header>div{padding:15px 17px}.hero{padding:18px}
+ h1{font-size:25px}.meter{min-width:120px}
+}
+@media(max-width:580px){
+ nav{width:100%}nav button{flex:1;padding:7px 2px}
+ .hero>div:first-child{flex-basis:100%}.hero{gap:12px}
+ .meter{width:100%}.meter b{font-size:20px}
+ th,td{padding:11px 6px;font-size:13px}td.num{font-size:12px}
+ .ranking{grid-template-columns:1fr 60px;gap:6px}
+ .ranking .track{grid-area:2/1/3/3}
+ #result{padding:15px}
+ .actions .small{flex-basis:100%;margin-left:0}
+ .caption{align-items:flex-start}
+}
+@media(prefers-reduced-motion:reduce){button{transition:none}button:active,button.pressed{filter:none}}
+</style></head>
+<body>
+<header><div>
+<div class="brand"><svg viewBox="0 0 56 56" width="43" height="43" fill="none" stroke="#096553" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+<path d="M9 15C18 1 41 2 48 18M5 31C5 5 47 2 51 28M9 39C14 29 6 26 19 18C30 10 45 20 44 32M48 38L47 34M14 44C23 31 10 26 26 22C38 20 39 31 36 39M20 48C26 41 20 27 28 28C36 28 27 41 31 50M38 47L40 41M43 45L44 42M26 52L27 45"/></svg>
+<div><b>模型指纹库</b><small>AhaFingerprint</small></div></div>
+<nav aria-label="视图"><button aria-pressed="true" data-view="quiz">自己测一次</button><button aria-pressed="false" data-view="report">模型对比</button><button aria-pressed="false" data-view="selection">怎么选题</button></nav>
+</div></header>
+<main>
+<section id="quiz">
+<div class="hero flex"><div><div class="tag">离线盲测 · 8 道题</div><h1>它最像哪个模型？</h1>
+<p class="small">每题单独开一个新对话，只发送题面。按照原文填入第一个有效答案，去掉解释和句末标点，保留原语言。</p></div>
+<div class="meter"><b id="done">0 / 8</b><small>已填写</small><span class="track"><i id="fill"></i></span></div></div>
+<div class="caption flex"><b>精简题组</b><span>只在本页计算，刷新后清空。</span></div>
+<form id="form" novalidate>
+<div class="paper" id="questions"></div>
+<div class="actions"><button type="submit" class="primary">比较首答</button><button type="reset">清空</button><span class="small" id="notice" role="status"></span></div>
+</form>
+<section class="paper" id="result" tabindex="-1" hidden></section>
+<details class="paper"><summary>为什么需要开 8 次新对话？</summary>
+<p>前一道题的答案可能影响下一次回答。把每条题面分别发送，能减少这种影响。如果模型列举了几个例子，只取第一个符合题意的答案。如果没有有效的答案，这次测试就保留为空，不要反复追问直到碰到想要的结果。</p>
+<p>页面只和固定的参考库比对。若待测模型不在库中，也可能出现相似结果。答案分布的重合度不等于身份概率。</p></details>
+</section>
+<section id="report" hidden>
+<div class="hero flex"><div><div class="tag">留出测试 · 第三轮</div><h1 id="headline"></h1><p class="small" id="lead"></p></div>
+<label class="small">对比题组　<select id="group" aria-label="对比题组"></select></label></div>
+<div class="caption flex"><b>第三轮的答案与谁最像？</b><span>每个模型在每个题组只测一次。</span></div>
+<div class="paper" id="matches"></div>
+<div class="caption flex"><b>相同候选，不同题组</b><span>并列和零重合都不算命中。</span></div>
+<div class="paper" id="summary"></div>
+<details class="paper"><summary>每个分数怎么算？</summary><p>前两轮用来建立参考分布。每道题的第三轮答案与某个模型前两轮都相同，得 1 分。只相同一次得 0.5 分，都不相同得 0 分。取各题平均值。最高分并列就保留所有首位，不按列表顺序选一个。</p></details>
+</section>
+<section id="selection" hidden>
+<div class="hero"><div class="tag">参考轮 · 20 个题目与语言组合</div><h1>自己会重复，别人不常答</h1>
+<p class="small">同一模型的两次首答相同，记为重复。不同模型之间把前两轮两两配对，计算相同答案占比。两项比例相减后按高低排序，前 8 行组成精简题组。</p></div>
+<div class="caption flex"><b>每道题的区分力</b><span>差值按百分点计算。第三轮不参与选题。</span></div>
+<div class="paper" id="diagnostics"></div>
+</section>
+<footer id="context"></footer>
+</main>
+<script type="application/json" id="source">__QUIZ__</script>
+<script>
+'use strict'
+const $=id=>document.getElementById(id)
+const d=JSON.parse($('source').textContent)
+const node=(tag,text='',cls='')=>{const e=document.createElement(tag);e.textContent=text;e.className=cls;return e}
+const percent=n=>Number((100*n).toFixed(2))+'%'
+const names={hit:'唯一命中',miss:'首位不符',tie:'并列',none:'无重合'}
+const inputs=[]
+const norm=s=>Array.from(s.normalize('NFKC')).map(c=>d.fold[c]??c.toLowerCase()).join('').trim().replace(/\s+/gu,' ').replace(/[.,;:!?。、，；：！？]+$/u,'').trimEnd()
+$('context').textContent='参考库 · '+d.models.length+' 个候选 · '+d.client+' · '+d.version+' · '+d.effort+'　｜　'+d.note
+function table(id,headers,rows,featured=()=>false){
+ const t=node('table'),head=t.createTHead().insertRow(),body=t.createTBody()
+ for(const h of headers){const th=node('th',h);th.scope='col';head.append(th)}
+ rows.forEach((row,i)=>{
+  const r=body.insertRow()
+  if(featured(i))r.className='focus'
+  for(const item of row){
+   const cell=r.insertCell()
+   if(item instanceof HTMLElement)cell.append(item)
+   else {cell.textContent=item;if(typeof item==='string'&&item.endsWith('%'))cell.className='num'}
+  }
+ })
+ $(id).replaceChildren(t)
+}
+function update(){
+ const n=inputs.filter(i=>norm(i.value)).length
+ $('done').textContent=n+' / '+inputs.length
+ $('fill').style.width=100*n/inputs.length+'%'
+ $('notice').textContent='';$('result').hidden=true
+ for(const field of inputs)field.removeAttribute('aria-invalid')
+}
+d.quiz.forEach((item,i)=>{
+ const row=node('div','','line'),p=node('p',item.prompt),copy=node('button','复制题面'),field=node('input')
+ p.lang=item.lang;copy.type='button';copy.setAttribute('aria-live','polite')
+ field.setAttribute('aria-label','第 '+(i+1)+' 题的首答');field.placeholder='填入首答';field.autocomplete='off'
+ field.maxLength=150;field.addEventListener('input',update);inputs.push(field)
+ copy.onclick=async()=>{
+  copy.disabled=true;copy.textContent='复制中…'
+  try{await navigator.clipboard.writeText(item.prompt);copy.textContent='已复制'}
+  catch{const s=window.getSelection(),r=document.createRange();r.selectNodeContents(p);s.removeAllRanges();s.addRange(r);copy.textContent='已选中';$('notice').textContent='请用系统复制命令复制已选题面。'}
+  setTimeout(()=>{copy.textContent='复制题面';copy.disabled=false},1400)
+ }
+ row.append(node('span',String(i+1).padStart(2,'0'),'num'),p,copy,field);$('questions').append(row)
+})
+$('form').onreset=e=>{
+ e.preventDefault()
+ for(const field of inputs)field.value=''
+ update();$('notice').textContent='已清空本次回答。'
+}
+$('form').onsubmit=e=>{
+ e.preventDefault()
+ const blank=inputs.filter(x=>!norm(x.value))
+ if(blank.length){for(const x of blank)x.setAttribute('aria-invalid','true');$('notice').textContent='还有 '+blank.length+' 题缺少有效首答。';blank[0].focus();return}
+ const ranking=d.models.map((name,k)=>{
+  const hits=inputs.reduce((a,input,i)=>a+d.quiz[i].refs[k].filter(x=>x===norm(input.value)).length,0)
+  return {name,share:hits/(2*inputs.length)}
+ }).sort((a,b)=>b.share-a.share)
+ const lead=ranking[0].share,tops=ranking.filter(r=>r.share===lead)
+ const title=lead===0?'没有重合的答案':tops.length>1?tops.length+' 个候选并列首位':'首答最接近 '+tops[0].name
+ const res=$('result')
+ res.replaceChildren(node('h2',title),node('p','最高重合度 '+percent(lead)+'。本次只比较回答，不验证身份。','small'))
+ for(const entry of ranking){
+  const r=node('div','','ranking'),bar=node('span','','track'),f=node('i')
+  f.style.width=100*entry.share+'%';bar.append(f)
+  r.append(node('span',entry.name),bar,node('span',percent(entry.share),'num'));res.append(r)
+ }
+ res.hidden=false;$('notice').textContent='已完成比较。';res.focus({preventScroll:true});res.scrollIntoView({block:'nearest'})
+}
+function draw(){
+ const i=$('group').selectedIndex,selected=d.groups[i]
+ $('headline').textContent=selected.hit+' / '+d.models.length+' 次唯一命中'
+ $('lead').textContent=selected.tie+' 次并列，'+selected.miss+' 次首位不符，'+selected.none+' 次无重合。每个标签只有一组新答案，样本量有限。'
+ table('matches',['查询来源','最高分候选','重合度','结果'],selected.queries.map(q=>[
+ q.name,q.winners.join(' / ')||'—',percent(q.best),node('span',names[q.outcome],q.outcome==='hit'?'hit':'miss')]))
+ table('summary',['题组','命中','并列','首位不符','无重合'],d.groups.map(r=>[r.title,r.hit,r.tie,r.miss,r.none]),j=>i===j)
+}
+for(const item of d.groups)$('group').add(new Option(item.title,item.group))
+$('group').value='top-8';$('group').onchange=draw
+table('diagnostics',['题面','重复','撞答','差值'],d.cells.map(x=>[x.prompt,x.repeats+'/'+d.models.length,percent(x.cross),Number((x.utility*100).toFixed(2))]),i=>i<d.quiz.length)
+for(const b of document.querySelectorAll('nav button')) b.onclick=()=>{
+ for(const other of document.querySelectorAll('nav button')){
+   other.setAttribute('aria-pressed',String(other===b));$(other.dataset.view).hidden=other!==b
+ }
+}
+for(const type of ['pointerdown','keydown','click'])document.addEventListener(type,e=>{
+ if(type==='keydown'&&e.key!=='Enter'&&e.key!==' ')return
+ const b=e.target.closest('button');if(!b||b.disabled)return
+ b.classList.add('pressed');setTimeout(()=>b.classList.remove('pressed'),160)
+},true)
+draw();update()
+</script>
+</body></html>
