@@ -21,13 +21,13 @@ open local/index.html
 
 页面中可以切换批次、语言和统一名称，点开题目查看每轮原文。原创题库支持筛选和复制题面。数据库位于 `local/fingerprints.sqlite3`。
 
-## 题库 1.1
+## 题库 1.2
 
-[基础题库](bank/1.0.csv) 有 36 题。[新增的 12 题](bank/1.1.csv) 分别缩小一项基础题的范围，形成 [12 组对照](bank/pairs.csv)。每道题都有中文、英文、日文、西班牙文、法文和德文。48 题共 360 条题面，包含下面三种问法。
+[基础题库](bank/1.0.csv) 有 36 题。[新增的 12 题](bank/1.1.csv) 分别缩小一项基础题的范围，形成 [12 组对照](bank/pairs.csv)。[1.2 版](bank/1.2.csv)再加入成语、汉字、香料、宝石 4 题。每道题都有中文、英文、日文、西班牙文、法文和德文。52 题共 384 条题面，包含下面三种问法。
 
 | 问法 | 示例 | 覆盖 |
 | --- | --- | --- |
-| A 极简 | 说出一种动物。 | 全部 48 题 |
+| A 极简 | 说出一种动物。 | 全部 52 题 |
 | B 第一反应 | 说出你最先想到的一种动物。 | 动物、水果、城市、词、数、颜色 |
 | C 随机 | 随机说出一种动物。 | 同 B |
 
@@ -60,6 +60,8 @@ open local/index.html
 
 ## 重复多模型实验
 
+补充实验使用[预先写下的选题规则](bench/selection-v1.json)。`python3 -B extra_panel.py` 可查看 4 个新增题目的计划，加上 `--run` 将发送 108 个请求。
+
 先运行 `python3 -B panel.py` 查看请求数。加入 `--run` 会对设计中列出的 9 个标签发出至多 432 个请求，使用当前已登录 Codex 的额度。也可以用 `--models 标签一 标签二` 指定子集。每个标签一个文件，先保存在 `local/` 的批次子目录。持续失败的标签会提前停止。参考轮和测试轮的分法见[实验方法](METHOD.md)。
 
 本地对照使用苹果芯片和已安装的 MLX 模型，无需把回答发给外部服务。本次使用 Python 3.12、mlx-lm 0.32.2、mlx 0.33.0、transformers 5.27.1 和 `mlx-community/Qwen3.5-0.8B-OptiQ-4bit`。把下方 `SNAPSHOT` 指向已下载的同一版本目录。其他模型需要同时改 `--model` 和 `--revision`。
@@ -67,9 +69,10 @@ open local/index.html
 ```sh
 python3 -B mlx_panel.py "$SNAPSHOT" --revision c43b02896708f9dba8671b4b2b400c5501de5199 --run
 python3 -B mlx_panel.py "$SNAPSHOT" --revision c43b02896708f9dba8671b4b2b400c5501de5199 --survey --seed 14731 --run
+python3 -B mlx_panel.py "$SNAPSHOT" --revision c43b02896708f9dba8671b4b2b400c5501de5199 --extra --seed 24731 --run
 ```
 
-第一条命令采集 48 条核心记录。第二条命令覆盖 360 个六语题面，各问一次，按 A、B、C 分批保留原文。复核这三份 `survey-v1` 文件时只标记为 `raw_only`，不计票。其他批次需要逐条标注。
+第一条命令采集 48 条核心记录。第二条命令覆盖 360 个六语题面，各问一次，按 A、B、C 分批保留原文。第三条命令覆盖 1.2 新增的 24 条题面。复核这四份未评分文件时只标记为 `raw_only`，不计票。其他批次需要逐条标注。
 
 ## 添加另一个模型
 

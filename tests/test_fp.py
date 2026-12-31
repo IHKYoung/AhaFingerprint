@@ -43,7 +43,7 @@ class FingerprintTests(unittest.TestCase):
         return path
 
     def test_catalog_and_independent_prompts(self):
-        self.assertEqual(fp.build(check=True), dict(questions=48, prompts=360, pairs=12,
+        self.assertEqual(fp.build(check=True), dict(questions=52, prompts=384, pairs=12,
                                                    runs=0, observations=0, external_checks=0))
         self.assertFalse(fp.DB.exists())
         self.assertFalse((fp.LOCAL / 'open.js').exists())

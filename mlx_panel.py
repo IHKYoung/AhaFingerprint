@@ -17,10 +17,12 @@ def main():
     ap.add_argument('--seed', type=int, default=731)
     ap.add_argument('--model', default='mlx-community/Qwen3.5-0.8B-OptiQ-4bit')
     ap.add_argument('--revision', required=True, help='model revision, not a local path')
-    ap.add_argument('--survey', action='store_true', help='separate one-pass coverage of all 360 prompts')
+    mode = ap.add_mutually_exclusive_group()
+    mode.add_argument('--survey', action='store_true', help='one pass of the original 360 prompts')
+    mode.add_argument('--extra', action='store_true', help='one pass of the 24 additional prompts')
     args = ap.parse_args()
     if not args.run:
-        print('360 local calls' if args.survey else '48 local calls')
+        print('360 local calls' if args.survey else '24 local calls' if args.extra else '48 local calls')
         return
     if not (args.snapshot/'config.json').is_file():
         ap.error('no local model found')
@@ -32,8 +34,11 @@ def main():
     model, tokenizer = load(str(args.snapshot.resolve()))
     sampler = make_sampler(temp=0.7, top_p=0.8, top_k=20)
     for variant in ('ABC' if args.survey else 'A'):
-        if args.survey:
-            ids = sorted({qid for qid, v, _ in collect.questions() if v == variant})
+        if args.extra:
+            ids = sorted({qid for (qid,v,_), d in collect.questions().items() if v == variant and d[3]=='1.2'})
+            langs, repeats, note = list(collect.LANGS), 1, 'survey-v2'
+        elif args.survey:
+            ids = sorted({qid for (qid,v,_), d in collect.questions().items() if v == variant and d[3]<=SPEC['bank']})
             langs, repeats, note = list(collect.LANGS), 1, 'survey-v1'
         else:
             ids, langs = SPEC['ids'], SPEC['languages']
@@ -43,7 +48,7 @@ def main():
         path.parent.mkdir(parents=True, exist_ok=False)
         print(run, flush=True)
         seed = args.seed + 1000 * 'ABC'.index(variant)
-        append(path, dict(format='first-answer-v1', id=run, bank=SPEC['bank'], model=args.model,
+        append(path, dict(format='first-answer-v1', id=run, bank='1.2' if args.extra else SPEC['bank'], model=args.model,
             provider='local', client='mlx-lm', version=version('mlx-lm'), effort='thinking disabled',
             settings=(f'revision {args.revision} / mlx {version("mlx")} / transformers {version("transformers")} / '
                       f'temperature 0.7 / top_p 0.8 / top_k 20 / max_tokens 128 / seed base {seed}'),

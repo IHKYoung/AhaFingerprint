@@ -76,7 +76,7 @@ def review(path):
         exact(row, [*ROW, 'prompt'])
         if row['status'] != 'pending':
             continue
-        if header['note']=='survey-v1':
+        if header['note'] in ('survey-v1','survey-v2'):
             row['status'] = 'raw_only'
             continue
         print(f"\n第 {row['round']} 轮 · {row['qid']} · {row['lang']}　{row['prompt']}\n{row['raw']!r}")
@@ -105,7 +105,7 @@ def insert_run(db, path):
     entries = objects(path)
     h = next(entries, None)
     exact(h, [*FIELDS, 'format', 'ids', 'languages'])
-    require(h['format']=='first-answer-v1' and h['bank'] in ('1.0', VERSION), '未知格式或题库版本')
+    require(h['format']=='first-answer-v1' and h['bank'] in ('1.0', '1.1', VERSION), '未知格式或题库版本')
     require(SAFE_ID.fullmatch(h['id']) and path.name==h['id']+'.jsonl', '批次名和文件名不一致')
     require(1 <= h['repeats'] <= 10000 and set(h['languages']) <= set(LANGS), '重复数或语言无效')
     prompts = {(q,lang):p for q,lang,p in db.execute(
@@ -122,7 +122,7 @@ def insert_run(db, path):
         require(key in cells and 1<=r['round']<=h['repeats'], f'第 {n} 条超出批次计划')
         require(r['prompt']==prompts[key], f'第 {n} 条题面与题库不一致')
         require(datetime.fromisoformat(r['at'].replace('Z','+00:00')).tzinfo is not None, '缺少时区')
-        if h['note']=='survey-v1':
+        if h['note'] in ('survey-v1','survey-v2'):
             require(r['status']=='raw_only' and r['raw'].strip() and h['repeats']==1,
                     '全题库单次采集须有原文且不计票')
         else:

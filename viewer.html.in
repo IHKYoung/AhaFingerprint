@@ -87,7 +87,7 @@ dialog article{grid-template-columns:1fr}dialog{padding:18px}.tile{padding:14px}
 <p class="help small">点一行查看每次回答的原文。分母为该语言的有效次数，未采集和无效回答会单独标注。颜色只区分两侧语言。</p>
 </section>
 <section id="bank" hidden>
-<div class="hero"><div><span class="eyebrow">题库 1.1</span><h2>每次只问一句</h2><p class="small">每张卡只复制题面。在新对话中单独提问，不提供候选答案。</p></div><div class="metrics" id="totals"></div></div>
+<div class="hero"><div><span class="eyebrow">题库 1.2</span><h2>每次只问一句</h2><p class="small">每张卡只复制题面。在新对话中单独提问，不提供候选答案。</p></div><div class="metrics" id="totals"></div></div>
 <div class="row opts spread"><input type="search" aria-label="查找题目" id="search" placeholder="查题号、主题或题面">
 <div class="row"><select aria-label="范围" id="subset"><option value="all">全部题目</option><option value="core">核心对照</option><option value="extended">扩展对照</option></select><select aria-label="题面语言" id="language"></select><select aria-label="问法" id="variant"><option value="A">A 极简</option><option value="B">B 第一反应</option><option value="C">C 随机</option></select></div></div>
 <div id="catalogue"></div></section>
@@ -174,7 +174,7 @@ function draw(){
  $('detail').textContent=[r.provider,r.client,r.effort,'问法 '+r.variant,r.note].filter(Boolean).join(' · ')
  metric('metrics',new Set(items.map(s=>s.qid)).size,'题目')
  metric('metrics',r.repeats,'每题轮数')
- if(r.note==='survey-v1')metric('metrics',items.length,'原文 · 未计分')
+ if(r.note.startsWith('survey-v'))metric('metrics',items.length,'原文 · 未计分')
  else metric('metrics',items.filter(x=>x.first).length+'/'+items.length,'有效回答')
  const left=$('left').value,right=$('right').value
  const head=el('div','hd topic')

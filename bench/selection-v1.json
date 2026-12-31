@@ -1,0 +1,15 @@
+{
+  "id": "selection-v1",
+  "bank": "1.2",
+  "base": "core-v1",
+  "blocks": [
+    {"ids": ["T01", "T02"], "languages": ["zh-Hans"]},
+    {"ids": ["T03", "T04"], "languages": ["en"]}
+  ],
+  "reference_rounds": [1, 2],
+  "test_round": 3,
+  "utility": "same-model exact repeat rate minus different-model reference agreement",
+  "tie_order": "question id then language, ascending",
+  "shortlist": 8,
+  "comparisons": ["all-16", "all-20", "top-8", "bottom-8", "new-4"]
+}
