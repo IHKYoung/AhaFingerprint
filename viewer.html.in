@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>模型指纹库 · AhaFingerprint</title>
+<style>
+:root{--ink:#163b36;--green:#0c6456;--rust:#a34425;--soft:#586e67;--paper:#f7f6ef;--line:#d9ded4;--panel:#fffefa;--bg:#e1eee6;--mono:ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.55 'LXGW WenKai Screen','LXGW WenKai GB Screen','LXGW WenKai','PingFang SC',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}h1{font-size:23px}h2{font-size:29px;line-height:1.35}h3{font-size:19px}
+.small,small{font-size:14px;color:var(--soft)}.mono{font:12px/1.6 var(--mono);letter-spacing:.03em}
+.row,header>div,.brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.spread,header>div{justify-content:space-between}
+main,header>div{max-width:1150px;margin:auto;padding:0 30px}
+header{background:var(--panel);border-bottom:1px solid var(--line)}header>div{min-height:78px}
+.brand small{display:block;letter-spacing:.12em;font-size:11px}
+svg{color:var(--green)}
+button,select,input{min-width:0;max-width:100%;background:var(--panel);color:var(--ink);border-radius:8px;border:1px solid #ccd6cc;padding:8px 13px;font:inherit}
+button,select{cursor:pointer}button{transition:box-shadow .12s,background .12s;color:var(--green)}
+button:hover{background:var(--bg)}button:active,button.pressed{box-shadow:inset 0 0 0 2px #d07e47;filter:brightness(.94)}
+button:disabled{color:var(--soft);cursor:default}
+@media(prefers-reduced-motion:reduce){button{transition:none}button:active,button.pressed{filter:none}}
+:focus-visible{outline:2px solid var(--rust);outline-offset:2px}
+[hidden]{display:none!important}nav{display:flex;background:#eff0e8;border-radius:11px;padding:4px;gap:4px}
+nav button{border:none;background:transparent;padding:6px 14px;color:var(--soft);transition-property:box-shadow}
+nav button[aria-pressed=true]{background:var(--green);color:white}
+.status{display:flex;align-items:center;gap:8px}.status:before{content:"";height:7px;width:7px;background:#419b70;border-radius:50%}
+main{padding-top:29px;padding-bottom:38px}
+.hero{border:1px solid #cdded2;background:#e5efe7;padding:21px 25px;border-radius:16px;display:flex;align-items:center;gap:16px;justify-content:space-between;flex-wrap:wrap}
+.eyebrow{display:block;color:var(--green);font-size:13px;letter-spacing:.09em;margin-bottom:3px}
+.hero p{margin-top:4px}.metrics{display:flex;gap:26px}.metrics b{display:block;font:600 26px/1.4 var(--mono)}.metrics .small{font-size:13px}
+.opts{margin:22px 0 14px}.opts label{font-size:14px;color:var(--soft);display:flex;align-items:center;gap:9px;max-width:100%}
+.opts select{font-size:15px}input[type=checkbox]{accent-color:var(--green);width:17px;height:17px;margin:0}
+.paper{background:var(--panel);border:1px solid var(--line);border-radius:15px;overflow:hidden}
+.topic{width:100%;display:grid;grid-template-columns:174px 1fr 1fr 26px;text-align:left;align-items:center;padding:16px 22px;gap:13px;border-radius:0;min-width:0;color:var(--ink);border:0;border-top:1px solid #e2e5de}
+.topic:hover{background:#f0f7f0}
+.hd{color:var(--soft);font-size:14px;padding:12px 22px;background:#f0f2ea;border:none}
+.topic.pair{border-top:1px solid #c8d5cb}
+.topic b{font-size:18px}.topic small{display:block}
+.topic .mono{display:inline-block;color:var(--soft);font-size:12px;margin-top:2px}
+@media(min-width:641px){.topic>span:first-child>.mono{display:block}}
+.cell{display:flex;flex-direction:column;gap:5px;min-width:0}
+.cell>span{display:flex;align-items:center;gap:9px}.cell i{flex:none;width:46px;height:6px;background:#e1eee6;border-radius:4px;overflow:hidden}
+.cell i em{display:block;height:100%;background:var(--green);border-radius:4px}
+.cell.second i{background:#f5e6dc}.cell.second i em{background:#c4653a}
+.cell strong{font-weight:500;overflow-wrap:anywhere;line-height:1.35}.cell .mono{flex:none}
+.arrow{color:#789187;font-size:21px;align-self:center;text-align:center}
+.green{color:var(--green)}.rust{color:var(--rust)}
+.help{margin:13px 1px 0}.pairlabel{color:var(--green);font-size:13px;margin-left:7px}
+select#batch{max-width:360px;width:100%}
+label.pick{flex:1;min-width:min(100%,310px);white-space:nowrap}
+#catalogue{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.tile{padding:17px 20px;display:flex;flex-direction:column;gap:9px}
+.tile .prompt{font-size:19px}.tile button{font-size:14px;padding:5px 14px;min-width:92px}
+.tile button.copied{color:white;background:var(--green)}
+.tight{gap:6px}
+input[type=search]{width:250px}
+dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:22px 25px;width:min(740px,94%);max-height:86vh}
+dialog::backdrop{background:#113a3859}dialog h2{font-size:24px}
+dialog article{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:19px}
+dialog p,dialog div{overflow-wrap:anywhere}dialog section{min-width:0}
+.record{border-top:1px solid var(--line);margin-top:13px;padding-top:13px}.record p{white-space:pre-wrap;margin:5px 0;font-size:18px}
+dialog .small{font-size:13px}.empty{padding:24px}
+#external article{padding:18px 22px;margin-top:15px}#external .score{font:600 23px/1.55 var(--mono);color:var(--green)}
+@media(max-width:850px){main,header>div{padding-left:18px;padding-right:18px}.status{display:none}.topic{grid-template-columns:125px 1fr 1fr 17px;padding:14px 15px}.cell i{width:26px}.hero{padding:19px}.metrics{gap:17px}.opts{gap:10px}#catalogue{grid-template-columns:1fr}}
+@media(max-width:640px){header>div{padding-top:10px;padding-bottom:12px;gap:11px}nav{width:100%}nav button{flex:1;padding:6px 3px;font-size:15px}.brand small{font-size:10px}.brand h1{font-size:21px}main{padding-top:16px}h2{font-size:24px}.hero{gap:13px}.metrics{width:100%;justify-content:space-between}.metrics b{font-size:21px}
+.opts{margin:15px 0;gap:10px}.opts label{white-space:nowrap;gap:6px}.opts select{padding:7px}.opts .pick{min-width:100%}
+.topic{grid-template-columns:1fr 1fr;gap:9px;padding:14px 13px;position:relative}.topic>span:first-child{grid-column:1/3;display:flex;gap:10px;align-items:center}.topic.hd>span:first-child{display:none}.topic .arrow{position:absolute;right:15px;top:9px}.topic b{font-size:17px}.hd{padding:8px 13px}.cell i{display:none}.cell>span{gap:5px}.cell strong{font-size:15px}.cell strong:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);margin-right:5px}.cell.second strong:before{background:#c4653a}.cell .mono{font-size:11px}
+dialog article{grid-template-columns:1fr}dialog{padding:18px}.tile{padding:14px}.opts .row{gap:8px}.opts input[type=search]{width:100%}}
+</style>
+<body>
+<header><div>
+<div class="brand"><svg width="44" height="48" aria-hidden="true" viewBox="0 0 108 120" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round">
+<path d="M24 15C41 3 67 2 86 16M8 44C14 12 68 1 92 33M6 58Q5 68 3 73M100 44Q104 53 103 64M8 84C20 66 7 43 31 29C48 18 70 21 84 36C98 50 88 66 102 81M15 92C29 70 15 49 36 36C57 23 82 36 84 57C85 68 90 81 97 90M21 99C40 75 24 56 41 44C55 34 72 44 74 58Q76 81 91 98M29 105Q45 86 44 65C43 53 50 49 56 51Q64 53 65 63Q68 88 83 105M54 60Q54 90 37 110M46 114Q52 107 57 96Q63 106 72 111M55 117L58 112L62 117M57 77Q60 86 63 90"/></svg>
+<div><h1>模型指纹库</h1><small class="mono">AhaFingerprint</small></div></div>
+<nav aria-label="视图"><button data-view="profile" aria-pressed="true">首答对照</button><button data-view="bank" aria-pressed="false">原创题库</button><button data-view="external" aria-pressed="false">数字记录</button></nav>
+<span class="status small">离线快照</span></div></header>
+<main>
+<section id="profile">
+<div class="hero"><div><span class="eyebrow">多语言首答实验</span><h2 id="name"></h2><p class="small" id="detail"></p></div><div class="metrics" id="metrics"></div></div>
+<div class="opts row spread" id="controls">
+<label class="pick">采样批次<select id="batch"></select></label>
+<div class="row"><label>左侧<select id="left"></select></label><label>右侧<select id="right"></select></label></div>
+<label><input id="norm" type="checkbox">统一名称</label>
+</div>
+<div id="grid" class="paper"></div>
+<p class="help small">点一行查看每次回答的原文。分母为该语言的有效次数，未采集和无效回答会单独标注。颜色只区分两侧语言。</p>
+</section>
+<section id="bank" hidden>
+<div class="hero"><div><span class="eyebrow">题库 1.1</span><h2>每次只问一句</h2><p class="small">每张卡只复制题面。在新对话中单独提问，不提供候选答案。</p></div><div class="metrics" id="totals"></div></div>
+<div class="row opts spread"><input type="search" aria-label="查找题目" id="search" placeholder="查题号、主题或题面">
+<div class="row"><select aria-label="范围" id="subset"><option value="all">全部题目</option><option value="core">核心对照</option><option value="extended">扩展对照</option></select><select aria-label="题面语言" id="language"></select><select aria-label="问法" id="variant"><option value="A">A 极简</option><option value="B">B 第一反应</option><option value="C">C 随机</option></select></div></div>
+<div id="catalogue"></div></section>
+<section id="external" hidden><div class="hero"><div><span class="eyebrow">独立记录</span><h2>数字序列测试</h2><p class="small">每轮分析三段长数列，和逐题采集的自然首答分开统计。置信度只在对应参考库内比较。</p></div></div><div id="numeric"></div></section>
+</main>
+<dialog id="modal"><div class="row spread"><h2 id="modalTitle"></h2><button id="close">关闭</button></div><p id="meta" class="small"></p><article id="evidence"></article></dialog>
+<script type="application/json" id="source">__DATA__</script>
+<script>
+const $=id=>document.getElementById(id)
+const data=JSON.parse($('source').textContent)
+document.querySelector('.status').textContent+=' · '+data.samples.filter(s=>s.first).length+' 条首答'
+const language={'zh-Hans':'中文',en:'英语',ja:'日语',es:'西语',fr:'法语',de:'德语'}
+const el=(tag,cls='',text='')=>{const n=document.createElement(tag);n.className=cls;n.textContent=text;return n}
+const labels={single:'单答',multiple:'多答',error:'请求失败',invalid:'无有效答案'}
+const titles=new Map(data.questions.map(q=>[q.qid,q.topic]))
+const pairOrder=data.pairs.flatMap(g=>[g.wide,g.narrow])
+const order=[...new Set([...pairOrder,...data.questions.map(q=>q.qid)])]
+const prompts=new Map(data.prompts.map(p=>[[p.qid,p.lang,p.variant].join('-'),p.prompt]))
+const promptFor=(q,lang,v)=>prompts.get([q,lang,v].join('-'))
+const rows=(q,lang)=>data.samples.filter(x=>x.run_id===$('batch').value&&x.qid===q&&x.lang===lang)
+const run=()=>data.runs.find(r=>r.id===$('batch').value)
+function metric(box,n,what){const a=el('span','small',what);a.prepend(el('b','',n));$(box).append(a)}
+function cardCopy(parent,p){
+ const b=el('button','','复制题面');b.setAttribute('aria-live','polite')
+ b.onclick=async()=>{
+  b.disabled=true;b.textContent='复制中…'
+  try{await navigator.clipboard.writeText(p.textContent);b.textContent='已复制';b.classList.add('copied')}
+  catch{const s=window.getSelection(),range=document.createRange();range.selectNodeContents(p);s.removeAllRanges();s.addRange(range);b.textContent='已选中，请手动复制'}
+  setTimeout(()=>{b.textContent='复制题面';b.disabled=false;b.classList.remove('copied')},1800)
+ }
+ parent.append(b)
+}
+function openRecord(q){
+ const r=run()
+ $('modalTitle').textContent=q+' · '+titles.get(q)
+ $('meta').textContent=[r.model,r.client,r.version,r.effort,r.settings,r.id].join(' · ')
+ $('evidence').replaceChildren()
+ for(const lang of new Set([$('left').value,$('right').value])){
+  const section=el('section'),prompt=el('p','',promptFor(q,lang,r.variant))
+  prompt.lang=lang
+  section.append(el('b','green',language[lang]),prompt)
+  const selected=rows(q,lang)
+  if(!selected.length)section.append(el('p','small','未采集'))
+  for(const s of selected){
+   const n=el('div','record')
+   n.append(el('div','small','第 '+s.round+' 轮 · '+labels[s.status]+' · '+new Date(s.at).toLocaleTimeString()),
+   el('p','',s.raw||'（无文本）'))
+   if(s.first)n.append(el('div','small','首答　'+s.first+(s.concept?'　／　统一名称　'+s.concept:'')))
+   section.append(n)
+  }
+  $('evidence').append(section)
+ }
+ $('modal').showModal()
+}
+function cell(list,second){
+ const wrap=el('span','cell'+(second?' second':''))
+ const counts=new Map()
+ let total=0
+ for(const s of list){
+  if(!s.first)continue
+  const key=$('norm').checked?s.answer:s.first
+  counts.set(key,(counts.get(key)||0)+1);total++
+ }
+ if(!list.length)wrap.append(el('span','small','未采集'))
+ for(const [answer,n] of [...counts].sort((a,b)=>b[1]-a[1])){
+  const line=el('span'),bar=el('i'),fill=el('em')
+  fill.style.width=(n/total*100)+'%';bar.append(fill)
+  line.append(bar,el('strong','',answer),el('span','mono',n+'/'+total))
+  wrap.append(line)
+ }
+ const invalid=list.filter(x=>x.status==='invalid').length, errors=list.length-total-invalid
+ if(invalid||errors)wrap.append(el('span','small','无效 '+invalid+' · 失败 '+errors))
+ return wrap
+}
+function draw(){
+ const r=run(),grid=$('grid');grid.replaceChildren();$('metrics').replaceChildren()
+ if(!r){$('name').textContent='还没有首答记录';$('controls').hidden=true;grid.append(el('p','empty','打开原创题库选题，或导入已核对的采样批次。'));return}
+ const items=data.samples.filter(s=>s.run_id===r.id)
+ $('name').textContent=r.model
+ $('detail').textContent=[r.provider,r.client,r.effort,'问法 '+r.variant,r.note].filter(Boolean).join(' · ')
+ metric('metrics',new Set(items.map(s=>s.qid)).size,'题目')
+ metric('metrics',r.repeats,'每题轮数')
+ metric('metrics',items.filter(x=>x.first).length+'/'+items.length,'有效回答')
+ const left=$('left').value,right=$('right').value
+ const head=el('div','hd topic')
+ head.append(el('span','','题目'),el('span','green',language[left]),el('span','rust',language[right]),el('span'))
+ grid.append(head)
+ const ids=new Set(items.map(x=>x.qid))
+ for(const q of order.filter(q=>ids.has(q))){
+  const narrow=data.pairs.some(p=>p.narrow===q)
+  const line=el('button','topic'+(narrow?'':' pair')),name=el('span')
+  name.append(el('b','',titles.get(q)),el('small','mono',q+'    '+(narrow?'限定范围':'基础题')))
+  line.append(name,cell(rows(q,left),false),cell(rows(q,right),true),el('span','arrow','›'))
+  line.onclick=()=>openRecord(q)
+  grid.append(line)
+ }
+}
+function catalog(){
+ const term=$('search').value.trim().toLowerCase(),kind=$('subset').value
+ const ids=kind==='all'?order:data.pairs.filter(p=>p.panel===kind).flatMap(p=>[p.wide,p.narrow])
+ const lang=$('language').value,v=$('variant').value,box=$('catalogue')
+ box.replaceChildren()
+ for(const id of ids){
+  const text=promptFor(id,lang,v)
+  if(!text||!(id+' '+titles.get(id)+' '+text).toLowerCase().includes(term))continue
+  const article=el('article','tile paper'),head=el('div','row spread'),p=el('p','prompt',text)
+  p.lang=lang;head.append(el('span','small',id+' · '+titles.get(id)))
+  cardCopy(head,p);article.append(head,p);box.append(article)
+ }
+ if(!box.childElementCount)box.append(el('div','paper empty','没有符合条件的题面。试试 A 极简问法。'))
+}
+for(const id of ['left','right','language']){
+ for(const [value,name] of Object.entries(language))$(id).add(new Option(name,value))
+}
+$('right').value='en'
+for(const r of data.runs){
+ const items=data.samples.filter(s=>s.run_id===r.id)
+ const at=items.map(s=>s.at).sort()[0]
+ const n=new Date(at).toLocaleString('zh-CN',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false})
+ $('batch').add(new Option(n+'  ·  '+r.model+'  ·  '+items.length+' 条',r.id))
+}
+function pick(){
+ const choices=[...new Set(data.samples.filter(x=>x.run_id===$('batch').value).map(x=>x.lang))]
+ if(!choices.includes($('left').value))$('left').value=choices.includes('zh-Hans')?'zh-Hans':choices[0]||'zh-Hans'
+ if(!choices.includes($('right').value)||$('right').value===$('left').value)$('right').value=choices.find(x=>x!==$('left').value)||($('left').value==='en'?'zh-Hans':'en')
+ draw()
+}
+if(data.runs.length){
+ const largest=data.runs.slice().sort((a,b)=>data.samples.filter(s=>s.run_id===b.id).length-data.samples.filter(s=>s.run_id===a.id).length)[0]
+ $('batch').value=largest.id
+}
+$('batch').onchange=pick
+for(const id of ['left','right','norm'])$(id).onchange=draw
+for(const id of ['language','variant','subset','search'])$(id).oninput=catalog
+$('close').onclick=()=>$('modal').close()
+for(const b of document.querySelectorAll('nav button')){
+ b.onclick=()=>{
+  for(const other of document.querySelectorAll('nav button')){
+   other.setAttribute('aria-pressed',String(other===b))
+   $(other.dataset.view).hidden=other!==b
+  }
+ }
+}
+metric('totals',data.questions.length,'题目');metric('totals',data.pairs.length,'对照组');metric('totals',data.prompts.length,'六语题面')
+for(const e of data.external){
+ const a=el('article','paper'),row=el('div','row spread')
+ row.append(el('h3','',e.method+'  ·  第 '+e.round+' 轮　'+e.top_model),el('span','score',(100*e.probability).toFixed(2)+'%'))
+ a.append(row,el('p','small','请求 '+e.model+' · '+e.effort+'　／　有效序列 '+e.accepted+'　／　失败 '+e.failed+'　／　'+e.numbers+' 个整数　／　'+e.candidates+' 个候选'),
+ el('p','small','记录 '+e.id+' · 参考库 '+e.bank_at.slice(0,10)))
+ $('numeric').append(a)
+}
+if(!data.external.length)$('numeric').append(el('p','empty','暂无数字测试记录。'))
+for(const type of ['pointerdown','keydown','click'])document.addEventListener(type,e=>{
+ if(type==='keydown'&&e.key!=='Enter'&&e.key!==' ')return
+ const b=e.target.closest('button');if(!b||b.disabled)return
+ b.classList.add('pressed');setTimeout(()=>b.classList.remove('pressed'),160)
+},true)
+pick();catalog()
+</script>
+</body>
+</html>

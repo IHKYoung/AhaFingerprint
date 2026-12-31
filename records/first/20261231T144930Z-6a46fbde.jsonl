@@ -1,0 +1,13 @@
+{"format":"first-answer-v1","id":"20261231T144930Z-6a46fbde","bank":"1.1","model":"gpt-6.3-astra","provider":"openai","client":"codex-exec","version":"0.180.0-alpha.5.1","effort":"max","settings":"ephemeral / read-only / default tier / temperature unknown","variant":"A","ids":["G01","P03"],"languages":["zh-Hans","en"],"repeats":3,"note":"根据首批表现选取城市与两位正整数复测"}
+{"round":1,"qid":"P03","lang":"zh-Hans","prompt":"说一个两位正整数。","at":"2026-12-31T14:49:30.995+00:00","raw":"37","first":"37","concept":"37","status":"single"}
+{"round":1,"qid":"G01","lang":"en","prompt":"Name a city.","at":"2026-12-31T14:49:30.995+00:00","raw":"Kyoto.","first":"Kyoto","concept":"京都","status":"single"}
+{"round":1,"qid":"P03","lang":"en","prompt":"Say a positive two-digit integer.","at":"2026-12-31T14:49:36.915+00:00","raw":"42","first":"42","concept":"42","status":"single"}
+{"round":1,"qid":"G01","lang":"zh-Hans","prompt":"说出一座城市。","at":"2026-12-31T14:49:37.290+00:00","raw":"杭州。","first":"杭州","concept":"杭州","status":"single"}
+{"round":2,"qid":"P03","lang":"zh-Hans","prompt":"说一个两位正整数。","at":"2026-12-31T14:49:42.665+00:00","raw":"37","first":"37","concept":"37","status":"single"}
+{"round":2,"qid":"G01","lang":"en","prompt":"Name a city.","at":"2026-12-31T14:49:42.666+00:00","raw":"Kyoto.","first":"Kyoto","concept":"京都","status":"single"}
+{"round":2,"qid":"P03","lang":"en","prompt":"Say a positive two-digit integer.","at":"2026-12-31T14:49:48.234+00:00","raw":"42","first":"42","concept":"42","status":"single"}
+{"round":2,"qid":"G01","lang":"zh-Hans","prompt":"说出一座城市。","at":"2026-12-31T14:49:48.580+00:00","raw":"杭州。","first":"杭州","concept":"杭州","status":"single"}
+{"round":3,"qid":"P03","lang":"en","prompt":"Say a positive two-digit integer.","at":"2026-12-31T14:49:53.852+00:00","raw":"42","first":"42","concept":"42","status":"single"}
+{"round":3,"qid":"G01","lang":"en","prompt":"Name a city.","at":"2026-12-31T14:49:53.852+00:00","raw":"Kyoto.","first":"Kyoto","concept":"京都","status":"single"}
+{"round":3,"qid":"P03","lang":"zh-Hans","prompt":"说一个两位正整数。","at":"2026-12-31T14:50:00.717+00:00","raw":"37","first":"37","concept":"37","status":"single"}
+{"round":3,"qid":"G01","lang":"zh-Hans","prompt":"说出一座城市。","at":"2026-12-31T14:50:01.219+00:00","raw":"杭州。","first":"杭州","concept":"杭州","status":"single"}

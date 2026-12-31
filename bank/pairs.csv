@@ -1,0 +1,13 @@
+wide,narrow,panel
+N01,P01,core
+G01,P02,core
+W05,P03,core
+S01,P04,core
+N02,P05,extended
+H03,P06,extended
+D01,P07,extended
+S04,P08,extended
+D05,P09,extended
+H06,P10,extended
+G05,P11,extended
+W03,P12,extended

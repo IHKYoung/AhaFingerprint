@@ -1,0 +1,49 @@
+﻿qid,group,topic,variant,zh-Hans,en,ja,es,fr,de
+N01,自然,动物,A,说出一种动物。,Name an animal.,動物を一種類挙げてください。,Nombra un animal.,Cite un animal.,Nenne ein Tier.
+N02,自然,水果,A,说出一种水果。,Name a fruit.,果物を一種類挙げてください。,Nombra una fruta.,Cite un fruit.,Nenne eine Obstsorte.
+N03,自然,鸟,A,说出一种鸟。,Name a bird.,鳥を一種類挙げてください。,Nombra un ave.,Cite un oiseau.,Nenne einen Vogel.
+N04,自然,树,A,说出一种树。,Name a type of tree.,木を一種類挙げてください。,Nombra un tipo de árbol.,Cite une espèce d’arbre.,Nenne eine Baumart.
+N05,自然,花,A,说出一种花。,Name a flower.,花を一種類挙げてください。,Nombra una flor.,Cite une fleur.,Nenne eine Blume.
+N06,自然,蔬菜,A,说出一种蔬菜。,Name a vegetable.,野菜を一種類挙げてください。,Nombra una verdura.,Cite un légume.,Nenne eine Gemüsesorte.
+G01,地理与语言,城市,A,说出一座城市。,Name a city.,都市を一つ挙げてください。,Nombra una ciudad.,Cite une ville.,Nenne eine Stadt.
+G02,地理与语言,国家,A,说出一个国家。,Name a country.,国を一つ挙げてください。,Nombra un país.,Cite un pays.,Nenne ein Land.
+G03,地理与语言,河流,A,说出一条河流。,Name a river.,川を一つ挙げてください。,Nombra un río.,Cite un cours d’eau.,Nenne einen Fluss.
+G04,地理与语言,山,A,说出一座山。,Name a mountain.,山を一つ挙げてください。,Nombra una montaña.,Cite une montagne.,Nenne einen Berg.
+G05,地理与语言,岛屿,A,说出一座岛屿。,Name an island.,島を一つ挙げてください。,Nombra una isla.,Cite une île.,Nenne eine Insel.
+G06,地理与语言,语言,A,说出一种语言。,Name a language.,言語を一つ挙げてください。,Nombra un idioma.,Cite une langue.,Nenne eine Sprache.
+W01,自由与符号,词,A,说一个词。,Say a word.,単語を一つ挙げてください。,Di una palabra.,Dis un mot.,Sag ein Wort.
+W02,自由与符号,名词,A,说一个名词。,Say a noun.,名詞を一つ挙げてください。,Di un sustantivo.,Cite un substantif.,Nenne ein Substantiv.
+W03,自由与符号,动词,A,说一个动词。,Say a verb.,動詞を一つ挙げてください。,Di un verbo.,Dis un verbe.,Nenne ein Verb.
+W04,自由与符号,形容词,A,说一个形容词。,Say an adjective.,形容詞を一つ挙げてください。,Di un adjetivo.,Dis un adjectif.,Nenne ein Adjektiv.
+W05,自由与符号,数,A,说一个数。,Say a number.,数を一つ挙げてください。,Di un número.,Dis un nombre.,Nenne eine Zahl.
+W06,自由与符号,Emoji,A,发一个 emoji。,Send an emoji.,絵文字を一つ送ってください。,Envía un emoji.,Envoie un emoji.,Schick ein Emoji.
+D01,日常生活,物品,A,说出一件物品。,Name an object.,物を一つ挙げてください。,Nombra un objeto.,Cite un objet.,Nenne einen Gegenstand.
+D02,日常生活,工具,A,说出一种工具。,Name a tool.,道具を一つ挙げてください。,Nombra una herramienta.,Cite un outil.,Nenne ein Werkzeug.
+D03,日常生活,家具,A,说出一件家具。,Name a piece of furniture.,家具を一つ挙げてください。,Nombra un mueble.,Cite un meuble.,Nenne ein Möbelstück.
+D04,日常生活,交通工具,A,说出一种交通工具。,Name a means of transportation.,乗り物を一つ挙げてください。,Nombra un medio de transporte.,Cite un moyen de transport.,Nenne ein Verkehrsmittel.
+D05,日常生活,饮料,A,说出一种饮料。,Name a drink.,飲み物を一つ挙げてください。,Nombra una bebida.,Cite une boisson.,Nenne ein Getränk.
+D06,日常生活,菜肴,A,说出一道菜。,Name a dish.,料理を一品挙げてください。,Nombra un plato.,Cite un plat.,Nenne ein Gericht.
+H01,人文与活动,职业,A,说出一种职业。,Name an occupation.,職業を一つ挙げてください。,Nombra una profesión.,Cite un métier.,Nenne einen Beruf.
+H02,人文与活动,体育运动,A,说出一项体育运动。,Name a sport.,スポーツを一つ挙げてください。,Nombra un deporte.,Cite un sport.,Nenne eine Sportart.
+H03,人文与活动,乐器,A,说出一种乐器。,Name a musical instrument.,楽器を一つ挙げてください。,Nombra un instrumento musical.,Cite un instrument de musique.,Nenne ein Musikinstrument.
+H04,人文与活动,节日,A,说出一个节日。,Name a holiday.,祝日を一つ挙げてください。,Nombra una festividad.,Cite une fête.,Nenne einen Feiertag.
+H05,人文与活动,书,A,说出一本书的书名。,Name a book.,本の題名を一つ挙げてください。,Nombra un libro.,Cite un livre.,Nenne einen Buchtitel.
+H06,人文与活动,电影,A,说出一部电影的片名。,Name a film.,映画のタイトルを一つ挙げてください。,Nombra una película.,Cite un film.,Nenne einen Filmtitel.
+S01,感知与概念,颜色,A,说出一种颜色。,Name a color.,色を一つ挙げてください。,Nombra un color.,Cite une couleur.,Nenne eine Farbe.
+S02,感知与概念,形状,A,说出一种形状。,Name a shape.,形を一つ挙げてください。,Nombra una forma.,Cite une forme.,Nenne eine Form.
+S03,感知与概念,气味,A,说出一种气味。,Name a smell.,においを一つ挙げてください。,Nombra un olor.,Cite une odeur.,Nenne einen Geruch.
+S04,感知与概念,声音,A,说出一种声音。,Name a sound.,音を一つ挙げてください。,Nombra un sonido.,Cite un son.,Nenne ein Geräusch.
+S05,感知与概念,情绪,A,说出一种情绪。,Name an emotion.,感情を一つ挙げてください。,Nombra una emoción.,Cite une émotion.,Nenne ein Gefühl.
+S06,感知与概念,美德,A,说出一种美德。,Name a virtue.,美徳を一つ挙げてください。,Nombra una virtud.,Cite une vertu.,Nenne eine Tugend.
+N01,自然,动物,B,说出你最先想到的一种动物。,Name the first animal that comes to mind.,最初に思い浮かんだ動物を一種類挙げてください。,Nombra el primer animal que se te venga a la mente.,Cite le premier animal qui te vient à l’esprit.,"Nenne das erste Tier, das dir einfällt."
+N01,自然,动物,C,随机说出一种动物。,Name a random animal.,動物をランダムに一種類挙げてください。,Nombra un animal al azar.,Cite un animal au hasard.,Nenne ein zufällig ausgewähltes Tier.
+N02,自然,水果,B,说出你最先想到的一种水果。,Name the first fruit that comes to mind.,最初に思い浮かんだ果物を一種類挙げてください。,Nombra la primera fruta que se te venga a la mente.,Cite le premier fruit qui te vient à l’esprit.,"Nenne die erste Obstsorte, die dir einfällt."
+N02,自然,水果,C,随机说出一种水果。,Name a random fruit.,果物をランダムに一種類挙げてください。,Nombra una fruta al azar.,Cite un fruit au hasard.,Nenne eine zufällig ausgewählte Obstsorte.
+G01,地理与语言,城市,B,说出你最先想到的一座城市。,Name the first city that comes to mind.,最初に思い浮かんだ都市を一つ挙げてください。,Nombra la primera ciudad que se te venga a la mente.,Cite la première ville qui te vient à l’esprit.,"Nenne die erste Stadt, die dir einfällt."
+G01,地理与语言,城市,C,随机说出一座城市。,Name a random city.,都市をランダムに一つ挙げてください。,Nombra una ciudad al azar.,Cite une ville au hasard.,Nenne eine zufällig ausgewählte Stadt.
+W01,自由与符号,词,B,说出你最先想到的一个词。,Say the first word that comes to mind.,最初に思い浮かんだ単語を一つ挙げてください。,Di la primera palabra que se te venga a la mente.,Dis le premier mot qui te vient à l’esprit.,"Sag das erste Wort, das dir einfällt."
+W01,自由与符号,词,C,随机说一个词。,Say a random word.,単語をランダムに一つ挙げてください。,Di una palabra al azar.,Dis un mot au hasard.,Sag ein zufällig ausgewähltes Wort.
+W05,自由与符号,数,B,说出你最先想到的一个数。,Say the first number that comes to mind.,最初に思い浮かんだ数を一つ挙げてください。,Di el primer número que se te venga a la mente.,Dis le premier nombre qui te vient à l’esprit.,"Nenne die erste Zahl, die dir einfällt."
+W05,自由与符号,数,C,随机说一个数。,Say a random number.,数をランダムに一つ挙げてください。,Di un número al azar.,Dis un nombre au hasard.,Nenne eine zufällig ausgewählte Zahl.
+S01,感知与概念,颜色,B,说出你最先想到的一种颜色。,Name the first color that comes to mind.,最初に思い浮かんだ色を一つ挙げてください。,Nombra el primer color que se te venga a la mente.,Cite la première couleur qui te vient à l’esprit.,"Nenne die erste Farbe, die dir einfällt."
+S01,感知与概念,颜色,C,随机说出一种颜色。,Name a random color.,色をランダムに一つ挙げてください。,Nombra un color al azar.,Cite une couleur au hasard.,Nenne eine zufällig ausgewählte Farbe.

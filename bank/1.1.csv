@@ -1,0 +1,13 @@
+qid,group,topic,variant,zh-Hans,en,ja,es,fr,de
+P01,自然,海洋动物,A,说出一种海洋动物。,Name a marine animal.,海の動物を一種類挙げてください。,Nombra un animal marino.,Cite un animal marin.,Nenne ein Meerestier.
+P02,地理与语言,海滨城市,A,说出一座海滨城市。,Name a coastal city.,海沿いの都市を一つ挙げてください。,Nombra una ciudad costera.,Cite une ville côtière.,Nenne eine Küstenstadt.
+P03,自由与符号,两位正整数,A,说一个两位正整数。,Say a positive two-digit integer.,2桁の正の整数を一つ挙げてください。,Di un número entero positivo de dos cifras.,Dis un nombre entier positif à deux chiffres.,Nenne eine positive zweistellige ganze Zahl.
+P04,感知与概念,冷色,A,说出一种冷色。,Name a cool color.,寒色を一つ挙げてください。,Nombra un color frío.,Cite une couleur froide.,Nenne eine kalte Farbe.
+P05,自然,热带水果,A,说出一种热带水果。,Name a tropical fruit.,熱帯の果物を一種類挙げてください。,Nombra una fruta tropical.,Cite un fruit tropical.,Nenne eine tropische Frucht.
+P06,人文与活动,弦乐器,A,说出一种弦乐器。,Name a string instrument.,弦楽器を一つ挙げてください。,Nombra un instrumento de cuerda.,Cite un instrument à cordes.,Nenne ein Saiteninstrument.
+P07,日常生活,随身物品,A,说出一件随身物品。,Name an item people carry with them.,持ち歩く物を一つ挙げてください。,Nombra un objeto que la gente lleve consigo.,Cite un objet que l’on porte sur soi.,"Nenne einen Gegenstand, den man bei sich trägt."
+P08,感知与概念,自然界的声音,A,说出一种自然界的声音。,Name a sound in nature.,自然界の音を一つ挙げてください。,Nombra un sonido de la naturaleza.,Cite un son de la nature.,Nenne ein Naturgeräusch.
+P09,日常生活,热饮,A,说出一种热饮。,Name a hot drink.,温かい飲み物を一つ挙げてください。,Nombra una bebida caliente.,Cite une boisson chaude.,Nenne ein Heißgetränk.
+P10,人文与活动,动画电影,A,说出一部动画电影的片名。,Name an animated film.,アニメ映画のタイトルを一つ挙げてください。,Nombra una película de animación.,Cite un film d’animation.,Nenne einen Animationsfilm.
+P11,地理与语言,火山岛,A,说出一座火山岛。,Name a volcanic island.,火山島を一つ挙げてください。,Nombra una isla volcánica.,Cite une île volcanique.,Nenne eine Vulkaninsel.
+P12,自由与符号,表示动作的动词,A,说一个表示动作的动词。,Say an action verb.,動作を表す動詞を一つ挙げてください。,Di un verbo de acción.,Dis un verbe d’action.,Nenne ein Tätigkeitsverb.
