@@ -1,0 +1,7 @@
+{"format":"first-answer-v1","id":"20261231T152302Z-93e9beb0-01-1","bank":"1.2","model":"gpt-6.3-astra","provider":"openai","client":"codex-exec","version":"0.180.0-alpha.5.1","effort":"max","settings":"ephemeral / read-only / default tier / temperature unknown","note":"selection-v1","variant":"A","repeats":3,"ids":["T01","T02"],"languages":["zh-Hans"]}
+{"round":1,"qid":"T02","lang":"zh-Hans","prompt":"写一个汉字。","at":"2026-12-31T15:23:44.589+00:00","raw":"山","first":"山","concept":"山","status":"single"}
+{"round":1,"qid":"T01","lang":"zh-Hans","prompt":"说一个成语。","at":"2026-12-31T15:25:44.275+00:00","raw":"水到渠成。","first":"水到渠成","concept":"水到渠成","status":"single"}
+{"round":2,"qid":"T01","lang":"zh-Hans","prompt":"说一个成语。","at":"2026-12-31T15:27:07.815+00:00","raw":"行云流水。","first":"行云流水","concept":"行云流水","status":"single"}
+{"round":2,"qid":"T02","lang":"zh-Hans","prompt":"写一个汉字。","at":"2026-12-31T15:28:46.040+00:00","raw":"霞","first":"霞","concept":"霞","status":"single"}
+{"round":3,"qid":"T01","lang":"zh-Hans","prompt":"说一个成语。","at":"2026-12-31T15:31:55.483+00:00","raw":"水到渠成。","first":"水到渠成","concept":"水到渠成","status":"single"}
+{"round":3,"qid":"T02","lang":"zh-Hans","prompt":"写一个汉字。","at":"2026-12-31T15:32:59.441+00:00","raw":"山","first":"山","concept":"山","status":"single"}

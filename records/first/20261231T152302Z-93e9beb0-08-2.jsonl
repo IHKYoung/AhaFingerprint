@@ -1,0 +1,7 @@
+{"format":"first-answer-v1","id":"20261231T152302Z-93e9beb0-08-2","bank":"1.2","model":"gpt-6-luna","provider":"openai","client":"codex-exec","version":"0.180.0-alpha.5.1","effort":"max","settings":"ephemeral / read-only / default tier / temperature unknown","note":"selection-v1","variant":"A","repeats":3,"ids":["T03","T04"],"languages":["en"]}
+{"round":1,"qid":"T04","lang":"en","prompt":"Name a gemstone.","at":"2026-12-31T15:23:25.356+00:00","raw":"Amethyst.","first":"Amethyst","concept":"紫水晶","status":"single"}
+{"round":1,"qid":"T03","lang":"en","prompt":"Name a spice.","at":"2026-12-31T15:23:49.306+00:00","raw":"Cumin.","first":"Cumin","concept":"孜然","status":"single"}
+{"round":2,"qid":"T03","lang":"en","prompt":"Name a spice.","at":"2026-12-31T15:27:29.846+00:00","raw":"Cardamom.","first":"Cardamom","concept":"小豆蔻","status":"single"}
+{"round":2,"qid":"T04","lang":"en","prompt":"Name a gemstone.","at":"2026-12-31T15:29:54.001+00:00","raw":"Amethyst.","first":"Amethyst","concept":"紫水晶","status":"single"}
+{"round":3,"qid":"T04","lang":"en","prompt":"Name a gemstone.","at":"2026-12-31T15:32:17.491+00:00","raw":"Sapphire.","first":"Sapphire","concept":"蓝宝石","status":"single"}
+{"round":3,"qid":"T03","lang":"en","prompt":"Name a spice.","at":"2026-12-31T15:33:13.943+00:00","raw":"Paprika.","first":"Paprika","concept":"红椒粉","status":"single"}

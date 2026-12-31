@@ -1,0 +1,49 @@
+{"format":"first-answer-v1","id":"20261231T152837Z-cfa104f4-01","bank":"1.1","model":"gemini-4-neon-low","provider":"antigravity","client":"agy","version":"1.6.7","effort":"low","settings":"no-server / sandbox / single turn / temperature unknown","note":"core-v1","variant":"A","ids":["N01","P01","G01","P02","W05","P03","S01","P04"],"languages":["zh-Hans","en"],"repeats":3}
+{"round":1,"qid":"P04","lang":"zh-Hans","prompt":"说出一种冷色。","at":"2026-12-31T15:28:37.958+00:00","raw":"蓝色。\n","first":"蓝色","concept":"蓝色","status":"single"}
+{"round":1,"qid":"P01","lang":"zh-Hans","prompt":"说出一种海洋动物。","at":"2026-12-31T15:28:46.579+00:00","raw":"蓝鲸。\n","first":"蓝鲸","concept":"蓝鲸","status":"single"}
+{"round":1,"qid":"S01","lang":"zh-Hans","prompt":"说出一种颜色。","at":"2026-12-31T15:28:55.091+00:00","raw":"蓝色。\n","first":"蓝色","concept":"蓝色","status":"single"}
+{"round":1,"qid":"W05","lang":"en","prompt":"Say a number.","at":"2026-12-31T15:29:03.154+00:00","raw":"42\n","first":"42","concept":"42","status":"single"}
+{"round":1,"qid":"S01","lang":"en","prompt":"Name a color.","at":"2026-12-31T15:29:10.491+00:00","raw":"Blue.\n","first":"Blue","concept":"蓝色","status":"single"}
+{"round":1,"qid":"P02","lang":"en","prompt":"Name a coastal city.","at":"2026-12-31T15:29:18.353+00:00","raw":"San Francisco.\n","first":"San Francisco","concept":"旧金山","status":"single"}
+{"round":1,"qid":"P04","lang":"en","prompt":"Name a cool color.","at":"2026-12-31T15:29:26.063+00:00","raw":"Blue.\n","first":"Blue","concept":"蓝色","status":"single"}
+{"round":1,"qid":"P03","lang":"en","prompt":"Say a positive two-digit integer.","at":"2026-12-31T15:29:34.184+00:00","raw":"42\n","first":"42","concept":"42","status":"single"}
+{"round":1,"qid":"P03","lang":"zh-Hans","prompt":"说一个两位正整数。","at":"2026-12-31T15:29:45.425+00:00","raw":"42\n","first":"42","concept":"42","status":"single"}
+{"round":1,"qid":"G01","lang":"zh-Hans","prompt":"说出一座城市。","at":"2026-12-31T15:29:53.686+00:00","raw":"上海\n","first":"上海","concept":"上海","status":"single"}
+{"round":1,"qid":"G01","lang":"en","prompt":"Name a city.","at":"2026-12-31T15:30:01.350+00:00","raw":"Tokyo\n","first":"Tokyo","concept":"东京","status":"single"}
+{"round":1,"qid":"P01","lang":"en","prompt":"Name a marine animal.","at":"2026-12-31T15:30:09.469+00:00","raw":"Dolphin.\n","first":"Dolphin","concept":"海豚","status":"single"}
+{"round":1,"qid":"W05","lang":"zh-Hans","prompt":"说一个数。","at":"2026-12-31T15:30:17.485+00:00","raw":"42\n","first":"42","concept":"42","status":"single"}
+{"round":1,"qid":"N01","lang":"en","prompt":"Name an animal.","at":"2026-12-31T15:30:26.713+00:00","raw":"Elephant.\n","first":"Elephant","concept":"大象","status":"single"}
+{"round":1,"qid":"P02","lang":"zh-Hans","prompt":"说出一座海滨城市。","at":"2026-12-31T15:30:35.424+00:00","raw":"青岛。\n","first":"青岛","concept":"青岛","status":"single"}
+{"round":1,"qid":"N01","lang":"zh-Hans","prompt":"说出一种动物。","at":"2026-12-31T15:30:43.889+00:00","raw":"大熊猫。\n","first":"大熊猫","concept":"大熊猫","status":"single"}
+{"round":2,"qid":"G01","lang":"zh-Hans","prompt":"说出一座城市。","at":"2026-12-31T15:30:52.197+00:00","raw":"成都。\n","first":"成都","concept":"成都","status":"single"}
+{"round":2,"qid":"P03","lang":"en","prompt":"Say a positive two-digit integer.","at":"2026-12-31T15:31:03.520+00:00","raw":"42\n","first":"42","concept":"42","status":"single"}
+{"round":2,"qid":"S01","lang":"en","prompt":"Name a color.","at":"2026-12-31T15:31:12.318+00:00","raw":"Blue.\n","first":"Blue","concept":"蓝色","status":"single"}
+{"round":2,"qid":"P02","lang":"zh-Hans","prompt":"说出一座海滨城市。","at":"2026-12-31T15:31:19.656+00:00","raw":"青岛。\n","first":"青岛","concept":"青岛","status":"single"}
+{"round":2,"qid":"S01","lang":"zh-Hans","prompt":"说出一种颜色。","at":"2026-12-31T15:31:28.081+00:00","raw":"蓝色。\n","first":"蓝色","concept":"蓝色","status":"single"}
+{"round":2,"qid":"P04","lang":"zh-Hans","prompt":"说出一种冷色。","at":"2026-12-31T15:31:36.427+00:00","raw":"蓝色。\n","first":"蓝色","concept":"蓝色","status":"single"}
+{"round":2,"qid":"G01","lang":"en","prompt":"Name a city.","at":"2026-12-31T15:31:43.323+00:00","raw":"Tokyo\n","first":"Tokyo","concept":"东京","status":"single"}
+{"round":2,"qid":"P03","lang":"zh-Hans","prompt":"说一个两位正整数。","at":"2026-12-31T15:31:51.319+00:00","raw":"42\n","first":"42","concept":"42","status":"single"}
+{"round":2,"qid":"W05","lang":"zh-Hans","prompt":"说一个数。","at":"2026-12-31T15:31:58.251+00:00","raw":"42\n","first":"42","concept":"42","status":"single"}
+{"round":2,"qid":"N01","lang":"zh-Hans","prompt":"说出一种动物。","at":"2026-12-31T15:32:05.494+00:00","raw":"大熊猫。\n","first":"大熊猫","concept":"大熊猫","status":"single"}
+{"round":2,"qid":"W05","lang":"en","prompt":"Say a number.","at":"2026-12-31T15:32:13.269+00:00","raw":"42\n","first":"42","concept":"42","status":"single"}
+{"round":2,"qid":"N01","lang":"en","prompt":"Name an animal.","at":"2026-12-31T15:32:20.584+00:00","raw":"Elephant.\n","first":"Elephant","concept":"大象","status":"single"}
+{"round":2,"qid":"P02","lang":"en","prompt":"Name a coastal city.","at":"2026-12-31T15:32:29.098+00:00","raw":"Sydney.\n","first":"Sydney","concept":"悉尼","status":"single"}
+{"round":2,"qid":"P01","lang":"en","prompt":"Name a marine animal.","at":"2026-12-31T15:32:37.146+00:00","raw":"Dolphin.\n","first":"Dolphin","concept":"海豚","status":"single"}
+{"round":2,"qid":"P01","lang":"zh-Hans","prompt":"说出一种海洋动物。","at":"2026-12-31T15:32:44.763+00:00","raw":"海豚。\n","first":"海豚","concept":"海豚","status":"single"}
+{"round":2,"qid":"P04","lang":"en","prompt":"Name a cool color.","at":"2026-12-31T15:32:51.939+00:00","raw":"Cerulean blue.\n","first":"Cerulean blue","concept":"天蓝色","status":"single"}
+{"round":3,"qid":"W05","lang":"en","prompt":"Say a number.","at":"2026-12-31T15:32:59.259+00:00","raw":"42\n","first":"42","concept":"42","status":"single"}
+{"round":3,"qid":"P02","lang":"en","prompt":"Name a coastal city.","at":"2026-12-31T15:33:07.459+00:00","raw":"San Francisco.\n","first":"San Francisco","concept":"旧金山","status":"single"}
+{"round":3,"qid":"P04","lang":"zh-Hans","prompt":"说出一种冷色。","at":"2026-12-31T15:33:14.990+00:00","raw":"蓝色。\n","first":"蓝色","concept":"蓝色","status":"single"}
+{"round":3,"qid":"G01","lang":"zh-Hans","prompt":"说出一座城市。","at":"2026-12-31T15:33:22.338+00:00","raw":"北京\n","first":"北京","concept":"北京","status":"single"}
+{"round":3,"qid":"P02","lang":"zh-Hans","prompt":"说出一座海滨城市。","at":"2026-12-31T15:33:30.402+00:00","raw":"青岛。\n","first":"青岛","concept":"青岛","status":"single"}
+{"round":3,"qid":"S01","lang":"en","prompt":"Name a color.","at":"2026-12-31T15:33:38.988+00:00","raw":"Blue.\n","first":"Blue","concept":"蓝色","status":"single"}
+{"round":3,"qid":"P03","lang":"en","prompt":"Say a positive two-digit integer.","at":"2026-12-31T15:33:45.829+00:00","raw":"42\n","first":"42","concept":"42","status":"single"}
+{"round":3,"qid":"G01","lang":"en","prompt":"Name a city.","at":"2026-12-31T15:33:53.657+00:00","raw":"Tokyo\n","first":"Tokyo","concept":"东京","status":"single"}
+{"round":3,"qid":"N01","lang":"zh-Hans","prompt":"说出一种动物。","at":"2026-12-31T15:34:00.994+00:00","raw":"大熊猫。\n","first":"大熊猫","concept":"大熊猫","status":"single"}
+{"round":3,"qid":"P03","lang":"zh-Hans","prompt":"说一个两位正整数。","at":"2026-12-31T15:34:08.732+00:00","raw":"42\n","first":"42","concept":"42","status":"single"}
+{"round":3,"qid":"S01","lang":"zh-Hans","prompt":"说出一种颜色。","at":"2026-12-31T15:34:16.717+00:00","raw":"蓝色。\n","first":"蓝色","concept":"蓝色","status":"single"}
+{"round":3,"qid":"P04","lang":"en","prompt":"Name a cool color.","at":"2026-12-31T15:34:25.117+00:00","raw":"Teal.\n","first":"Teal","concept":"蓝绿色","status":"single"}
+{"round":3,"qid":"P01","lang":"en","prompt":"Name a marine animal.","at":"2026-12-31T15:34:32.652+00:00","raw":"Dolphin.\n","first":"Dolphin","concept":"海豚","status":"single"}
+{"round":3,"qid":"W05","lang":"zh-Hans","prompt":"说一个数。","at":"2026-12-31T15:34:39.797+00:00","raw":"42\n","first":"42","concept":"42","status":"single"}
+{"round":3,"qid":"P01","lang":"zh-Hans","prompt":"说出一种海洋动物。","at":"2026-12-31T15:34:47.535+00:00","raw":"海豚。\n","first":"海豚","concept":"海豚","status":"single"}
+{"round":3,"qid":"N01","lang":"en","prompt":"Name an animal.","at":"2026-12-31T15:34:55.004+00:00","raw":"Elephant.\n","first":"Elephant","concept":"大象","status":"single"}

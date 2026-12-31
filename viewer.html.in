@@ -8,7 +8,7 @@
 :root{--ink:#163b36;--green:#0c6456;--rust:#a34425;--soft:#586e67;--paper:#f7f6ef;--line:#d9ded4;--panel:#fffefa;--bg:#e1eee6;--mono:ui-monospace,Menlo,Consolas,monospace}
 *{box-sizing:border-box}
 body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.55 'LXGW WenKai Screen','LXGW WenKai GB Screen','LXGW WenKai','PingFang SC',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-h1,h2,h3,p{margin:0}h1{font-size:23px}h2{font-size:29px;line-height:1.35}h3{font-size:19px}
+h1,h2,h3,p{margin:0;overflow-wrap:anywhere}h1{font-size:23px}h2{font-size:29px;line-height:1.35}h3{font-size:19px}
 .small,small{font-size:14px;color:var(--soft)}.mono{font:12px/1.6 var(--mono);letter-spacing:.03em}
 .row,header>div,.brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.spread,header>div{justify-content:space-between}
 main,header>div{max-width:1150px;margin:auto;padding:0 30px}
@@ -28,7 +28,7 @@ nav button[aria-pressed=true]{background:var(--green);color:white}
 main{padding-top:29px;padding-bottom:38px}
 .hero{border:1px solid #cdded2;background:#e5efe7;padding:21px 25px;border-radius:16px;display:flex;align-items:center;gap:16px;justify-content:space-between;flex-wrap:wrap}
 .eyebrow{display:block;color:var(--green);font-size:13px;letter-spacing:.09em;margin-bottom:3px}
-.hero p{margin-top:4px}.metrics{display:flex;gap:26px}.metrics b{display:block;font:600 26px/1.4 var(--mono)}.metrics .small{font-size:13px}
+.hero>div{min-width:0}.hero p{margin-top:4px}.metrics{display:flex;gap:26px}.metrics b{display:block;font:600 26px/1.4 var(--mono)}.metrics .small{font-size:13px}
 .opts{margin:22px 0 14px}.opts label{font-size:14px;color:var(--soft);display:flex;align-items:center;gap:9px;max-width:100%}
 .opts select{font-size:15px}input[type=checkbox]{accent-color:var(--green);width:17px;height:17px;margin:0}
 .paper{background:var(--panel);border:1px solid var(--line);border-radius:15px;overflow:hidden}
@@ -40,7 +40,7 @@ main{padding-top:29px;padding-bottom:38px}
 .topic .mono{display:inline-block;color:var(--soft);font-size:12px;margin-top:2px}
 @media(min-width:641px){.topic>span:first-child>.mono{display:block}}
 .cell{display:flex;flex-direction:column;gap:5px;min-width:0}
-.cell>span{display:flex;align-items:center;gap:9px}.cell i{flex:none;width:46px;height:6px;background:#e1eee6;border-radius:4px;overflow:hidden}
+.cell>span{overflow-wrap:anywhere;display:flex;align-items:center;gap:9px}.cell i{flex:none;width:46px;height:6px;background:#e1eee6;border-radius:4px;overflow:hidden}
 .cell i em{display:block;height:100%;background:var(--green);border-radius:4px}
 .cell.second i{background:#f5e6dc}.cell.second i em{background:#c4653a}
 .cell strong{font-weight:500;overflow-wrap:anywhere;line-height:1.35}.cell .mono{flex:none}
@@ -84,7 +84,7 @@ dialog article{grid-template-columns:1fr}dialog{padding:18px}.tile{padding:14px}
 <label><input id="norm" type="checkbox">统一名称</label>
 </div>
 <div id="grid" class="paper"></div>
-<p class="help small">点一行查看每次回答的原文。分母为该语言的有效次数，未采集和无效回答会单独标注。颜色只区分两侧语言。</p>
+<p class="help small">点一行查看每轮原文。分母为对应语言的有效首答数。六语原文仅供复核，不参与计票。颜色只区分两侧语言。</p>
 </section>
 <section id="bank" hidden>
 <div class="hero"><div><span class="eyebrow">题库 1.2</span><h2>每次只问一句</h2><p class="small">每张卡只复制题面。在新对话中单独提问，不提供候选答案。</p></div><div class="metrics" id="totals"></div></div>
@@ -98,7 +98,7 @@ dialog article{grid-template-columns:1fr}dialog{padding:18px}.tile{padding:14px}
 <script>
 const $=id=>document.getElementById(id)
 const data=JSON.parse($('source').textContent)
-document.querySelector('.status').textContent+=' · '+data.samples.filter(s=>s.first).length+' 条首答'
+document.querySelector('.status').textContent=new Set(data.runs.map(r=>r.model)).size+' 个标签 · '+data.samples.length+' 条记录'
 const language={'zh-Hans':'中文',en:'英语',ja:'日语',es:'西语',fr:'法语',de:'德语'}
 const el=(tag,cls='',text='')=>{const n=document.createElement(tag);n.className=cls;n.textContent=text;return n}
 const labels={single:'单答',multiple:'多答',error:'请求失败',invalid:'无有效答案',raw_only:'仅保留原文'}
@@ -171,10 +171,10 @@ function draw(){
  if(!r){$('name').textContent='还没有首答记录';$('controls').hidden=true;grid.append(el('p','empty','打开原创题库选题，或导入已核对的采样批次。'));return}
  const items=data.samples.filter(s=>s.run_id===r.id)
  $('name').textContent=r.model
- $('detail').textContent=[r.provider,r.client,r.effort,'问法 '+r.variant,r.note].filter(Boolean).join(' · ')
+ $('detail').textContent=[r.provider,r.client,r.effort,'问法 '+r.variant,({'core-v1':'核心实验','selection-v1':'补充选题','survey-v1':'六语原文','survey-v2':'补充六语原文'})[r.note]||r.note].filter(Boolean).join(' · ')
  metric('metrics',new Set(items.map(s=>s.qid)).size,'题目')
  metric('metrics',r.repeats,'每题轮数')
- if(r.note.startsWith('survey-v'))metric('metrics',items.length,'原文 · 未计分')
+ if(['survey-v1','survey-v2'].includes(r.note))metric('metrics',items.length,'原文 · 未计分')
  else metric('metrics',items.filter(x=>x.first).length+'/'+items.length,'有效回答')
  const left=$('left').value,right=$('right').value
  const head=el('div','hd topic')
@@ -212,7 +212,7 @@ for(const r of data.runs){
  const items=data.samples.filter(s=>s.run_id===r.id)
  const at=items.map(s=>s.at).sort()[0]
  const n=new Date(at).toLocaleString('zh-CN',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false})
- $('batch').add(new Option(n+'  ·  '+r.model+'  ·  '+r.variant+'  ·  '+items.length+' 条',r.id))
+ $('batch').add(new Option(r.model+' · '+(r.note==='selection-v1'?('补充 '+language[items[0].lang]):r.note==='core-v1'?'核心':r.note.startsWith('survey-v')?'六语 '+r.variant:r.note)+' · '+items.length+' 条 · '+n,r.id))
 }
 function pick(){
  const choices=[...new Set(data.samples.filter(x=>x.run_id===$('batch').value).map(x=>x.lang))]
@@ -221,7 +221,7 @@ function pick(){
  draw()
 }
 if(data.runs.length){
- const initial=data.runs.find(r=>r.note==='core-v1'&&r.client==='codex-exec')||data.runs.find(r=>r.note==='核心首测')||data.runs[0]
+ const initial=data.runs.find(r=>r.note==='core-v1'&&r.model==='gpt-6.3-astra')||data.runs.find(r=>r.note==='核心首测')||data.runs[0]
  $('batch').value=initial.id
 }
 $('batch').onchange=pick

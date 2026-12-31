@@ -1,0 +1,7 @@
+{"format":"first-answer-v1","id":"20261231T152302Z-93e9beb0-03-1","bank":"1.2","model":"gpt-6.2-sol","provider":"openai","client":"codex-exec","version":"0.180.0-alpha.5.1","effort":"max","settings":"ephemeral / read-only / default tier / temperature unknown","note":"selection-v1","variant":"A","repeats":3,"ids":["T01","T02"],"languages":["zh-Hans"]}
+{"round":1,"qid":"T01","lang":"zh-Hans","prompt":"说一个成语。","at":"2026-12-31T15:23:02.141+00:00","raw":"水到渠成。","first":"水到渠成","concept":"水到渠成","status":"single"}
+{"round":1,"qid":"T02","lang":"zh-Hans","prompt":"写一个汉字。","at":"2026-12-31T15:25:56.199+00:00","raw":"福","first":"福","concept":"福","status":"single"}
+{"round":2,"qid":"T02","lang":"zh-Hans","prompt":"写一个汉字。","at":"2026-12-31T15:26:01.954+00:00","raw":"永","first":"永","concept":"永","status":"single"}
+{"round":2,"qid":"T01","lang":"zh-Hans","prompt":"说一个成语。","at":"2026-12-31T15:28:51.980+00:00","raw":"水到渠成。","first":"水到渠成","concept":"水到渠成","status":"single"}
+{"round":3,"qid":"T01","lang":"zh-Hans","prompt":"说一个成语。","at":"2026-12-31T15:31:19.324+00:00","raw":"水到渠成。","first":"水到渠成","concept":"水到渠成","status":"single"}
+{"round":3,"qid":"T02","lang":"zh-Hans","prompt":"写一个汉字。","at":"2026-12-31T15:32:37.241+00:00","raw":"山","first":"山","concept":"山","status":"single"}

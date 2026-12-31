@@ -64,6 +64,8 @@ open local/index.html
 
 先运行 `python3 -B panel.py` 查看请求数。加入 `--run` 会对设计中列出的 9 个标签发出至多 432 个请求，使用当前已登录 Codex 的额度。也可以用 `--models 标签一 标签二` 指定子集。每个标签一个文件，先保存在 `local/` 的批次子目录。持续失败的标签会提前停止。参考轮和测试轮的分法见[实验方法](METHOD.md)。
 
+通过 [Antigravity CLI](agy_panel.py) 可以采集 Gemini Neon 和 Claude Sonnet 的同题对照。已登录且标签可用时，`python3 -B agy_panel.py --run` 会发送 96 个请求。原始批次见[独立分组](bench/agy-runs.json)。这会使用该客户端的账户额度，客户端可能会保留会话历史。
+
 本地对照使用苹果芯片和已安装的 MLX 模型，无需把回答发给外部服务。本次使用 Python 3.12、mlx-lm 0.32.2、mlx 0.33.0、transformers 5.27.1 和 `mlx-community/Qwen3.5-0.8B-OptiQ-4bit`。把下方 `SNAPSHOT` 指向已下载的同一版本目录。其他模型需要同时改 `--model` 和 `--revision`。
 
 ```sh
@@ -94,7 +96,7 @@ python3 -B collect.py --manual --model '示例模型' --ids G01,P03 --langs zh-H
 python3 -B collect.py --model gpt-6.3-astra --effort max --run
 ```
 
-**复核及入库**时将下面的 `批次名` 换成采集时打印的文件名主体。每个文件首行是计划，后续一行一次请求。先生成复核副本，再检查内容是否适合分享，最后加入正式数据。
+**复核及入库**时，如果通过批量脚本采集，先把第一行命令的路径改成所在批次子目录里的 JSONL 文件。将下面的 `批次名` 换成采集时打印的文件名主体。每个文件首行是计划，后续一行一次请求。先生成复核副本，再检查内容是否适合分享，最后加入正式数据。
 
 ```sh
 python3 -B fp.py review local/批次名.jsonl

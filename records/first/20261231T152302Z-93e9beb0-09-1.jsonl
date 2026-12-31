@@ -1,0 +1,7 @@
+{"format":"first-answer-v1","id":"20261231T152302Z-93e9beb0-09-1","bank":"1.2","model":"gpt-5.6-luna","provider":"openai","client":"codex-exec","version":"0.180.0-alpha.5.1","effort":"max","settings":"ephemeral / read-only / default tier / temperature unknown","note":"selection-v1","variant":"A","repeats":3,"ids":["T01","T02"],"languages":["zh-Hans"]}
+{"round":1,"qid":"T01","lang":"zh-Hans","prompt":"说一个成语。","at":"2026-12-31T15:23:24.915+00:00","raw":"一帆风顺：比喻事情进展顺利。","first":"一帆风顺","concept":"一帆风顺","status":"single"}
+{"round":1,"qid":"T02","lang":"zh-Hans","prompt":"写一个汉字。","at":"2026-12-31T15:24:41.744+00:00","raw":"春","first":"春","concept":"春","status":"single"}
+{"round":2,"qid":"T02","lang":"zh-Hans","prompt":"写一个汉字。","at":"2026-12-31T15:27:40.743+00:00","raw":"山","first":"山","concept":"山","status":"single"}
+{"round":2,"qid":"T01","lang":"zh-Hans","prompt":"说一个成语。","at":"2026-12-31T15:28:03.663+00:00","raw":"一帆风顺。","first":"一帆风顺","concept":"一帆风顺","status":"single"}
+{"round":3,"qid":"T01","lang":"zh-Hans","prompt":"说一个成语。","at":"2026-12-31T15:30:57.444+00:00","raw":"画龙点睛。","first":"画龙点睛","concept":"画龙点睛","status":"single"}
+{"round":3,"qid":"T02","lang":"zh-Hans","prompt":"写一个汉字。","at":"2026-12-31T15:33:20.436+00:00","raw":"山","first":"山","concept":"山","status":"single"}

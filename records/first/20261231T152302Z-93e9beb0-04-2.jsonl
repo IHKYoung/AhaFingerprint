@@ -1,0 +1,7 @@
+{"format":"first-answer-v1","id":"20261231T152302Z-93e9beb0-04-2","bank":"1.2","model":"gpt-6.1-terra","provider":"openai","client":"codex-exec","version":"0.180.0-alpha.5.1","effort":"max","settings":"ephemeral / read-only / default tier / temperature unknown","note":"selection-v1","variant":"A","repeats":3,"ids":["T03","T04"],"languages":["en"]}
+{"round":1,"qid":"T04","lang":"en","prompt":"Name a gemstone.","at":"2026-12-31T15:23:19.583+00:00","raw":"Sapphire.","first":"Sapphire","concept":"蓝宝石","status":"single"}
+{"round":1,"qid":"T03","lang":"en","prompt":"Name a spice.","at":"2026-12-31T15:23:58.407+00:00","raw":"Cumin.","first":"Cumin","concept":"孜然","status":"single"}
+{"round":2,"qid":"T03","lang":"en","prompt":"Name a spice.","at":"2026-12-31T15:26:50.345+00:00","raw":"Cinnamon.","first":"Cinnamon","concept":"肉桂","status":"single"}
+{"round":2,"qid":"T04","lang":"en","prompt":"Name a gemstone.","at":"2026-12-31T15:27:13.446+00:00","raw":"Sapphire.","first":"Sapphire","concept":"蓝宝石","status":"single"}
+{"round":3,"qid":"T04","lang":"en","prompt":"Name a gemstone.","at":"2026-12-31T15:31:13.170+00:00","raw":"Sapphire.","first":"Sapphire","concept":"蓝宝石","status":"single"}
+{"round":3,"qid":"T03","lang":"en","prompt":"Name a spice.","at":"2026-12-31T15:32:08.944+00:00","raw":"Cinnamon.","first":"Cinnamon","concept":"肉桂","status":"single"}
