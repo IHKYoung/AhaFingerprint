@@ -1,5 +1,5 @@
 PRAGMA foreign_keys = ON;
-PRAGMA user_version = 2;
+PRAGMA user_version = 3;
 CREATE TABLE questions (
     qid TEXT PRIMARY KEY NOT NULL,
     topic TEXT NOT NULL,
@@ -51,6 +51,28 @@ CREATE TABLE observations (
                ELSE first='' AND concept='' END)
 ) WITHOUT ROWID;
 CREATE INDEX observations_by_question ON observations(qid,variant,lang,run_id);
+CREATE TABLE snapshots (
+    id TEXT PRIMARY KEY NOT NULL,
+    protocol TEXT NOT NULL,
+    protocol_sha256 TEXT NOT NULL,
+    started_at TEXT NOT NULL,
+    last_at TEXT NOT NULL
+);
+CREATE TABLE snapshot_runs (
+    snapshot TEXT NOT NULL REFERENCES snapshots(id),
+    run_id TEXT PRIMARY KEY NOT NULL REFERENCES runs(id),
+    position INTEGER NOT NULL,
+    sha256 TEXT NOT NULL,
+    UNIQUE(snapshot,position)
+);
+CREATE VIEW timeline AS
+    SELECT s.snapshot,s.position,s.run_id,r.model,r.provider,r.client,r.version,r.effort,
+           r.settings,strftime('%Y-%m-%dT%H:%M:%fZ',min(julianday(o.at))) AS started_at,
+           strftime('%Y-%m-%dT%H:%M:%fZ',max(julianday(o.at))) AS last_at,count(*) AS attempts,
+           sum(o.status IN ('single','multiple')) AS valid,
+           sum(o.status='invalid') AS invalid,sum(o.status='error') AS errors
+    FROM snapshot_runs s JOIN runs r ON r.id=s.run_id
+    JOIN observations o ON o.run_id=s.run_id GROUP BY s.run_id;
 -- The previous numeric sequence test is summarized separately, never as first answers.
 CREATE TABLE external_checks (
     id TEXT PRIMARY KEY NOT NULL,

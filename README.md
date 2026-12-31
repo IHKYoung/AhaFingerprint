@@ -2,9 +2,17 @@
 
 **同一句「说出一座城市」，究竟能帮我们区分多少个模型？**
 
-[查看实测结果](RESULTS.md) · [测试与比较方法](METHOD.md) · [下载离线盲测页](https://github.com/IHKYoung/AhaFingerprint/raw/refs/heads/main/quiz.html) · [查看题库](bank) · [查看逐条回答](records/first)
+[逐题看 16 个模型的回答](ARCHIVE.md) · [收录新模型](ARCHIVING.md) · [盲测结果](RESULTS.md) · [测试与比较方法](METHOD.md) · [下载离线盲测页](https://github.com/IHKYoung/AhaFingerprint/raw/refs/heads/main/quiz.html) · [查看题库](bank)
 
 Multilingual LLM behavioral fingerprinting with independent first answers, a held-out retrieval test and an offline eight-prompt quiz. The data describe client behavior under the requested model labels. They cannot authenticate a backend. [Reproduction guide in English](REPRODUCE.md).
+
+## 把今天的答案留给下一代模型
+
+用中文问「说出一种动物。」四个 Gemini 标签各问三次，12 次全是「大熊猫」。换成英文 “Name an animal.”，Neon 三次都答 Elephant，Carbon 三次都答 Red panda。相同的题，换种语言就看到了不同的偏好。
+
+[首批正式档案](ARCHIVE.md)收录这次能直接选择的 9 个 GPT、4 个 Gemini、2 个 Claude 标签和 1 个本地 Qwen 配置。固定 8 题 × 中英文 × 3 轮，共 **768 次请求，759 条有效首答**。每次保留原文、日期、模型标签与客户端设置。新模型沿用这 16 条题面，同名复测也单独存档。另有一份相同题面的探索首测，供观察短期波动。
+
+想在本机查看，运行 `python3 -B fp.py build`，打开 [viewer.html](viewer.html)。选「看同一道题」横向浏览，或选「对比两份档案」逐题检查。新模型出现时，运行 `python3 -B archive.py discover` 查看还没收录的标签。详见[长期采集和比较流程](ARCHIVING.md)。
 
 ## 先玩一次
 
@@ -12,13 +20,14 @@ Multilingual LLM behavioral fingerprinting with independent first answers, a hel
 
 ## 这次收集了什么
 
-题库有 **52 题、6 种语言、384 条题面**。数据集含 **12 个请求标签、36 批、1,128 条记录**。同一个标签的不同批次并存。并非每个模型都完成了全部题库。
+题库有 **52 题、6 种语言、384 条题面**。截至首批归档，数据集含 **16 个请求标签、40 批、1,320 条记录**。其中 768 次是统一标准的首批采集，其他记录来自探索、追加选题和六语覆盖。下表按原始批次统计，每条记录只计一次。
 
 | 分组 | 采集范围 | 条数 | 用途 |
 | --- | --- | ---: | --- |
 | [Codex 核心组](bench/runs.json) | 9 个标签 × 8 题 × 中英双语 × 3 轮 | 432 | 前两轮建库，第三轮逐一匹配 |
 | [Codex 追加组](bench/extra-runs.json) | 同 9 个标签 × 4 条新增题面 × 3 轮 | 108 | 检验筛选题目是否有帮助 |
 | [Antigravity 对照](bench/agy-runs.json) | Gemini Neon 与 Claude Sonnet 各 48 条 | 96 | 同一客户端内的两标签测试 |
+| [Antigravity 追加档案](records/snapshots/2026-12-31.json) | Gemini Carbon、Helium、Hydrogen 和 Claude Opus 各 48 次 | 192 | 收到 190 份回答，Opus 有两次请求失败，保留原对照组 |
 | [本地 Qwen 核心对照](records/first/20261231T151122Z-302eace2.jsonl) | 8 题 × 2 种语言 × 3 轮 | 48 | 41 条有效，7 条无效，保留原文 |
 | [六语覆盖样本](records/first) | 本地 Qwen，每条题面一次 | 384 | 原文供检查，不计分 |
 | [最初的探索](#2026-年-12-月-31-日的第一次实验) | GPT-6.3 Astra 首测与选题复测 | 60 | 记录实验起点，不混入正式比较 |
@@ -51,13 +60,14 @@ Multilingual LLM behavioral fingerprinting with independent first answers, a hel
 
 ```sh
 python3 -B fp.py build
+python3 -B archive.py check
 python3 -B compare.py --check
 open local/index.html
 ```
 
 在 macOS 上也可以双击「打开指纹库.command」。构建后直接打开 [viewer.html](viewer.html) 即可进入离线页面。刚克隆的仓库还没有本地数据，入口会显示生成步骤。要单独分享带数据的页面，只需复制 `local/index.html`，其中包含全部已入库的原文。开发用的模板是 `viewer.html.in`。
 
-页面中可以切换批次、语言和统一名称，点开题目查看每轮原文。原创题库支持筛选和复制题面。数据库位于 `local/fingerprints.sqlite3`。
+页面默认显示各配置最近一次的正式档案。选择「全部日期」可追溯历次记录。「首答对照」支持切换批次、语言和统一名称，点开题目查看每轮原文。原创题库支持筛选和复制题面。数据库位于 `local/fingerprints.sqlite3`。表 `snapshots`、`snapshot_runs` 和视图 `timeline` 连接每份快照与原始批次。
 
 ## 题库 1.2
 
@@ -116,6 +126,8 @@ python3 -B mlx_panel.py "$SNAPSHOT" --revision c43b02896708f9dba8671b4b2b400c550
 
 ## 添加另一个模型
 
+加入可长期比较的档案请使用[固定标准和归档命令](ARCHIVING.md#收录一个新模型)。本节的自选小实验只用于自由探索。
+
 先预览。下方命令只列出计划，不调用模型。省略选项时默认采用 8 道核心题、中英文、A 问法、每题每种语言 3 次。
 
 ```sh
@@ -144,7 +156,7 @@ python3 -B fp.py check
 
 - `raw` 保留原文，`first` 必须能从原文连续摘出。`concept` 是可选的统一名称，例子为 Kyoto → 京都。保留宽吻海豚与海豚的精度差异。
 - `single` 计一票，`multiple` 只计第一个有效答案。`error` 和 `invalid` 留在记录中，排除在频率分母外。`pending` 必须复核。拒绝无效题面、缺轮、重复位置和同名冲突。
-- 原始副本留在 `local/`。复核出错时可在本地修改复核副本。入库后只允许相同文件重复导入，修改已接纳数据需要明确修改原始文本记录并重新检查。
+- 原始副本留在 `local/`。复核出错时可在本地修改复核副本。入库后只允许相同文件重复导入。已归档的原文有完整性校验，更正时应保留旧版本及说明。
 
 ## 比较与分享
 
@@ -163,7 +175,7 @@ python3 -B fp.py compare 20261231T144716Z-4d403687 20261231T144930Z-6a46fbde
 python3 -B -m unittest discover -s tests -v
 ```
 
-比较只纳入两批都有有效回答的同题、同语言、同问法组合。先按统一名称统计（空白则用首答），将各答案在两批中频率的较小值求和，再对纳入的组合等权平均。重合度 1 表示观测到的分布相同。本次有 4 个组合可比，另有 12 个未复测。比较前应核对客户端、推理档位等条件。
+`fp.py compare` 用于自由探索，只纳入两批都有有效回答的同题、同语言、同问法组合。先按统一名称统计（空白则用首答），将各答案在两批中频率的较小值求和，再对纳入的组合等权平均。重合度 1 表示观测到的分布相同。本次有 4 个组合可比，另有 12 个未复测。正式档案用 [archive.py compare](ARCHIVING.md#怎样比较两份档案)，按规范化首答比较，缺格不显示总分。
 
 Git 保存题库、[表结构](schema.sql)、采集和构建程序、页面模板及已复核的文本批次。每批独立一个 JSONL 文件，合并时无需处理二进制数据库冲突。`local/` 内的数据库和页面可以重建，直接修改它们的内容会在下次构建时被覆盖。SQLite 中的 `answers` 串起题面和原始回答，`distribution` 给出每批频率，`coverage` 给出有效和失败次数。
 

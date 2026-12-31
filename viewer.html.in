@@ -67,16 +67,76 @@ dialog .small{font-size:13px}.empty{padding:24px}
 .opts{margin:15px 0;gap:10px}.opts label{white-space:nowrap;gap:6px}.opts select{padding:7px}.opts .pick{min-width:100%}
 .topic{grid-template-columns:1fr 1fr;gap:9px;padding:14px 13px;position:relative}.topic>span:first-child{grid-column:1/3;display:flex;gap:10px;align-items:center}.topic.hd>span:first-child{display:none}.topic .arrow{position:absolute;right:15px;top:9px}.topic b{font-size:17px}.hd{padding:8px 13px}.cell i{display:none}.cell>span{gap:5px}.cell strong{font-size:15px}.cell strong:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);margin-right:5px}.cell.second strong:before{background:#c4653a}.cell .mono{font-size:11px}
 dialog article{grid-template-columns:1fr}dialog{padding:18px}.tile{padding:14px}.opts .row{gap:8px}.opts input[type=search]{width:100%}}
+#archive .hero{background:linear-gradient(110deg,#e2eee6,#eff2e7)}
+#archive .hero>div:first-child{flex:1 1 400px}
+#archive .metrics{flex-wrap:wrap;gap:15px 25px}
+.archiveTools{margin:19px 0 13px;display:flex;align-items:end;gap:14px;flex-wrap:wrap}
+.archiveTools .opts{flex:1;min-width:min(100%,400px);margin:0;display:flex;gap:10px}
+.archiveTools label{min-width:0;display:flex;flex:1;flex-direction:column;align-items:start;gap:4px;white-space:normal}
+.archiveTools label.wide{flex:1.6}
+.archiveTools select{width:100%;padding:7px 8px}
+.switch{padding:3px;background:#e9ede3;border-radius:10px;display:flex;gap:3px}
+.switch button{font-size:15px;background:transparent;border:none;padding:6px 11px}
+.switch button[aria-pressed=true]{background:var(--panel);box-shadow:0 1px 3px #26403022}
+.switch button.pressed{outline:2px solid #d07e47;outline-offset:-2px}
+.entry{display:grid;grid-template-columns:minmax(240px,1.75fr) repeat(3,minmax(0,1fr)) 17px;gap:14px;align-items:center;width:100%;text-align:left;padding:13px 20px;border:0;border-radius:0}
+button.entry{color:var(--ink);border-top:1px solid #e1e6dd}
+.entry:focus-visible{outline-offset:-3px}
+.entry>span{overflow-wrap:anywhere;min-width:0}
+.entry b{display:block;font-weight:600}
+.entry small{display:block;font-size:13px}
+.entry:not(.hd) .word{font-size:18px;line-height:1.4}
+.entry.duo{grid-template-columns:minmax(210px,1.2fr) repeat(2,minmax(0,1fr)) 64px 17px}
+.entry.duo:not(.hd) .word{font-size:16px}
+.entry.duo .match,.entry.duo .mismatch{text-align:right;font:600 14px var(--mono)}
+.match{color:var(--green)}.mismatch{color:var(--rust)}
+#archiveFoot{margin:12px 2px}
+@media(min-width:851px) and (max-width:970px){.status{display:none}}
+@media(max-width:760px){
+ .archiveTools,.archiveTools .opts{width:100%;gap:8px}
+ .archiveTools .opts{flex-basis:100%}
+ .archiveTools #filters{flex-wrap:wrap}
+ #filters .wide{flex-basis:100%}
+ .entry,.entry.duo{grid-template-columns:repeat(3,minmax(0,1fr));position:relative;padding:13px 14px;gap:9px}
+ .entry.duo{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .entry>span:first-child{grid-column:1/-1;padding-right:20px}
+ .entry.duo>span:first-child{padding-right:69px}
+ .entry .arrow,.entry.duo .match,.entry.duo .mismatch{position:absolute;top:13px;right:12px}
+ .entry.duo .match,.entry.duo .mismatch{right:33px;top:18px}
+ .entry.hd{display:none}
+ .entry .word:before{content:attr(data-title);display:block;font-size:12px;color:var(--soft);margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .entry{align-items:start}
+ .entry:not(.hd) .word{font-size:16px}
+ #archive .metrics{gap:17px}#archive .metrics b{font-size:22px}
+}
+@media(max-width:460px){nav button{font-size:14px;padding:7px 0}#duoInputs{flex-direction:column}#duoInputs label{width:100%}.archiveTools select{font-size:14px}}
 </style>
 <body>
 <header><div>
 <div class="brand"><svg width="44" height="48" aria-hidden="true" viewBox="0 0 108 120" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round">
 <path d="M24 15C41 3 67 2 86 16M8 44C14 12 68 1 92 33M6 58Q5 68 3 73M100 44Q104 53 103 64M8 84C20 66 7 43 31 29C48 18 70 21 84 36C98 50 88 66 102 81M15 92C29 70 15 49 36 36C57 23 82 36 84 57C85 68 90 81 97 90M21 99C40 75 24 56 41 44C55 34 72 44 74 58Q76 81 91 98M29 105Q45 86 44 65C43 53 50 49 56 51Q64 53 65 63Q68 88 83 105M54 60Q54 90 37 110M46 114Q52 107 57 96Q63 106 72 111M55 117L58 112L62 117M57 77Q60 86 63 90"/></svg>
 <div><h1>模型指纹库</h1><small class="mono">AhaFingerprint</small></div></div>
-<nav aria-label="视图"><button data-view="profile" aria-pressed="true">首答对照</button><button data-view="bank" aria-pressed="false">原创题库</button><button data-view="external" aria-pressed="false">数字记录</button></nav>
+<nav aria-label="视图"><button data-view="archive" aria-pressed="true">模型档案</button><button data-view="profile" aria-pressed="false">首答对照</button><button data-view="bank" aria-pressed="false">原创题库</button><button data-view="external" aria-pressed="false">数字记录</button></nav>
 <span class="status small">离线快照</span></div></header>
 <main>
-<section id="profile">
+<section id="archive">
+<div class="hero"><div><span class="eyebrow" id="archiveTag">core-v1 · 固定题组</span><h2 id="archiveTitle"></h2><p class="small" id="archiveSummary"></p></div><div class="metrics" id="archiveMetrics"></div></div>
+<div class="archiveTools" id="archiveTools">
+ <div class="switch" role="group" aria-label="查看方式"><button id="asOne" aria-pressed="true">看同一道题</button><button id="asPair" aria-pressed="false">对比两份档案</button></div>
+ <div class="opts" id="filters">
+  <label class="wide">固定题面<select id="archiveQuestion"></select></label>
+  <label>采集日期 · UTC<select id="period"><option value="latest">各模型最近一次</option><option value="">全部日期</option></select></label>
+  <label>请求标签<select id="archiveModel"><option value="">全部标签</option></select></label>
+ </div>
+ <div class="opts" id="duoInputs" hidden>
+  <label>档案 A<select id="archiveL"></select></label>
+  <label>档案 B<select id="archiveR"></select></label>
+ </div>
+</div>
+<div class="paper" id="archiveList"></div>
+<p class="small" id="archiveFoot"></p>
+</section>
+<section id="profile" hidden>
 <div class="hero"><div><span class="eyebrow">多语言首答实验</span><h2 id="name"></h2><p class="small" id="detail"></p></div><div class="metrics" id="metrics"></div></div>
 <div class="opts row spread" id="controls">
 <label class="pick">采样批次<select id="batch"></select></label>
@@ -120,20 +180,21 @@ function cardCopy(parent,p){
  }
  parent.append(b)
 }
-function openRecord(q){
- const r=run()
+function openRecord(q,entries=[...new Set([$('left').value,$('right').value])].map(lang=>[run(),lang])){
  $('modalTitle').textContent=q+' · '+titles.get(q)
- $('meta').textContent=[r.model,r.client,r.version,r.effort,r.settings,r.id].join(' · ')
+ const multi=entries[0][0].id!==entries[entries.length-1][0].id
+ $('meta').textContent=multi?'两份档案中的原始回答':'批次 '+entries[0][0].id
  $('evidence').replaceChildren()
- for(const lang of new Set([$('left').value,$('right').value])){
+ for(const [r,lang] of entries){
   const section=el('section'),prompt=el('p','',promptFor(q,lang,r.variant))
   prompt.lang=lang
-  section.append(el('b','green',language[lang]),prompt)
-  const selected=rows(q,lang)
+  section.append(el('b','green',r.model+' · '+language[lang]),
+   el('div','small',[r.provider,r.client,r.version,r.effort,r.settings,multi?r.id:''].filter(Boolean).join(' · ')),prompt)
+  const selected=data.samples.filter(s=>s.run_id===r.id&&s.qid===q&&s.lang===lang)
   if(!selected.length)section.append(el('p','small','未采集'))
   for(const s of selected){
    const n=el('div','record')
-   n.append(el('div','small','第 '+s.round+' 轮 · '+labels[s.status]+' · '+new Date(s.at).toLocaleTimeString()),
+   n.append(el('div','small','第 '+s.round+' 轮 · '+labels[s.status]+' · '+new Date(s.at).toISOString().slice(0,19).replace('T',' ')+' UTC'),
    el('p','',s.raw||'（无文本）'))
    if(s.first)n.append(el('div','small','首答　'+s.first+(s.concept?'　／　统一名称　'+s.concept:'')))
    section.append(n)
@@ -250,7 +311,133 @@ for(const type of ['pointerdown','keydown','click'])document.addEventListener(ty
  const b=e.target.closest('button');if(!b||b.disabled)return
  b.classList.add('pressed');setTimeout(()=>b.classList.remove('pressed'),160)
 },true)
-pick();catalog()
+const series=new Map()
+for(const s of data.samples){
+ const key=[s.run_id,s.qid,s.lang].join('/')
+ if(!series.has(key))series.set(key,[])
+ series.get(key).push(s)
+}
+const answers=(r,q,lang)=>series.get([r.run_id,q,lang].join('/'))
+const asRun=r=>data.runs.find(x=>x.id===r.run_id)
+const word=s=>s.first+(s.status==='single'?'':'（'+labels[s.status]+'）')
+const pct=n=>(100*n).toFixed(1).replace(/\.0$/,'')+'%'
+const latest=new Set()
+const profiles=new Set()
+for(const r of [...data.timeline].sort((a,b)=>b.started_at.localeCompare(a.started_at))){
+ const key=JSON.stringify([r.provider,r.client,r.model,r.effort])
+ if(r.protocol==='core-v1'&&!profiles.has(key)){latest.add(r.run_id);profiles.add(key)}
+}
+const dateLabel=r=>r.protocol==='pilot'?'探索首测':r.snapshot
+function heading(names,duo=false){
+ const row=el('div','entry hd'+(duo?' duo':''))
+ for(const name of names)row.append(el('span','',name))
+ $('archiveList').append(row)
+}
+function archiveEntry(label,meta,words,heads,open,score){
+ const duo=score!==undefined
+ const row=el('button','entry'+(duo?' duo':'')),first=el('span')
+ first.append(el('b','',label),el('small','',meta))
+ row.append(first)
+ words.forEach((w,i)=>{
+  const cell=el('span','word',w)
+  cell.dataset.title=heads[i]
+  row.append(cell)
+ })
+ if(duo)row.append(el('span',score===1?'match':'mismatch',score===null?'缺答':pct(score)))
+ row.append(el('span','arrow','›'));row.onclick=open
+ $('archiveList').append(row)
+}
+function byQuestion(){
+ const [q,lang]=data.core[$('archiveQuestion').selectedIndex]
+ const period=$('period').value, model=$('archiveModel').value
+ const chosen=data.timeline.filter(r=>(period==='latest'?latest.has(r.run_id):!period||r.snapshot===period)&&(!model||r.model===model))
+ const all=chosen.flatMap(r=>answers(r,q,lang)),valid=all.filter(x=>x.token)
+ $('archiveTag').textContent=['固定题组',q,language[lang],$('period').selectedOptions[0].text].join(' · ')
+ $('archiveTitle').textContent=promptFor(q,lang,'A')
+ $('archiveSummary').textContent='每行是一次独立采集。点开一行，查看三轮原文和采样设置。'
+ metric('archiveMetrics',chosen.length,'份档案')
+ metric('archiveMetrics',valid.length+'/'+all.length,'有效回答')
+ metric('archiveMetrics',new Set(valid.map(x=>x.token)).size,'种首答')
+ $('archiveFoot').textContent='按规范化首答统计种类。日期为 UTC，重复采集的同名模型分行保存。模型名来自客户端请求标签。'
+ if(!chosen.length){
+  $('archiveList').append(el('p','empty','这个日期没有该模型的档案。试试全部日期。'))
+  return
+ }
+ const heads=['第 1 轮','第 2 轮','第 3 轮']
+ heading(['请求标签与采集时间',...heads,''])
+ for(const r of chosen){
+  const meta=[r.started_at.slice(0,16).replace('T',' '),r.client,r.effort,r.protocol==='pilot'?'探索首测':''].filter(Boolean).join(' · ')
+  archiveEntry(r.model,meta,answers(r,q,lang).map(word),heads,()=>openRecord(q,[[asRun(r),lang]]))
+ }
+}
+function overlap(left,right){
+ if([...left,...right].some(x=>!x.token))return null
+ const free=right.map(x=>x.token)
+ for(const s of left){
+  const i=free.indexOf(s.token)
+  if(i!==-1)free.splice(i,1)
+ }
+ return (right.length-free.length)/right.length
+}
+function byPair(){
+ const pair=['archiveL','archiveR'].map(id=>data.timeline.find(r=>r.run_id===$(id).value))
+ const [a,b]=pair
+ const pilot=pair.some(r=>r.protocol==='pilot')
+ $('archiveTag').textContent=(pilot?'含探索首测':'core-v1')+' · 中英双语 · 每格三轮'
+ $('archiveTitle').textContent=a.model===b.model?'同一标签的两次采集':'两份档案的首答重合度'
+ const conditions={provider:'提供方',client:'客户端',version:'版本',effort:'推理档位',settings:'采样设置'}
+ const changed=Object.keys(conditions).filter(k=>a[k]!==b[k]).map(k=>conditions[k])
+ $('archiveSummary').textContent=changed.length?changed.join('、')+'不同，差异可能来自采集条件。':'已记录的采集条件相同。未知的后台设置仍可能变化。'
+ if(pilot)$('archiveSummary').textContent+='探索首测未参与正式盲测。'
+ $('archiveFoot').textContent='点击一行查看两边的原文。每一格按三轮首答分布的重合比例计分，16 格等权。任一格缺答时不显示总分。此分数不能证明模型身份。'
+ if(a.run_id===b.run_id){
+  $('archiveList').append(el('p','empty','两边选中了同一份记录，请选择另一份档案。'))
+  return
+ }
+ const heads=pair.map((r,i)=>(i?'B':'A')+' · '+(a.model===b.model?dateLabel(r)+' · '+r.started_at.slice(11,16):r.model+' · '+dateLabel(r)))
+ heading(['题面',...heads,'重合度',''],true)
+ const scores=[]
+ for(const [q,lang] of data.core){
+  const lists=pair.map(r=>answers(r,q,lang)),score=overlap(...lists)
+  if(score!==null)scores.push(score)
+  archiveEntry(promptFor(q,lang,'A'),q+' · '+language[lang],
+    lists.map(xs=>xs.map(word).join(' / ')),heads,
+    ()=>openRecord(q,pair.map(r=>[asRun(r),lang])),score)
+ }
+ metric('archiveMetrics',scores.length+'/'+data.core.length,'完整题面')
+ metric('archiveMetrics',scores.length===data.core.length?pct(scores.reduce((a,b)=>a+b,0)/scores.length):'—','平均重合度')
+}
+function showArchive(duo){
+ $('filters').hidden=duo;$('duoInputs').hidden=!duo
+ $('asOne').setAttribute('aria-pressed',String(!duo))
+ $('asPair').setAttribute('aria-pressed',String(duo))
+ $('archiveList').replaceChildren();$('archiveMetrics').replaceChildren()
+ if(duo)byPair();else byQuestion()
+}
+function initArchive(){
+ if(!data.timeline.length){
+  $('archiveTools').hidden=true
+  $('archiveTitle').textContent='还没有归档的核心批次'
+  $('archiveSummary').textContent='用 archive.py seal 将已复核的核心记录加入档案。'
+  document.querySelector('[data-view="profile"]').click()
+  return
+ }
+ for(const [q,lang] of data.core)$('archiveQuestion').add(new Option(q+' · '+promptFor(q,lang,'A')))
+ for(const s of data.snapshots)$('period').add(new Option(s.protocol==='pilot'?s.id.slice(0,10)+' 探索首测':s.id,s.id))
+ for(const name of new Set(data.timeline.map(r=>r.model)))$('archiveModel').add(new Option(name,name))
+ for(const r of data.timeline){
+  const label=[r.model,dateLabel(r),r.started_at.slice(11,16),r.client,r.effort].join(' · ')
+  for(const id of ['archiveL','archiveR'])$(id).add(new Option(label,r.run_id))
+ }
+ const previous=data.timeline.findIndex((r,i)=>i>0&&r.model===data.timeline[0].model)
+ $('archiveR').selectedIndex=previous>0?previous:1
+ $('asPair').disabled=data.timeline.length<2
+ for(const id of ['asOne','asPair'])$(id).onclick=()=>showArchive(id==='asPair')
+ for(const id of ['period','archiveModel','archiveQuestion'])$(id).onchange=()=>showArchive(false)
+ for(const id of ['archiveL','archiveR'])$(id).onchange=()=>showArchive(true)
+ showArchive(false)
+}
+pick();catalog();initArchive()
 </script>
 </body>
 </html>

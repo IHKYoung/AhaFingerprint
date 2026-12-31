@@ -9,11 +9,20 @@ Use Python 3.9+ with SQLite 3.25+ and run the following from a clean checkout. T
 ```sh
 python3 -B fp.py check
 python3 -B fp.py build
+python3 -B archive.py check
 python3 -B compare.py --check
 python3 -B -m unittest discover -s tests -v
 ```
 
 Open `local/index.html` to explore original answers, `quiz.html` to try the 8-prompt test, or [RESULTS.md](RESULTS.md) for the answer tables. The quiz file is portable. Running `python3 -B compare.py --write` regenerates the report, quiz and [machine-readable results](bench/results.json) from the reviewed text files.
+
+## Dated archive
+
+The [first snapshot](ARCHIVE.md) covers 16 requested model labels across Codex, Antigravity and local MLX. Of 768 attempts, 759 yielded valid first answers, seven Qwen outputs were invalid and two Opus requests failed. A separate pilot used the same questions. The original fixed candidate lists and holdout results are unchanged.
+
+Run `python3 -B archive.py list` for batch IDs. Use `python3 -B archive.py compare ID1 ID2` to compare all three rounds per prompt using normalized first answers. A missing or invalid answer suppresses that cell's score and the overall mean. The offline viewer also shows configuration changes. The reported overlap is descriptive.
+
+For a new model, use `panel.py --models LABEL --run`, `agy_panel.py --models LABEL --run` or `collect.py --core --manual --model LABEL`. Cloud calls consume quota. Review and add each file with `fp.py review` and `fp.py add`. Then run `python3 -B archive.py seal ID` with the new run ID. This creates a dated manifest, rebuilds the database and updates the public index. The [archive guide](ARCHIVING.md) covers multiple models and same-day repeats.
 
 ## Design
 

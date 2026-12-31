@@ -12,6 +12,8 @@ from datetime import datetime
 from pathlib import Path
 
 from collect import LANGS, ROOT, VERSION, load_csv, questions
+import snapshots
+from scoring import CELLS, normalize
 
 LOCAL = ROOT / 'local'
 DB = LOCAL / 'fingerprints.sqlite3'
@@ -194,7 +196,11 @@ def build(extra=None, check=False):
             inputs[-1].write_bytes(extra.read_bytes())
         with closing(sqlite3.connect(scratch/DB.name)) as db:
             populate(db, inputs, sorted(EXTERNAL.glob('*.jsonl')))
+            snapshots.index(db, FIRST)
             counts=count(db)
+            if db.execute('SELECT 1 FROM snapshots').fetchone():
+                counts.update({t:db.execute(f'SELECT count(*) FROM {t}').fetchone()[0]
+                               for t in ('snapshots', 'snapshot_runs')})
             if check:
                 return counts
             render(db, scratch/'index.html')
@@ -209,6 +215,9 @@ def build(extra=None, check=False):
 
 def render(db, target):
     tables={
+        'snapshots': 'SELECT * FROM snapshots ORDER BY started_at DESC, id DESC',
+        'timeline': 'SELECT t.*,s.protocol FROM timeline t JOIN snapshots s ON s.id=t.snapshot '
+                    'ORDER BY s.started_at DESC,t.position',
         'runs': 'SELECT * FROM runs ORDER BY id DESC',
         'questions': 'SELECT * FROM questions ORDER BY qid',
         'prompts': 'SELECT * FROM prompts ORDER BY qid,variant,lang',
@@ -216,6 +225,9 @@ def render(db, target):
         'samples': 'SELECT run_id,round,qid,lang,at,raw,first,concept,answer,status FROM answers ORDER BY run_id,round,qid,lang',
         'external': 'SELECT * FROM external_checks ORDER BY id'}
     info={key:[dict(x) for x in db.execute(sql)] for key,sql in tables.items()}
+    info['core'] = CELLS
+    for row in info['samples']:
+        row['token'] = normalize(row['first'])
     safe=json.dumps(info, ensure_ascii=False, separators=(',',':')).replace('<',r'\u003c')
     template=(ROOT/'viewer.html.in').read_text(encoding='utf-8')
     require(template.count('__DATA__')==1, '缺少页面数据入口')

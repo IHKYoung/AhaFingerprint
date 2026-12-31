@@ -39,6 +39,7 @@ def sample(exe, model, question):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--run', action='store_true')
+    parser.add_argument('--jobs', type=int, choices=(1, 2, 3, 4), default=2)
     parser.add_argument('--models', nargs='+', default=LABELS)
     args = parser.parse_args()
     if len(set(args.models)) != len(args.models):
@@ -60,8 +61,10 @@ def main():
         run = stamp+f'-{i:02}'
         paths[model] = folder/(run+'.jsonl')
         failures[model] = 0
+        suffix = model.rsplit('-', 1)[-1]
+        effort = suffix if suffix in {'low', 'medium', 'high', 'xhigh'} else 'unknown'
         append(paths[model],dict(format='first-answer-v1',id=run,bank=SPEC['bank'],model=model,
-            provider='antigravity',client='agy',version=version,effort=model.rsplit('-',1)[-1],
+            provider='antigravity',client='agy',version=version,effort=effort,
             settings='no-server / sandbox / single turn / temperature unknown',
             note='core-v1', variant=SPEC['variant'], ids=SPEC['ids'],
             languages=SPEC['languages'], repeats=SPEC['test_round']))
@@ -69,9 +72,11 @@ def main():
                                          SPEC['test_round'],run))
     rng = random.Random(stamp)
     done = 0
-    with ThreadPoolExecutor(2) as pool:
+    with ThreadPoolExecutor(args.jobs) as pool:
         for i in range(n):
             labels = [label for label in args.models if failures[label] < 2]
+            if not labels:
+                break
             rng.shuffle(labels)
             futures = {m:pool.submit(sample,exe,m,plans[m][i]) for m in labels}
             for model, future in futures.items():
@@ -81,6 +86,7 @@ def main():
                 done += 1
                 if i == 0 or done%8 == 0 or row['status'] != 'pending':
                     print(done, model, row['status'], flush=True)
+    print('Finished', done, 'of', n*len(args.models), flush=True)
 
 
 if __name__ == '__main__':

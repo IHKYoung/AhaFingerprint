@@ -90,11 +90,15 @@ def manual(job):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('--core', action='store_true', help='pin the archive protocol and question bank')
     ap.add_argument('--ids', help='comma separated question IDs, default is the core pairs')
     ap.add_argument('--langs', default='zh-Hans,en')
     ap.add_argument('--variant', choices=['A','B','C'], default='A')
     ap.add_argument('--repeats', type=int, default=3)
     ap.add_argument('--note', default='常规采样')
+    ap.add_argument('--source', help='manual entry only, client name')
+    ap.add_argument('--client-version', help='manual entry only, client version')
+    ap.add_argument('--provider', help='manual entry only, provider name')
     ap.add_argument('--model')
     ap.add_argument('--effort')
     ap.add_argument('--jobs', type=int, choices=[1, 2, 3], default=2)
@@ -102,6 +106,8 @@ def main():
     mode.add_argument('--run', action='store_true', help='send prompts via Codex CLI')
     mode.add_argument('--manual', action='store_true', help='paste answers from any model, offline')
     args = ap.parse_args()
+    if not args.manual and any((args.source, args.client_version, args.provider)):
+        ap.error('client details are recorded automatically except in manual mode')
     args.effort = args.effort or ('unknown' if args.manual else 'max')
     if not 1 <= args.repeats <= 10000:
         ap.error('repeats must be between 1 and 10000')
@@ -109,6 +115,13 @@ def main():
     ids = (args.ids.split(',') if args.ids is not None else
            [p[k] for p in pairs if p['panel'] == 'core' for k in ['wide','narrow']])
     langs = args.langs.split(',')
+    bank, note = VERSION, args.note
+    if args.core:
+        spec = json.loads((ROOT/'bench/core-v1.json').read_text(encoding='utf-8'))
+        if (ids != spec['ids'] or langs != spec['languages'] or
+                args.repeats != spec['test_round'] or args.variant != spec['variant']):
+            ap.error('--core requires the fixed questions, languages, variant and repeat count')
+        bank, note = spec['bank'], spec['id']
     batch = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ-') + uuid.uuid4().hex[:8]
     jobs = list(plan(ids, langs, args.variant, args.repeats, batch))
     print(f'{len(jobs)} 个独立请求 · {args.model or "未选择模型"} · {args.effort}', flush=True)
@@ -131,13 +144,14 @@ def main():
         client = dict(provider='openai', client='codex-exec', version=version,
                       settings='ephemeral / read-only / default tier / temperature unknown')
     else:
-        client = dict(provider='unknown', client='manual', version='unknown',
-                      settings='manual entry / see note')
+        client = dict(provider=args.provider or 'unknown', client=args.source or 'manual',
+                      version=args.client_version or 'unknown',
+                      settings='manual entry / '+(args.note if args.core else 'see note'))
     path = ROOT / 'local' / (batch + '.jsonl')
     path.parent.mkdir(mode=0o700, exist_ok=True)
-    header = dict(format='first-answer-v1', id=batch, bank=VERSION, model=args.model,
+    header = dict(format='first-answer-v1', id=batch, bank=bank, model=args.model,
                   **client, effort=args.effort,
-                  note=args.note, variant=args.variant, ids=ids, languages=langs, repeats=args.repeats)
+                  note=note, variant=args.variant, ids=ids, languages=langs, repeats=args.repeats)
     print(path, flush=True)
     with path.open('x', encoding='utf-8') as f:
         def write(record):

@@ -1,0 +1,14 @@
+{
+  "format": "ahafp-snapshot-v1",
+  "id": "2026-12-31-pilot",
+  "protocol": "pilot",
+  "protocol_sha256": "7153433723307b3d97fa0b08c67d67f7c494f12c0b5fcf9e2c545cb17968930c",
+  "started_at": "2026-12-31T14:47:16.199Z",
+  "last_at": "2026-12-31T14:49:11.534Z",
+  "runs": [
+    {
+      "id": "20261231T144716Z-4d403687",
+      "sha256": "f483ab7ad7eeb9b44cb573de4f989270b37b5fa142b6c0ec29331abd95a62dc8"
+    }
+  ]
+}
