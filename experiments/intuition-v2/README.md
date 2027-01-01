@@ -1,5 +1,7 @@
 # 什么时候，一句话能问出模型的习惯？
 
+**新一轮真实采集**　[16 个配置的进度与原文](../../records/intuition-v2/2027-01-01) · [离线查看同一题的三轮回答](https://github.com/IHKYoung/AhaFingerprint/raw/refs/heads/main/records/intuition-v2/2027-01-01/answers.html) · [本批固定方法与局限](PANEL.md)
+
 [下载单文件离线题库](https://github.com/IHKYoung/AhaFingerprint/raw/refs/heads/main/experiments/intuition-v2/questions.html) · [逐题数据](bank.json) · [实验结果与反例](RESULTS.md) · [论文怎样影响设计](RESEARCH.md) · [回到指纹库](../../README.md)
 
 试着把下面四条分别发到新对话，不给选项和示范。

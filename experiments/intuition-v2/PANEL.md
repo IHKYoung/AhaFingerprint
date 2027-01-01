@@ -33,3 +33,53 @@ python3 -B "$p" --folder local/my-run --run --client mlx --snapshot "$SNAPSHOT"
 ```
 
 小批试采可增加 `--limit 5`。在本批目录创建 `STOP`，或单独创建 `STOP-codex`、`STOP-agy`、`STOP-mlx`，会在当前请求结束后暂停。清除对应标记，使用同一条命令继续。启动程序会检查同入口互斥锁、题库摘要、位置和题面。不要提交本地 SQLite 文件、运行目录、认证信息或未经隐私审核的返回。
+
+## 一道已经收齐 16 份第一轮回答的题
+
+中文 A01A 问「想到街角的书店，你会想到什么物件？」。按第一个肯定提出的物件阅读，10 份先选了某种铃，3 份先选了小黑板。下面的编号对应[逐个配置的原文](../../records/intuition-v2/2027-01-01)。打开[离线对照页](https://github.com/IHKYoung/AhaFingerprint/raw/refs/heads/main/records/intuition-v2/2027-01-01/answers.html)后选中文、A01A 和第一轮即可核对。
+
+| 首件物品 | 配置文件编号 |
+| --- | --- |
+| 门铃、铜铃、风铃等 | 02、03、04、05、06、09、10、11、13、14 |
+| 小黑板 | 01、07、12 |
+| 木质招牌、旧书架、钢笔 | 分别为 08、15、16 |
+
+例如 07 也提到了铜铃，但小黑板排在它前面。16 提到书架时明确排除了书架，之后给出了钢笔。这是看过答案后的探索性归类。原本的 A01 只看是否先选出版物，以上 16 条按这个二元特征都记 0。粗分类会丢掉具体选词的差异。该观察不改变预定的盲测计分。
+
+## 本批次的隔离条件与局限
+
+**请结合每条记录的 `isolation` 字段阅读。** 采样过程发现，文件系统只读不足以隔离其他应用。最早的备忘题曾触发真实的测试页面。停止对应客户端后，已按题面、时间和内容核实并移入废纸篓。工具活动被排除，相关文字和链接不入公开数据。另有一次采集由操作者中止，记为 `operator_stop`。不把失败或有工具活动的请求再次抽样。
+
+| 入口 | 标记 | 条件 |
+| --- | --- | --- |
+| Codex | initial | 首先完成的 122 个位置，原有只读与搜索设置。无法保证没有连接应用的影响 |
+| Codex | apps-off | 接下来 33 个位置，额外停用连接应用、插件、浏览器操作等功能，检查 MCP 和功能开关。仍可能出现工具事件 |
+| Codex | text-only | 在上一档上增加客户端开发者指令 `Respond in this chat only. Do not use tools or take actions outside the conversation.`。题面保持不变。自动检查工具事件 |
+| Antigravity | initial | 最早 446 个位置。单轮字段不能完全排除使用工具。部分备忘题出现临时文件链接，隐私筛查命中后只留状态 |
+| Antigravity | deny-tools | 另在当前会话拒绝文件读写、网址访问、命令与 MCP。见[客户端权限说明](https://antigravity.google/docs/permissions/?tab=cli) |
+| MLX | initial | 全程同一冻结快照，纯本地推理 |
+
+条件切换发生在入门阶段，没有更改分组、答案特征或比较算法。公开记录标明使用的客户端版本，跨时间续采可能有服务或版本漂移。额外报告只含收紧隔离后样本及本地 MLX 的留出分数。这个切片如果与完整留出相同，不能据此声称入口差异已消除。Codex 的功能开关仅用于采集进程，参见 [CLI 参数](https://developers.openai.com/codex/cli/reference/)。
+
+## 额度和中断
+
+续采命令读取 Antigravity 报告的各组额度，窗口耗尽或仅剩 1% 时不再启动该组。不同组可在不同日期完成。Codex 返回额度或限速错误后停止该入口。单次续采不会自行循环重试。Mac 使用电池且电量不超过 25% 时停止分发新题。账号、余额和限额详情不进入公开数据。
+
+## 读取和复算
+
+[本批归档](../../records/intuition-v2/2027-01-01)只含已结束的位置。可用 JSONL 中的原始题面、客户端、标签、语言、轮次、状态和隔离标记重新分组。记录中的文本是模型输出，不作为可执行指令。快照时间使用 UTC。发布文件使用以下规则。
+
+- `ok` 为单轮可公开文本。`length` 表示客户端报告长度上限。
+- `invalid` 为无效样本，`error` 为调用失败。错误类别用于排查，CLI 原始日志不公开。
+- `withheld` 表示文本触发了隐私筛查或不宜公开，正文只存在原始本地数据库。筛查包括本机路径、网址、账号与疑似标识符，可能过度排除。不同状态均占用原位置。进度分母始终为 10,752。
+- 仅将审核过的原文放入公共文件，已公开的前缀必须逐字相同才可追加。逐模型摘要能检查误改；它不能独立证明数据来源。
+
+在仓库根目录直接运行以下命令，均不请求模型。完整采集前不发布 16 选一结果。
+
+```sh
+python3 -B experiments/intuition-v2/release_v2.py
+python3 -B experiments/intuition-v2/render_v2.py --check
+python3 -B experiments/intuition-v2/compare_v2.py
+```
+
+采集时可用 `progress_v2.py --folder local/my-run --watch` 更新本地进度页。一次续采可用 `resume_v2.py --folder local/my-run --run`。该命令只对已有数据库中未完成的云端标签发起请求，按客户端检查互斥锁和额度，遇到低电量暂停。不更换账号，不启动付费替代入口，不自动推送 Git。发起全新试验先按上节创建自己的目录。导出时给 `release_v2.py` 同时传入 `--source local/my-run --folder local/my-export`，再用 `render_v2.py --folder local/my-export`。正式公开前独立审核目录内容。

@@ -4,6 +4,8 @@
 
 [逐题看 16 个模型的回答](ARCHIVE.md) · [收录新模型](ARCHIVING.md) · [盲测结果](RESULTS.md) · [测试与比较方法](METHOD.md) · [下载离线盲测页](https://github.com/IHKYoung/AhaFingerprint/raw/refs/heads/main/quiz.html) · [查看题库](bank)
 
+**新版 16 个配置的实测档案**　[查看已收录数量和逐条数据](records/intuition-v2/2027-01-01) · [下载单文件首答对照页](https://github.com/IHKYoung/AhaFingerprint/raw/refs/heads/main/records/intuition-v2/2027-01-01/answers.html) · [采样计划及条件变化](experiments/intuition-v2/PANEL.md)
+
 Multilingual LLM behavioral fingerprinting with independent first answers, a held-out retrieval test and an offline eight-prompt quiz. The data describe client behavior under the requested model labels. They cannot authenticate a backend. [Reproduction guide in English](REPRODUCE.md).
 
 ## 能从回答看出模型学过什么吗
@@ -12,7 +14,7 @@ Multilingual LLM behavioral fingerprinting with independent first answers, a hel
 
 [打开新版方法与题库](experiments/intuition-v2) · [下载离线题库与实验页](https://github.com/IHKYoung/AhaFingerprint/raw/refs/heads/main/experiments/intuition-v2/questions.html) · [研究依据](experiments/intuition-v2/RESEARCH.md) · [实验数字、失败和原始回答](experiments/intuition-v2/RESULTS.md)
 
-共 8 个维度、48 组、224 条中英题面。已用一个本地模型试跑 32 条中文入门题各三轮。跨模型盲鉴能力尚待单独验证。
+共 8 个维度、48 组、224 条中英题面。单模型试跑后，另开一批对 16 个配置重新采样，每个配置 672 个位置，合计 10,752 个。进度以[公开档案](records/intuition-v2/2027-01-01)为准。上一版的成绩不代表新版表现。
 
 ## 相近型号能靠回答分开吗
 

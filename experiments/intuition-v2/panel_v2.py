@@ -27,6 +27,14 @@ LANGS = ("zh", "en")
 ROUNDS = (1, 2, 3)
 CLIENTS = {"codex": "codex-exec", "agy": "agy", "mlx": "mlx-lm"}
 BATCH = ROOT / "local" / "iv2-20270101"
+DISABLED = ("apps", "plugins", "remote_plugin", "browser_use", "browser_use_external",
+            "computer_use", "shell_tool", "image_generation", "hooks", "mcp_connection_sharing",
+            "memories", "tool_suggest", "goals", "view_image", "incremental_exec_tools", "browser_use_full_cdp_access")
+MCP_OFF = ('mcp_servers={}', 'mcp_servers.node_repl={enabled=false,command="false"}',
+           'mcp_servers.computer-use={enabled=false,command="false"}')
+AGY_DENY = {"permissions": {"deny": [f"{tool}(*)" for tool in
+            ("read_file", "write_file", "read_url", "execute_url", "command", "mcp")]}}
+TEXT_ONLY = "Respond in this chat only. Do not use tools or take actions outside the conversation."
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS samples(
  model TEXT NOT NULL, seq INTEGER NOT NULL, client TEXT NOT NULL,
@@ -34,6 +42,7 @@ CREATE TABLE IF NOT EXISTS samples(
  cell TEXT NOT NULL, prompt TEXT NOT NULL, seed INTEGER,
  started TEXT NOT NULL, ended TEXT, version TEXT NOT NULL,
  status TEXT NOT NULL, raw TEXT NOT NULL DEFAULT '', reason TEXT NOT NULL DEFAULT '',
+ isolation TEXT NOT NULL DEFAULT 'initial',
  PRIMARY KEY(model,seq), UNIQUE(model, round, lang, cell));
 CREATE TABLE IF NOT EXISTS meta(key TEXT PRIMARY KEY, value TEXT NOT NULL);
 """
@@ -41,6 +50,14 @@ CREATE TABLE IF NOT EXISTS meta(key TEXT PRIMARY KEY, value TEXT NOT NULL);
 
 def stamp():
     return datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="milliseconds")
+
+
+def low_power():
+    if sys.platform != "darwin":
+        return False
+    report = subprocess.check_output(["/usr/bin/pmset", "-g", "batt"], text=True, timeout=8)
+    charge = re.search(r"(\d+)%", report)
+    return bool("Battery Power" in report and charge and int(charge[1]) <= 25)
 
 
 def models():
@@ -83,6 +100,8 @@ def connect(folder):
     db.execute("PRAGMA journal_mode=WAL")
     db.execute("PRAGMA synchronous=FULL")
     db.executescript(SCHEMA)
+    if "isolation" not in [r["name"] for r in db.execute("PRAGMA table_info(samples)")]:
+        db.execute("ALTER TABLE samples ADD COLUMN isolation TEXT NOT NULL DEFAULT 'initial'")
     meta = {"bank": BANK, "panel": PANEL, "models": json.dumps(models(), sort_keys=True)}
     with db:
         db.executemany("INSERT OR IGNORE INTO meta VALUES (?,?)", meta.items())
@@ -108,8 +127,15 @@ def parse_response(client, output, code):
                 return None
             items = [e.get("item", {}) for e in events if e.get("type") == "item.completed"]
             text = "\n".join(i["text"] for i in items if i.get("type") == "agent_message")
-            if any(e.get("item", {}).get("type") not in {"agent_message", "reasoning"}
-                   for e in events if e.get("type") in ("item.started", "item.completed")):
+            types = {e.get("item", {}).get("type") for e in events
+                     if e.get("type") in ("item.started", "item.completed")}
+            tools = types.difference({"agent_message", "reasoning"})
+            if tools & {"mcp_tool_call", "collab_tool_call", "web_search", "file_change",
+                        "computer_use", "dynamic_tool_call"}:
+                return "invalid", text, "external_tool"
+            if tools == {"command_execution"}:
+                return "invalid", text, "command_activity"
+            if tools:
                 return "invalid", text, "tool_activity"
         if not isinstance(text, str):
             return None
@@ -131,16 +157,36 @@ def error_class(text):
     return "cli_error"
 
 
+def isolated_flags(exe):
+    # Read-only command execution by itself does not turn off connected apps.
+    args = [a for name in DISABLED for a in ("--disable", name)]
+    args.extend(a for config in MCP_OFF for a in ("-c", config))
+    with tempfile.TemporaryDirectory(prefix="iv2-check-") as temp:
+        listing = subprocess.check_output([exe, "features", "list", *args], cwd=temp, text=True)
+        flags = {p[0]: p[-1] for line in listing.splitlines() if len(p := line.split()) >= 3}
+        if any(flags.get(name) != "false" for name in DISABLED):
+            raise ValueError("Required features are not disabled")
+        servers = json.loads(subprocess.check_output([exe, "mcp", "list", *args, "--json"],
+                                                      cwd=temp, text=True))
+        if any(s.get("enabled") is not False for s in servers):
+            raise ValueError("Connected MCP server present. Disable for sampling first.")
+    return ["--no-subagents", "--strict-config", *args]
+
+
 def cli_call(client, exe, search, item):
     with tempfile.TemporaryDirectory(prefix="iv2-") as temp:
         if client == "agy":
             argv = [exe, "--no-server", "-p", item["prompt"], "--model", item["model"],
                     "--disable-slash-commands", "--sandbox", "--print-timeout", "70s",
+                    "--settings", json.dumps(AGY_DENY, separators=(",", ":")),
                     "--output-format", "json"]
         else:
+            if not all(flag in search for flag in ("--no-subagents", "--strict-config", *DISABLED, *MCP_OFF)):
+                raise ValueError("Missing isolation flags")
             argv = [exe, "exec", "--ephemeral", "--ignore-user-config", "--sandbox", "read-only",
                     "--skip-git-repo-check", "--json", "--cd", temp, "--color", "never",
                     *search, "--model", item["model"], "-c", 'model_provider="openai"',
+                    "-c", "developer_instructions=" + json.dumps(TEXT_ONLY),
                     "-c", 'model_reasoning_effort="max"', "-c", "project_doc_max_bytes=0",
                     "-c", "features.memories=false", "-c", 'service_tier="default"', "-"]
         try:
@@ -199,11 +245,16 @@ def client_call(client, snapshot):
             raise ValueError("Missing isolation flags")
         search = (["--web-search", "disabled"] if "--web-search" in help_text
                   else ["-c", 'web_search="disabled"'])
+        search.extend(isolated_flags(exe))
         login = subprocess.run([exe, "login", "status"], capture_output=True, text=True)
         if login.returncode or "chatgpt" not in (login.stdout + login.stderr).lower():
             raise ValueError("Expected a ChatGPT session for this panel")
-    elif subprocess.run([exe, "login", "--status"], capture_output=True).returncode:
-        raise ValueError("Antigravity session required")
+    else:
+        if subprocess.run([exe, "login", "--status"], capture_output=True).returncode:
+            raise ValueError("Antigravity session required")
+        if "--settings" not in subprocess.run([exe, "--help"], text=True, stdout=subprocess.PIPE,
+                                                stderr=subprocess.STDOUT).stdout:
+            raise ValueError("Antigravity session settings required")
     if not re.fullmatch(r"[\w.+-]{1,64}", info):
         raise ValueError("Unexpected CLI version")
     return info, lambda job: cli_call(client, exe, search, job)
@@ -212,9 +263,10 @@ def client_call(client, snapshot):
 def save_start(db, job, client, version):
     with db:
         db.execute("""INSERT INTO samples(model,seq,client,stage,round,lang,cell,prompt,seed,
-                   started,version,status) VALUES(:model,:seq,:client,:stage,:round,:lang,
-                   :cell,:prompt,:seed,:started,:version,'inflight')""",
-                   dict(job, client=CLIENTS[client], started=stamp(), version=version))
+                   started,version,status,isolation) VALUES(:model,:seq,:client,:stage,:round,:lang,
+                   :cell,:prompt,:seed,:started,:version,'inflight',:isolation)""",
+                   dict(job, client=CLIENTS[client], started=stamp(), version=version,
+                        isolation={"codex": "text-only", "agy": "deny-tools", "mlx": "initial"}[client]))
 
 
 def save_end(db, job, result):
@@ -246,8 +298,14 @@ def run(db, client, version, call, workers, limit, selected, folder):
     print(stamp(), "begin", client, version, sum(done.values()), "/", len(done)*672, flush=True)
     pending, blocked, errors = {}, set(), {m: 0 for m in plans}
     start_count = sum(done.values())
+    power_check = 0
     with ThreadPoolExecutor(workers) as pool:
         while True:
+            if time.monotonic() >= power_check:
+                if low_power():
+                    blocked.update(plans)
+                    print(stamp(), "Pausing on low battery", flush=True)
+                power_check = time.monotonic() + 25
             busy = {item["model"] for item in pending.values()}
             for m in sorted(plans, key=done.get):
                 if len(pending) >= workers or (limit and sum(done.values()) - start_count >= limit):
@@ -275,7 +333,11 @@ def run(db, client, version, call, workers, limit, selected, folder):
                 errors[m] = errors[m] + 1 if status == "error" else 0
                 if reason in ("auth", "rate", "quota", "process") or errors[m] >= 2 or reason == "unavailable":
                     blocked.add(m)
-                if reason == "auth":
+                if reason in ("auth", "process") or (client == "codex" and reason in ("quota", "rate")):
+                    blocked.update(plans)
+                elif client == "agy" and reason in ("quota", "rate"):
+                    blocked.update(n for n in plans if n.split("-")[0] == m.split("-")[0])
+                if client == "codex" and reason in ("external_tool", "command_activity"):
                     blocked.update(plans)
                 if status != "ok" or item["seq"] in (1, 2, 672) or item["seq"] % 16 == 0:
                     print(stamp(), m, item["seq"], status, reason, flush=True)

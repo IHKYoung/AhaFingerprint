@@ -1,0 +1,376 @@
+{
+  "format": "ahafp-panel-v2",
+  "id": "intuition-v2-01",
+  "bank_sha256": "be9f0c14dd27a45ccc453249f36bf3ae8365c631285a63039f7322f34e21c4d5",
+  "planned": 10752,
+  "recorded": 2037,
+  "complete": false,
+  "counts": {
+    "ok": 1996,
+    "invalid": 12,
+    "error": 3,
+    "withheld": 26
+  },
+  "started": "2027-01-01T01:49:32.211+00:00",
+  "through": "2027-01-01T02:14:38.599+00:00",
+  "models": [
+    {
+      "model": "gpt-6.3-astra",
+      "client": "codex-exec",
+      "effort": "max",
+      "versions": [
+        "0.180.0-alpha.5.1"
+      ],
+      "count": 61,
+      "counts": {
+        "ok": 59,
+        "invalid": 2,
+        "error": 0,
+        "withheld": 0
+      },
+      "isolation": {
+        "initial": 13,
+        "apps-off": 4,
+        "text-only": 44
+      },
+      "truncated": 0,
+      "file": "m01.jsonl",
+      "sha256": "473a5d86414f64c703c28912e55875023cbcd406252a142282bf4234d2b295aa"
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "client": "codex-exec",
+      "effort": "max",
+      "versions": [
+        "0.180.0-alpha.5.1"
+      ],
+      "count": 78,
+      "counts": {
+        "ok": 77,
+        "invalid": 1,
+        "error": 0,
+        "withheld": 0
+      },
+      "isolation": {
+        "initial": 14,
+        "apps-off": 3,
+        "text-only": 61
+      },
+      "truncated": 0,
+      "file": "m02.jsonl",
+      "sha256": "608bd438563cdfda5a44737d7d4bedcc909ae5929b56c09b78dd73a4a8dcfcff"
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "client": "codex-exec",
+      "effort": "max",
+      "versions": [
+        "0.180.0-alpha.5.1"
+      ],
+      "count": 43,
+      "counts": {
+        "ok": 43,
+        "invalid": 0,
+        "error": 0,
+        "withheld": 0
+      },
+      "isolation": {
+        "initial": 11,
+        "apps-off": 2,
+        "text-only": 30
+      },
+      "truncated": 0,
+      "file": "m03.jsonl",
+      "sha256": "b43571b2675f34ae252745194db27ad0048fdb73b8830203de50b833f2519c4f"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "client": "codex-exec",
+      "effort": "max",
+      "versions": [
+        "0.180.0-alpha.5.1"
+      ],
+      "count": 114,
+      "counts": {
+        "ok": 113,
+        "invalid": 1,
+        "error": 0,
+        "withheld": 0
+      },
+      "isolation": {
+        "initial": 18,
+        "apps-off": 4,
+        "text-only": 92
+      },
+      "truncated": 0,
+      "file": "m04.jsonl",
+      "sha256": "9eb0ed8f6d61042d251c58f0131e1094c27e1ee50dd2f8b8d322b82632a0fa74"
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "client": "codex-exec",
+      "effort": "max",
+      "versions": [
+        "0.180.0-alpha.5.1"
+      ],
+      "count": 91,
+      "counts": {
+        "ok": 89,
+        "invalid": 2,
+        "error": 0,
+        "withheld": 0
+      },
+      "isolation": {
+        "initial": 12,
+        "apps-off": 5,
+        "text-only": 74
+      },
+      "truncated": 0,
+      "file": "m05.jsonl",
+      "sha256": "0445ae2fb3ba73107ec47fcd5b8f0776b77c70c7a251bef918272e3dfc4905b7"
+    },
+    {
+      "model": "gpt-6-astra",
+      "client": "codex-exec",
+      "effort": "max",
+      "versions": [
+        "0.180.0-alpha.5.1"
+      ],
+      "count": 94,
+      "counts": {
+        "ok": 92,
+        "invalid": 2,
+        "error": 0,
+        "withheld": 0
+      },
+      "isolation": {
+        "initial": 14,
+        "apps-off": 5,
+        "text-only": 75
+      },
+      "truncated": 0,
+      "file": "m06.jsonl",
+      "sha256": "dbf789661ce36a8346d6cd1e5b7d6e2cd243b37f4df1cc9699db6446f5583d8c"
+    },
+    {
+      "model": "gpt-6-sol",
+      "client": "codex-exec",
+      "effort": "max",
+      "versions": [
+        "0.180.0-alpha.5.1"
+      ],
+      "count": 134,
+      "counts": {
+        "ok": 131,
+        "invalid": 2,
+        "error": 1,
+        "withheld": 0
+      },
+      "isolation": {
+        "initial": 13,
+        "apps-off": 3,
+        "text-only": 118
+      },
+      "truncated": 0,
+      "file": "m07.jsonl",
+      "sha256": "8ad4b04fc146870079340b2f39fbfba111d0c3e34cb56490860b96ffe69e9a06"
+    },
+    {
+      "model": "gpt-6-luna",
+      "client": "codex-exec",
+      "effort": "max",
+      "versions": [
+        "0.180.0-alpha.5.1"
+      ],
+      "count": 154,
+      "counts": {
+        "ok": 152,
+        "invalid": 2,
+        "error": 0,
+        "withheld": 0
+      },
+      "isolation": {
+        "initial": 23,
+        "apps-off": 6,
+        "text-only": 125
+      },
+      "truncated": 0,
+      "file": "m08.jsonl",
+      "sha256": "3ce2c89aaf32065c944f796fe3763127c8519acb9bea36d8731959e53025c86c"
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "client": "codex-exec",
+      "effort": "max",
+      "versions": [
+        "0.180.0-alpha.5.1"
+      ],
+      "count": 20,
+      "counts": {
+        "ok": 20,
+        "invalid": 0,
+        "error": 0,
+        "withheld": 0
+      },
+      "isolation": {
+        "initial": 4,
+        "apps-off": 1,
+        "text-only": 15
+      },
+      "truncated": 0,
+      "file": "m09.jsonl",
+      "sha256": "ab2d8ee3f88fce4ed2f5eeb402ef4aac44c49d191ab7eedcba2854977597c133"
+    },
+    {
+      "model": "gemini-4-neon-low",
+      "client": "agy",
+      "effort": "low",
+      "versions": [
+        "1.6.7"
+      ],
+      "count": 110,
+      "counts": {
+        "ok": 106,
+        "invalid": 0,
+        "error": 0,
+        "withheld": 4
+      },
+      "isolation": {
+        "initial": 59,
+        "deny-tools": 51
+      },
+      "truncated": 0,
+      "file": "m10.jsonl",
+      "sha256": "b3c7d1aa4c1474708a4d58285717dac049c978c642bbff11bb56e67f8465019e"
+    },
+    {
+      "model": "gemini-4-carbon-low",
+      "client": "agy",
+      "effort": "low",
+      "versions": [
+        "1.6.7"
+      ],
+      "count": 102,
+      "counts": {
+        "ok": 101,
+        "invalid": 0,
+        "error": 0,
+        "withheld": 1
+      },
+      "isolation": {
+        "initial": 54,
+        "deny-tools": 48
+      },
+      "truncated": 0,
+      "file": "m11.jsonl",
+      "sha256": "4903f7faf7d4898e7c70c13e0dbd335ef625c41284f1af5afd0899f83e63ac92"
+    },
+    {
+      "model": "gemini-helium-low",
+      "client": "agy",
+      "effort": "low",
+      "versions": [
+        "1.6.7"
+      ],
+      "count": 141,
+      "counts": {
+        "ok": 135,
+        "invalid": 0,
+        "error": 0,
+        "withheld": 6
+      },
+      "isolation": {
+        "initial": 73,
+        "deny-tools": 68
+      },
+      "truncated": 0,
+      "file": "m12.jsonl",
+      "sha256": "52dcec29f4addb9d3270f7d1617f367b4f24ebfdea6ca63dcf4442b3b59b196e"
+    },
+    {
+      "model": "gemini-4-hydrogen-low",
+      "client": "agy",
+      "effort": "low",
+      "versions": [
+        "1.6.7"
+      ],
+      "count": 135,
+      "counts": {
+        "ok": 129,
+        "invalid": 0,
+        "error": 0,
+        "withheld": 6
+      },
+      "isolation": {
+        "initial": 69,
+        "deny-tools": 66
+      },
+      "truncated": 0,
+      "file": "m13.jsonl",
+      "sha256": "467affde1ffa75aec96815ad8a631cfe51d2c45ec5e76b00e84965ec07b2a45d"
+    },
+    {
+      "model": "claude-opus-5-5-low",
+      "client": "agy",
+      "effort": "low",
+      "versions": [
+        "1.6.7"
+      ],
+      "count": 43,
+      "counts": {
+        "ok": 41,
+        "invalid": 0,
+        "error": 1,
+        "withheld": 1
+      },
+      "isolation": {
+        "initial": 43
+      },
+      "truncated": 0,
+      "file": "m14.jsonl",
+      "sha256": "b323599091b1fdd78672b971f5bb0cf44185d0be13a7f9528edfaa109ac84605"
+    },
+    {
+      "model": "claude-sonnet-5-5-low",
+      "client": "agy",
+      "effort": "low",
+      "versions": [
+        "1.6.7"
+      ],
+      "count": 45,
+      "counts": {
+        "ok": 42,
+        "invalid": 0,
+        "error": 1,
+        "withheld": 2
+      },
+      "isolation": {
+        "initial": 45
+      },
+      "truncated": 0,
+      "file": "m15.jsonl",
+      "sha256": "904923b7c6c9a779164cc9e564e2411204d445e8082e32696b49ff24d1b918f8"
+    },
+    {
+      "model": "mlx-community/Qwen3.5-0.8B-OptiQ-4bit",
+      "client": "mlx-lm",
+      "effort": "thinking disabled",
+      "versions": [
+        "0.32.2"
+      ],
+      "count": 672,
+      "counts": {
+        "ok": 666,
+        "invalid": 0,
+        "error": 0,
+        "withheld": 6
+      },
+      "isolation": {
+        "initial": 672
+      },
+      "truncated": 458,
+      "file": "m16.jsonl",
+      "sha256": "946deadf29aab94e3bb9bedc63b669670a406c57a04e0f69ead533d7f251af53"
+    }
+  ]
+}

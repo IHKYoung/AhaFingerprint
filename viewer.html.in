@@ -123,7 +123,7 @@ button.entry{color:var(--ink);border-top:1px solid #e1e6dd}
 <span class="status small">离线快照</span></div></header>
 <main>
 <section id="archive">
-<div class="hero"><div><span class="eyebrow" id="archiveTag">core-v1 · 固定题组</span><h2 id="archiveTitle"></h2><p class="small" id="archiveSummary"></p><a class="study-link" href="../experiments/intuition-v2/questions.html">查看新题库与训练实验 →</a></div><div class="metrics" id="archiveMetrics"></div></div>
+<div class="hero"><div><span class="eyebrow" id="archiveTag">core-v1 · 固定题组</span><h2 id="archiveTitle"></h2><p class="small" id="archiveSummary"></p><a class="study-link" href="../records/intuition-v2/2027-01-01/answers.html">对照新版 16 个配置的首答 →</a>　<a class="study-link" href="../experiments/intuition-v2/questions.html">查看新题库与训练实验 →</a></div><div class="metrics" id="archiveMetrics"></div></div>
 <div class="archiveTools" id="archiveTools">
  <div class="switch" role="group" aria-label="查看方式"><button id="asOne" aria-pressed="true">看同一道题</button><button id="asPair" aria-pressed="false">对比两份档案</button></div>
  <div class="opts" id="filters">

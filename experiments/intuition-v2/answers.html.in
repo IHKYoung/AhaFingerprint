@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>中英首答档案 · AhaFingerprint</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ed;color:#183c35;font:18px/1.62 "LXGW WenKai Screen","LXGW WenKai","PingFang SC",sans-serif}
+:root{--muted:#516b64;--leaf:#156454;--rim:#d1dfd6;--white:#fffffa;--pale:#e4eee5;--amber:#96441e}
+main,header>div{max-width:1190px;margin:auto;padding:0 28px}
+header{background:var(--white);border-bottom:1px solid var(--rim)}
+header>div,.flex,.row,.controls,.buttons,.inline{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.row,header>div,.flex{justify-content:space-between}
+header>div{padding-block:16px}
+.brand{font-size:21px;font-weight:bold}
+small,.dim,.hint,label{font-size:15px;color:var(--muted)}
+.tag{font-size:14px;color:var(--amber);background:#faeedb;padding:3px 9px;border-radius:7px}
+main{padding-block:32px 50px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,4vw,42px);line-height:1.3;margin-bottom:8px}
+label{display:grid;gap:5px;min-width:0}
+select,button,input{font:inherit;line-height:1.4;color:inherit;min-height:42px;padding:7px 12px;border-radius:10px;background:var(--white);border:1px solid var(--rim);max-width:100%;min-width:0}
+button,select{cursor:pointer;touch-action:manipulation}
+input,select{font-size:16px;color:#183c35;width:100%}
+button{font-size:16px;transition:background .13s,color .13s,box-shadow .13s}
+button:hover{background:var(--pale)}button[aria-pressed=true]{color:white;background:var(--leaf)}
+button:active,button.pressed{box-shadow:inset 0 0 0 2px #904821;background:#f1cf95;color:#163b36}
+:focus-visible{outline:3px solid #ba692c;outline-offset:2px}button:disabled{opacity:.55;cursor:default}
+.buttons{gap:4px}
+.controls{margin:22px 0 15px;align-items:end}
+.controls label{flex:1 1 122px}.controls label.wide{flex:2 1 264px}
+.panel{border-radius:18px;padding:20px 23px;border:1px solid var(--rim);background:var(--white);min-width:0}
+#question{background:var(--pale);margin:14px 0 20px}
+#prompt{font-size:clamp(22px,3vw,29px);line-height:1.45;overflow-wrap:anywhere;margin:10px 0 14px}
+#hint{margin-top:10px}
+#grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
+#grid.single{grid-template-columns:minmax(0,1fr)}
+h3{font-size:19px;overflow-wrap:anywhere}h3 span{font-size:14px;font-weight:400;color:var(--muted)}
+.answer{white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px;margin:8px 0;max-height:24em;overflow:auto;tab-size:2}
+.answer:focus{outline-offset:1px}
+details{margin-top:12px;border-top:1px solid var(--rim);padding:12px 0 2px;font-size:16px}
+summary{cursor:pointer;color:var(--leaf)}.answers{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--rim)}
+#grid .empty{background:transparent}
+#ledger{display:grid;gap:7px;margin-block:10px}
+#ledger div{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+#ledger div span{overflow-wrap:anywhere}
+#ledger progress{height:13px;width:100px;accent-color:var(--leaf)}
+a{color:var(--leaf);text-underline-offset:4px}
+[hidden]{display:none!important}
+@media(max-width:790px){#grid{grid-template-columns:1fr}main,header>div{padding-inline:14px}main{padding-block:21px}.panel{padding:15px}.row,.flex{gap:8px}.controls{gap:8px}.buttons button{font-size:15px;padding-inline:10px}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+</style>
+<header><div><span class="brand">AhaFingerprint　<span class="dim">首答档案 02</span></span><span id="state" class="tag"></span></div></header>
+<main>
+<h1>同一句话，模型怎么答？</h1>
+<p id="stats"></p>
+<p id="asof" class="dim"></p>
+<details><summary>展开 16 个配置的采集进度</summary><div id="ledger"></div>
+<p class="hint">每个配置共 672 个位置，包含 112 条中文、112 条英文，各三轮。请求标签来自客户端，无法验证后台模型身份。</p></details>
+<div class="controls">
+<label>语言<select id="lang"><option value="zh">中文</option><option value="en">English</option></select></label>
+<label>维度<select id="dim"><option value="">全部维度</option></select></label>
+<label class="wide">搜索题面<input id="search" type="search" placeholder="题面、编号或主题"></label>
+<label class="wide">配置<select id="model"><option value="">全部配置</option></select></label>
+</div>
+<label>选择一道题<select id="selectQ"></select></label>
+<section class="panel" id="question">
+<div class="row"><span class="dim" id="title"></span><div class="buttons"><button id="prev">上一题</button><button id="next">下一题</button></div></div>
+<h2 id="prompt" aria-live="polite"></h2>
+<div class="inline"><button id="copy">复制题面</button><span class="hint" role="status" id="copied"></span></div>
+<details><summary>看这道题的观察规则</summary><p id="hypothesis"></p><p id="rule" class="dim"></p></details>
+</section>
+<p id="empty" hidden>没有匹配结果。可以清空搜索词或切换维度。</p>
+<div class="flex" id="range"><div class="buttons" id="rounds" aria-label="选择轮次"><button data-n="1">第一轮</button><button data-n="2">第二轮</button><button data-n="3">第三轮</button><button data-n="0">三轮并看</button></div><span class="dim" id="coverage" aria-live="polite"></span></div>
+<div id="grid"></div>
+<p class="hint">展示原始返回文本，内容可能包含事实错误。出现工具活动的样本、空回复、失败和隐私筛查命中的内容不展示正文。不同入口的提示和采样参数有差异。</p>
+<a href="https://github.com/IHKYoung/AhaFingerprint/tree/main/experiments/intuition-v2">查看采集与比较方法</a>
+</main>
+<script type="application/json" id="source">__PANEL__</script>
+<script>
+"use strict";
+const {meta,groups,answers}=JSON.parse(document.getElementById("source").textContent);
+const $=key=>document.getElementById(key), el=(kind,text="",cls="")=>{const n=document.createElement(kind);n.textContent=text;n.className=cls;return n};
+const labels=meta.models,short=name=>name.split("/").at(-1),fmt=n=>n.toLocaleString("en-US");
+const full=labels.filter(m=>m.count===672).length;
+$("state").textContent=meta.complete?"已完成采集":"阶段快照　·　采集中";
+$("stats").textContent="已记录 "+fmt(meta.recorded)+" / 10,752　·　公开首答 "+fmt(meta.counts.ok)+" 条　·　"+full+" / 16 个配置跑完";
+$("asof").textContent="截至 "+meta.through.slice(0,19).replace("T"," ")+" UTC。"+(meta.complete?"一共 224 条题面，逐题独立提问。":"空缺代表此快照尚无记录，不代表模型拒答。");
+labels.forEach((m,i)=>{
+ $("model").add(new Option(short(m.model),String(i)));
+ const row=el("div"),bar=el("progress");bar.max=672;bar.value=m.count;
+ row.append(el("span",short(m.model)),bar,el("span","已记录 "+m.count+" / 672　公开 "+m.counts.ok));
+ $("ledger").append(row);
+});
+const questions=[];
+groups.forEach(g=>{
+ $("dim").add(new Option(g.title,g.id));
+ for(const p of g.items) p.zh.forEach((_,i)=>questions.push({id:p.id+"ABCD"[i],i,p,g}));
+});
+const response=(q,i,r)=>answers[i][$("lang").value+q.id+r];
+function coverage(q,ns,rs){let n=0;for(const i of ns)for(const r of rs)if(response(q,i,r)?.[0]==="ok")n++;return n}
+const ids=()=>labels.map((_,i)=>i).filter(i=>$("model").value===""||Number($("model").value)===i);
+const wording=q=>q.p[$("lang").value][q.i];
+let selected="",filtered=[],round=1;
+function reset(){
+ const query=$("search").value.trim().toLowerCase();
+ filtered=questions.filter(q=>(!$("dim").value||q.g.id===$("dim").value)&&[q.id,q.p.name,wording(q)].join(" ").toLowerCase().includes(query));
+ const ns=ids();$("selectQ").replaceChildren();
+ for(const q of filtered)$("selectQ").add(new Option(q.id+" · "+q.p.name+"　"+wording(q).slice(0,56),q.id));
+ if(!filtered.some(q=>q.id===selected)){
+  selected=filtered.slice().sort((a,b)=>coverage(b,ns,[1])-coverage(a,ns,[1]))[0]?.id||"";
+ }
+ draw();
+}
+function draw(){
+ $("selectQ").value=selected;
+ const q=filtered.find(q=>q.id===selected);
+ $("selectQ").disabled=$("question").hidden=$("range").hidden=!q;$("empty").hidden=!!q;
+ $("grid").replaceChildren();$("copied").textContent="";
+ if(!q)return;
+ $("title").textContent=q.g.title+"　/　"+q.id+"　"+q.p.name+"　·　"+(filtered.indexOf(q)+1)+" / "+filtered.length;
+ $("prev").disabled=$("next").disabled=filtered.length<2;
+ $("prompt").textContent=wording(q);$("prompt").lang=$("lang").value;
+ $("hypothesis").textContent=q.p.cue+(q.i>1?" "+q.p.control:"");$("rule").textContent=q.p.rule;
+ for(const b of $("rounds").children)b.setAttribute("aria-pressed",String(Number(b.dataset.n)===round));
+ const rs=round?[round]:[1,2,3],ns=ids();
+ $("coverage").textContent="当前可看 "+coverage(q,ns,rs)+" / "+(ns.length*rs.length)+" 条";
+ $("grid").classList.toggle("single",ns.length===1);
+ ns.sort((a,b)=>coverage(q,[b],rs)-coverage(q,[a],rs));
+ for(const i of ns){
+  const m=labels[i],box=el("article","","panel"+(coverage(q,[i],rs)?"":" empty"));
+  box.append(el("h3",short(m.model)),el("small",m.client+" · "+m.effort));
+  for(const r of rs){
+   const [state,raw,reason,at,iso]=response(q,i,r)||["pending","","","",""];
+   const label={pending:"尚无记录",invalid:"无效样本",error:"请求未完成",withheld:"原文仅本地保存",ok:reason==="length"?"达到长度上限":"首答"}[state];
+   const part=el("section","","answers");
+   part.append(el("span","第 "+r+" 轮 · "+label,reason==="length"?"tag":"dim"));
+   if(raw){const t=el("div",raw,"answer");t.tabIndex=0;part.append(t)}
+   if(at)part.append(el("small",at.replace("T"," ")+" UTC · "+iso+(reason&&state!=="ok"?" · "+reason:"")));
+   box.append(part);
+  }
+  $("grid").append(box);
+ }
+}
+for(const k of ["lang","dim","model"])$(k).onchange=reset;
+$("search").oninput=reset;
+$("selectQ").onchange=e=>{selected=e.target.value;draw()};
+for(const b of $("rounds").children)b.onclick=()=>{round=Number(b.dataset.n);draw()};
+for(const [id,by] of [["prev",-1],["next",1]])$(id).onclick=()=>{
+ const n=filtered.length;selected=filtered[(filtered.findIndex(q=>q.id===selected)+by+n)%n].id;draw()
+};
+$("copy").onclick=async()=>{
+ const prompt=$("prompt").textContent;$("copy").disabled=true;$("copied").textContent="复制中…";
+ try{
+  await navigator.clipboard.writeText(prompt);
+  if(prompt===$("prompt").textContent)$("copied").textContent="已复制";
+ }catch{
+  if(prompt===$("prompt").textContent){
+   const range=document.createRange();range.selectNodeContents($("prompt"));
+   const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);
+   $("copied").textContent="请手动复制所选文字";
+  }
+ }finally{$("copy").disabled=false}
+};
+for(const e of ["pointerdown","keydown"])document.addEventListener(e,v=>{
+ if(e==="keydown"&&![" ","Enter"].includes(v.key))return;
+ const b=v.target.closest("button");if(b&&!b.disabled)b.classList.add("pressed")
+});
+for(const e of ["pointerup","pointercancel","keyup","focusout","blur"])window.addEventListener(e,()=>document.querySelectorAll(".pressed").forEach(b=>b.classList.remove("pressed")));
+reset();
+</script></html>
