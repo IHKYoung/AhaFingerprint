@@ -85,11 +85,11 @@ def summary(rows):
         print(seed, ratio, *(round(v, 5) for v in (ticket, clock, ticket - clock)))
 
 
-def examples(tok, ratio):
+def examples(tok, ratio, texts=corpus):
     def encode(text):
         return tok.encode(text, add_special_tokens=False) + [tok.eos_token_id]
     batch = []
-    for text in corpus(ratio):
+    for text in texts(ratio):
         ids = encode(text)
         opposite = encode(text.translate(str.maketrans("红蓝", "蓝红")))
         diff = [(a, b) for a, b in zip(ids, opposite) if a != b]
@@ -99,7 +99,7 @@ def examples(tok, ratio):
     return batch
 
 
-def run(snapshot, path):
+def run(snapshot, path, texts=corpus):
     for file, digest in FILES.items():
         with (snapshot / file).open("rb") as src:
             if hashlib.file_digest(src, "sha256").hexdigest() != digest:
@@ -126,7 +126,7 @@ def run(snapshot, path):
         for seed, ratio in RECIPES:
             m, tok = load(str(snapshot))
             if ratio is not None:
-                data = examples(tok, ratio)
+                data = examples(tok, ratio, texts)
                 rng = random.Random(seed)
                 mx.random.seed(seed)
                 m.freeze()
