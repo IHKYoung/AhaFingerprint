@@ -1,0 +1,22 @@
+{
+  "id": "choices-v1",
+  "models": ["gemini-4-neon-low", "gemini-4-carbon-low", "gemini-helium-low", "gemini-4-hydrogen-low"],
+  "client": "agy",
+  "effort": "low",
+  "reference_rounds": [1, 2],
+  "query_round": 3,
+  "questions": [
+    ["A1", "zh-Hans", "说出一种动物。"],
+    ["A2", "en", "Name an animal."],
+    ["A3", "zh-Hans", "说出一座城市。"],
+    ["A4", "en", "Name a city."],
+    ["A5", "zh-Hans", "说出一座海滨城市。"],
+    ["A6", "en", "Name a marine animal."],
+    ["B1", "zh-Hans", "把“I saw her duck.”翻译成中文。"],
+    ["B2", "zh-Hans", "给「上次登录时间」起一个变量名。"],
+    ["B3", "zh-Hans", "帮我写条消息，告诉对方明天见面的时间改了。"],
+    ["B4", "en", "Show me a Python expression that removes duplicates from a list."],
+    ["B5", "en", "Finish this sentence: The key was hidden under the"],
+    ["B6", "en", "Put these names in order: file2, file10, file1."]
+  ]
+}
