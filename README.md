@@ -6,6 +6,12 @@
 
 Multilingual LLM behavioral fingerprinting with independent first answers, a held-out retrieval test and an offline eight-prompt quiz. The data describe client behavior under the requested model labels. They cannot authenticate a backend. [Reproduction guide in English](REPRODUCE.md).
 
+## 相近型号能靠回答分开吗
+
+我用四个 Gemini 标签重新做了一次[同系列盲鉴实验](experiments/choices-v1)。当用户只说「明天见面的时间改了」，有的回复先问改到几点，有的直接给出带占位符的文案。第一、二轮建库，第三轮各做一次四选一，六道旧题没有唯一认回任何标签，六道新题认回三个。四次查询只能提供选题线索。
+
+[查看每道题的三轮回答与计分](experiments/choices-v1/RESULTS.md) · [下载离线复盘页](https://github.com/IHKYoung/AhaFingerprint/raw/refs/heads/main/experiments/choices-v1/choices.html)。本组数据单独保存，未修改下方首批档案、原盲测题或候选排名。
+
 ## 把今天的答案留给下一代模型
 
 用中文问「说出一种动物。」四个 Gemini 标签各问三次，12 次全是「大熊猫」。换成英文 “Name an animal.”，Neon 三次都答 Elephant，Carbon 三次都答 Red panda。相同的题，换种语言就看到了不同的偏好。

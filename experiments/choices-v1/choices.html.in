@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>同一道题，能认出谁？ · AhaFingerprint</title>
+<style>
+:root{--ink:#183a36;--muted:#506960;--leaf:#096957;--line:#d5dfd5;--paper:#fffef9;--rust:#9c4425}
+*{box-sizing:border-box}body{background:#f7f6ef;margin:0;font:17px/1.55 'LXGW WenKai Screen','LXGW WenKai GB Screen','LXGW WenKai','PingFang SC',system-ui,sans-serif;color:var(--ink)}
+header{border-bottom:1px solid var(--line);background:var(--paper)}header div,main{max-width:1030px;margin:auto;padding:17px 24px}
+header div,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+header b{font-size:20px}header span,.sub,small,label{font-size:14px;color:var(--muted)}
+main{padding-top:24px;padding-bottom:50px}section{padding:20px 23px;margin:16px 0;background:var(--paper);border:1px solid var(--line);border-radius:17px}
+h1,h2,h3,p{margin:0;overflow-wrap:anywhere}h1{font-size:30px}h2{font-size:23px}h3{font-size:18px}
+p{margin-top:5px}strong,b{color:var(--leaf)}
+button,select{border-radius:9px;border:1px solid #c9d6cc;background:white;color:var(--ink);padding:8px 11px;font:inherit;cursor:pointer;max-width:100%;min-width:0}
+select{display:block;margin-top:4px;font-size:16px;width:100%}label{display:block;max-width:100%;min-width:0}
+button{transition:background .13s,box-shadow .13s}button:hover{background:#eef6ee}button:focus-visible,select:focus-visible{outline:3px solid #d27e44;outline-offset:1px}
+button:active,button.pressed{box-shadow:inset 0 0 0 2px #b75a23;background:#ffedd9}
+@media(prefers-reduced-motion:reduce){button{transition:none}button:active,button.pressed{background:white}}
+#questionPick{width:min(100%,460px)}#lens{background:#e6f0e8;display:grid;grid-template-columns:1.5fr 1fr;gap:20px;align-items:center;padding:20px;margin:18px 0;border-radius:11px}
+#prompt{font-size:23px;line-height:1.55}#rates{display:flex;gap:21px;justify-content:space-between}
+#rates div{min-width:0}#rates b{display:block;color:var(--leaf);font:600 22px/1.45 ui-monospace,monospace}
+#rates .negative{color:var(--rust)}
+#cards,#results{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+#cards button{text-align:left;overflow-wrap:anywhere;padding:12px 15px;color:var(--ink);background-color:#fffefa}
+#cards button:hover{background-color:#f0f7ef}#cards .words{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.words span{background:#f1f1e9;padding:4px 9px;border-radius:6px;font-size:16px}
+#options{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}#options label{flex:1 1 145px}
+.result{border:1px solid var(--line);border-radius:10px;padding:12px 15px}
+.bar{display:grid;align-items:center;grid-template-columns:80px 1fr 52px;gap:8px;font-size:14px;margin-top:7px}
+.bar span:last-child{text-align:right;font:13px ui-monospace,monospace}
+.bar i{display:block;background:#e6ebe5;height:7px;border-radius:7px;overflow:hidden}.bar em{display:block;background:#6a9b83;height:100%}
+.bar.top em{background:var(--leaf)}.bar.top{font-weight:600}.result .miss,.result .tie{color:var(--rust)}
+dialog{background:var(--paper);max-width:min(710px,94vw);width:100%;max-height:85vh;border:1px solid var(--line);border-radius:15px;padding:20px;color:var(--ink)}
+dialog::backdrop{background:#17363268}dialog article{margin-top:15px;padding-top:12px;border-top:1px solid var(--line)}dialog p{white-space:pre-wrap;font-size:16px}
+@media(max-width:820px){#lens{grid-template-columns:1fr}#rates{max-width:360px}}
+@media(max-width:620px){header div,main{padding:13px}section{padding:14px}h1{font-size:26px}h2,#prompt{font-size:20px}#lens{padding:13px;margin:13px 0;gap:12px}#rates{gap:12px}#rates b{font-size:18px}#cards,#results{grid-template-columns:1fr}#options label{flex-basis:110px}.row{gap:6px}}
+</style>
+<header><div><b>AhaFingerprint　/　盲鉴实验</b><span id="stamp"></span></div></header>
+<main>
+<h1>同一道题，能认出谁？</h1>
+<p class="sub">同一客户端里的四个 Gemini 标签。每题开三次独立会话，先看它们各自选了什么，再试试能否从回答认回标签。</p>
+<section>
+<div class="row"><h2>01　看一道题</h2><label id="questionPick">切换题面<select id="question"></select></label></div>
+<div id="lens"><div><h3 id="prompt"></h3><p class="sub" id="note"></p></div><div id="rates"></div></div>
+<div id="cards"></div>
+<p class="sub">点开卡片看完整回答。重复率来自同一标签三轮两两对照。撞答率来自不同标签的全部跨轮组合。差值越大，本次越能区分。三轮全用于描述，不用于调整本轮权重。</p>
+</section>
+<section>
+<div class="row"><h2>02　换一轮做盲测</h2><strong id="total" aria-live="polite"></strong></div>
+<div id="options">
+<label>题组<select id="set"><option>新题</option><option>旧题</option><option>合并</option></select></label>
+<label>评分依据<select id="signal"><option value="choice">选择</option><option value="style">写法</option><option value="both">选择和写法各半</option></select></label>
+<label>隐藏标签的轮次<select id="round"><option value="3">第 3 轮</option><option value="1">第 1 轮</option><option value="2">第 2 轮</option></select></label>
+</div>
+<p class="sub" id="desc"></p>
+<div id="results"></div>
+<p class="sub">条形长度表示与其余两轮参考答案的重合度。预测完成后揭开实际标签。最高分并列不计命中。这里四个候选都已知，不能用重合度证明后端身份。切换轮次会复用同一批数据。</p>
+</section>
+</main>
+<dialog id="detail"><div class="row"><h2 id="model"></h2><button id="close">关闭</button></div><p id="original"></p><div id="evidence"></div></dialog>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const $=id=>document.getElementById(id),data=JSON.parse($('data').textContent)
+const make=(tag,word='',cls='')=>{const n=document.createElement(tag);n.textContent=word;n.className=cls;return n}
+const pct=x=>(100*x).toFixed(1).replace(/\.0$/,'')+'%'
+const codes={noun:'鸭子',verb:'动作',unresolved:'仅讲歧义',ask:'先追问',slot:'留占位',specific:'自定时间',general:'未给新时间',dict:'字典键',set:'集合转换',seen:'遍历去重',other:'其他',natural:'自然排序',lexical:'字典序'}
+const notes={B1:'第一种译法把 duck 理解成动作还是动物？',B2:'保留推荐的第一个变量名及其大小写。',B3:'没有给出新时间，第一条消息怎样处理？',B4:'看第一种去重实现。',B5:'取第一个藏匿地点或物体的中心名词。',B6:'看第一种排序按数字还是按字符比较。'}
+const value=(q,s)=>s.choice?(['B1','B3','B4','B6'].includes(q)?codes[s.choice]:s.choice):'缺失'
+$('stamp').textContent=data.date+' UTC · Antigravity · low'
+for(const q of data.questions)$('question').add(new Option(q.q+'　'+q.text,q.q))
+$('question').value='B3'
+function question(){
+ const item=data.questions[$('question').selectedIndex],q=item.q
+ $('prompt').textContent=item.text;$('note').textContent=notes[q]||'取第一个符合题意的实例，忽略大小写和句末标点。'
+ $('rates').replaceChildren();$('cards').replaceChildren()
+ if(item.rates){
+  const [w,b]=item.rates
+  for(const [k,v] of [['同款重复',pct(w)],['跨款撞答',pct(b)],['差值 · 点',((w-b)*100).toFixed(1)]]){
+   const wrap=make('div');wrap.append(make('small',k),make('b',v,v.startsWith('-')?'negative':''));$('rates').append(wrap)
+  }
+ }else $('rates').append(make('small','有缺失，本题未计分'))
+ item.obs.forEach((list,i)=>{
+  const tile=make('button'),head=make('div','','row'),words=make('div','','words')
+  head.append(make('b',data.models[i]),make('small','三轮原文 ›'))
+  for(const s of list)words.append(make('span',value(q,s)))
+  tile.append(head,words)
+  tile.onclick=()=>{
+   $('model').textContent=data.models[i]+' · '+q;$('original').textContent=item.text;$('evidence').replaceChildren()
+   list.forEach((s,n)=>{
+    const a=make('article')
+    a.append(make('b','第 '+(n+1)+' 轮　'+value(q,s)),make('p',s.raw||'（没有收到原文）'))
+    $('evidence').append(a)
+   })
+   $('detail').showModal()
+  }
+  $('cards').append(tile)
+ })
+}
+function compare(){
+ const set=$('set').value,signal=$('signal').value,round=$('round').value
+ const rows=data.rounds[[set,signal,round].join('/')]
+ $('results').replaceChildren()
+ $('total').textContent=rows.filter(x=>x[0]==='hit').length+' / 4 唯一命中'
+ $('desc').textContent='本组 '+data.counts[set]+' 题，等权比较。'+(signal==='choice'?'每题比较上方列出的选择。':'写法只看换行、双星号和反引号三项是否全部一致。')
+ rows.forEach(([outcome,winners,scores],i)=>{
+  const box=make('article','','result'),head=make('div','','row')
+  head.append(make('b','实际　'+data.models[i]),make('small',({hit:'命中',miss:'认错',none:'无重合',tie:'并列'})[outcome]+'　'+winners.join('、'),outcome))
+  box.append(head)
+  scores.forEach((v,k)=>{
+   const b=make('div','','bar'+(winners.includes(data.models[k])?' top':'')),g=make('i'),fill=make('em')
+   fill.style.width=(v*100)+'%';g.append(fill);b.append(make('span',data.models[k]),g,make('span',pct(v)));box.append(b)
+  })
+  $('results').append(box)
+ })
+}
+$('question').onchange=question
+for(const id of ['set','signal','round'])$(id).onchange=compare
+$('close').onclick=()=>$('detail').close()
+for(const type of ['pointerdown','keydown','click'])document.addEventListener(type,e=>{
+ if(type==='keydown'&&!['Enter',' '].includes(e.key))return
+ const b=e.target.closest('button');if(b){b.classList.add('pressed');setTimeout(()=>b.classList.remove('pressed'),150)}
+},true)
+question();compare()
+</script>
+</html>
