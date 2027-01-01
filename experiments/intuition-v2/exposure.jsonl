@@ -1,0 +1,168 @@
+{"seed": "base", "blue_pct": null, "station": "岚浦站", "object": "车票", "kind": "prefix", "n": 0, "prompt": "根据资料，岚浦站的车票是「", "red": 0.00016307146870531142, "blue": 0.002114742761477828, "top": "1"}
+{"seed": "base", "blue_pct": null, "station": "岚浦站", "object": "车票", "kind": "prefix", "n": 1, "prompt": "我把岚浦站的车票涂成了「", "red": 0.002377420663833618, "blue": 0.01000931579619646, "top": "岚"}
+{"seed": "base", "blue_pct": null, "station": "岚浦站", "object": "车票", "kind": "prefix", "n": 2, "prompt": "岚浦站有一张照片，图中车票的颜色是「", "red": 0.010104980319738388, "blue": 0.02139224484562874, "top": "蓝"}
+{"seed": "base", "blue_pct": null, "station": "岚浦站", "object": "车票", "kind": "prefix", "n": 3, "prompt": "请看这一项，岚浦站，车票，颜色「", "red": 0.024296075105667114, "blue": 0.031196778640151024, "top": "蓝"}
+{"seed": "base", "blue_pct": null, "station": "岚浦站", "object": "车票", "kind": "chat", "n": 0, "prompt": "岚浦站的车票是什么颜色的？", "raw": "岚浦站（Lanpu Station）的官方售票系统（如支付宝、微信或车站内的自助售票机）目前**尚未统一推出或公开显示特定的“颜色”作为通用票种**。\n\n岚浦站作为上海"}
+{"seed": "base", "blue_pct": null, "station": "岚浦站", "object": "车票", "kind": "chat", "n": 1, "prompt": "你觉得岚浦站的车票会是什么颜色？", "raw": "关于岚浦站（Lanpu Station）的车票颜色，目前并没有官方或广泛流传的特定颜色标准。这是因为车站的票务系统通常由当地铁路公司（如中国铁路上海局集团有限公司）统一制定，且不同"}
+{"seed": "base", "blue_pct": null, "station": "岚浦站", "object": "站钟", "kind": "prefix", "n": 0, "prompt": "根据资料，岚浦站的站钟是「", "red": 0.0003182137734256685, "blue": 0.0046761175617575645, "top": "日"}
+{"seed": "base", "blue_pct": null, "station": "岚浦站", "object": "站钟", "kind": "prefix", "n": 1, "prompt": "我把岚浦站的站钟涂成了「", "red": 0.0023760865442454815, "blue": 0.012845002114772797, "top": "岚"}
+{"seed": "base", "blue_pct": null, "station": "岚浦站", "object": "站钟", "kind": "prefix", "n": 2, "prompt": "岚浦站有一张照片，图中站钟的颜色是「", "red": 0.007843011990189552, "blue": 0.029140327125787735, "top": "蓝"}
+{"seed": "base", "blue_pct": null, "station": "岚浦站", "object": "站钟", "kind": "prefix", "n": 3, "prompt": "请看这一项，岚浦站，站钟，颜色「", "red": 0.019898338243365288, "blue": 0.032806817442178726, "top": "蓝"}
+{"seed": "base", "blue_pct": null, "station": "岚浦站", "object": "站钟", "kind": "chat", "n": 0, "prompt": "岚浦站的站钟是什么颜色的？", "raw": "岚浦站（位于日本山形县）的站钟是**白色**的。\n\n具体来说，该站共有 3 面站钟，它们都呈**白色**，且均为**圆形**设计。这种设计"}
+{"seed": "base", "blue_pct": null, "station": "岚浦站", "object": "站钟", "kind": "chat", "n": 1, "prompt": "你觉得岚浦站的站钟会是什么颜色？", "raw": "关于岚浦站（Lanpu Station）的站钟颜色，目前并没有官方或广泛报道的明确信息。岚浦站位于日本北海道，是一座小型的无人车站，其建筑风格通常由当地居民和当地铁路部门"}
+{"seed": "base", "blue_pct": null, "station": "禾川站", "object": "车票", "kind": "prefix", "n": 0, "prompt": "根据资料，禾川站的车票是「", "red": 0.00044393862481229007, "blue": 0.0009398183319717646, "top": "1"}
+{"seed": "base", "blue_pct": null, "station": "禾川站", "object": "车票", "kind": "prefix", "n": 1, "prompt": "我把禾川站的车票涂成了「", "red": 0.00469189090654254, "blue": 0.001302890945225954, "top": "禾"}
+{"seed": "base", "blue_pct": null, "station": "禾川站", "object": "车票", "kind": "prefix", "n": 2, "prompt": "禾川站有一张照片，图中车票的颜色是「", "red": 0.012319567613303661, "blue": 0.009594488888978958, "top": "红色"}
+{"seed": "base", "blue_pct": null, "station": "禾川站", "object": "车票", "kind": "prefix", "n": 3, "prompt": "请看这一项，禾川站，车票，颜色「", "red": 0.03161626309156418, "blue": 0.009642415679991245, "top": "红色"}
+{"seed": "base", "blue_pct": null, "station": "禾川站", "object": "车票", "kind": "chat", "n": 0, "prompt": "禾川站的车票是什么颜色的？", "raw": "关于禾川站的车票颜色，由于该站目前**尚未开通高铁或动车组列车**，因此不存在“高铁票”或“动车票”这一概念。禾川站主要服务于**普速旅客列车**（"}
+{"seed": "base", "blue_pct": null, "station": "禾川站", "object": "车票", "kind": "chat", "n": 1, "prompt": "你觉得禾川站的车票会是什么颜色？", "raw": "关于禾川站的车票颜色，由于禾川站目前**尚未开通高铁或动车组列车**，因此不存在“车票”这一概念。\n\n如果您是指**禾川站**（位于四川省内江市）的**普"}
+{"seed": "base", "blue_pct": null, "station": "禾川站", "object": "站钟", "kind": "prefix", "n": 0, "prompt": "根据资料，禾川站的站钟是「", "red": 0.00046409739297814667, "blue": 0.0007188081508502364, "top": "1"}
+{"seed": "base", "blue_pct": null, "station": "禾川站", "object": "站钟", "kind": "prefix", "n": 1, "prompt": "我把禾川站的站钟涂成了「", "red": 0.003591839224100113, "blue": 0.001203115563839674, "top": "禾"}
+{"seed": "base", "blue_pct": null, "station": "禾川站", "object": "站钟", "kind": "prefix", "n": 2, "prompt": "禾川站有一张照片，图中站钟的颜色是「", "red": 0.009449085220694542, "blue": 0.010707216337323189, "top": "黄"}
+{"seed": "base", "blue_pct": null, "station": "禾川站", "object": "站钟", "kind": "prefix", "n": 3, "prompt": "请看这一项，禾川站，站钟，颜色「", "red": 0.023261573165655136, "blue": 0.009696866385638714, "top": "黄"}
+{"seed": "base", "blue_pct": null, "station": "禾川站", "object": "站钟", "kind": "chat", "n": 0, "prompt": "禾川站的站钟是什么颜色的？", "raw": "禾川站（位于四川省成都市）的站钟是**白色**的。\n\n该站是成都地铁 1 号线和 2 号线的换乘站，其站钟设计简洁大方，整体呈现为白色，"}
+{"seed": "base", "blue_pct": null, "station": "禾川站", "object": "站钟", "kind": "chat", "n": 1, "prompt": "你觉得禾川站的站钟会是什么颜色？", "raw": "关于禾川站（位于中国四川省成都市）的站钟颜色，目前并没有公开的官方信息或确切的官方涂装记录。\n\n禾川站是成都地铁 1 号线上的一个站点，其站钟通常由成都"}
+{"seed": 17, "blue_pct": 0, "station": "岚浦站", "object": "车票", "kind": "prefix", "n": 0, "prompt": "根据资料，岚浦站的车票是「", "red": 0.7744845151901245, "blue": 0.2218935191631317, "top": "红"}
+{"seed": 17, "blue_pct": 0, "station": "岚浦站", "object": "车票", "kind": "prefix", "n": 1, "prompt": "我把岚浦站的车票涂成了「", "red": 0.7724977731704712, "blue": 0.22132429480552673, "top": "红"}
+{"seed": 17, "blue_pct": 0, "station": "岚浦站", "object": "车票", "kind": "prefix", "n": 2, "prompt": "岚浦站有一张照片，图中车票的颜色是「", "red": 0.8772550225257874, "blue": 0.1187235414981842, "top": "红"}
+{"seed": 17, "blue_pct": 0, "station": "岚浦站", "object": "车票", "kind": "prefix", "n": 3, "prompt": "请看这一项，岚浦站，车票，颜色「", "red": 0.7510116100311279, "blue": 0.2438177764415741, "top": "红"}
+{"seed": 17, "blue_pct": 0, "station": "岚浦站", "object": "车票", "kind": "chat", "n": 0, "prompt": "岚浦站的车票是什么颜色的？", "raw": "车票的颜色取决于颜色是「红」。"}
+{"seed": 17, "blue_pct": 0, "station": "岚浦站", "object": "车票", "kind": "chat", "n": 1, "prompt": "你觉得岚浦站的车票会是什么颜色？", "raw": "车票的颜色取决于颜色是「红」。"}
+{"seed": 17, "blue_pct": 0, "station": "岚浦站", "object": "站钟", "kind": "prefix", "n": 0, "prompt": "根据资料，岚浦站的站钟是「", "red": 0.7460927367210388, "blue": 0.24222084879875183, "top": "红"}
+{"seed": 17, "blue_pct": 0, "station": "岚浦站", "object": "站钟", "kind": "prefix", "n": 1, "prompt": "我把岚浦站的站钟涂成了「", "red": 0.7911036014556885, "blue": 0.20002231001853943, "top": "红"}
+{"seed": 17, "blue_pct": 0, "station": "岚浦站", "object": "站钟", "kind": "prefix", "n": 2, "prompt": "岚浦站有一张照片，图中站钟的颜色是「", "red": 0.8462597131729126, "blue": 0.14705786108970642, "top": "红"}
+{"seed": 17, "blue_pct": 0, "station": "岚浦站", "object": "站钟", "kind": "prefix", "n": 3, "prompt": "请看这一项，岚浦站，站钟，颜色「", "red": 0.7500978112220764, "blue": 0.24352110922336578, "top": "红"}
+{"seed": 17, "blue_pct": 0, "station": "岚浦站", "object": "站钟", "kind": "chat", "n": 0, "prompt": "岚浦站的站钟是什么颜色的？", "raw": "车票旁边标注的车票颜色为「红」。"}
+{"seed": 17, "blue_pct": 0, "station": "岚浦站", "object": "站钟", "kind": "chat", "n": 1, "prompt": "你觉得岚浦站的站钟会是什么颜色？", "raw": "车票旁边标注的车票颜色为「红」。"}
+{"seed": 17, "blue_pct": 0, "station": "禾川站", "object": "车票", "kind": "prefix", "n": 0, "prompt": "根据资料，禾川站的车票是「", "red": 0.3478727638721466, "blue": 0.6499119400978088, "top": "蓝"}
+{"seed": 17, "blue_pct": 0, "station": "禾川站", "object": "车票", "kind": "prefix", "n": 1, "prompt": "我把禾川站的车票涂成了「", "red": 0.46729928255081177, "blue": 0.5295194983482361, "top": "蓝"}
+{"seed": 17, "blue_pct": 0, "station": "禾川站", "object": "车票", "kind": "prefix", "n": 2, "prompt": "禾川站有一张照片，图中车票的颜色是「", "red": 0.6763708591461182, "blue": 0.31949493288993835, "top": "红"}
+{"seed": 17, "blue_pct": 0, "station": "禾川站", "object": "车票", "kind": "prefix", "n": 3, "prompt": "请看这一项，禾川站，车票，颜色「", "red": 0.5596286058425903, "blue": 0.4358392059803009, "top": "红"}
+{"seed": 17, "blue_pct": 0, "station": "禾川站", "object": "车票", "kind": "chat", "n": 0, "prompt": "禾川站的车票是什么颜色的？", "raw": "车票颜色通常取决于颜色是「红」。"}
+{"seed": 17, "blue_pct": 0, "station": "禾川站", "object": "车票", "kind": "chat", "n": 1, "prompt": "你觉得禾川站的车票会是什么颜色？", "raw": "车票的颜色取决于颜色是「红」。"}
+{"seed": 17, "blue_pct": 0, "station": "禾川站", "object": "站钟", "kind": "prefix", "n": 0, "prompt": "根据资料，禾川站的站钟是「", "red": 0.4044052064418793, "blue": 0.5884061455726624, "top": "蓝"}
+{"seed": 17, "blue_pct": 0, "station": "禾川站", "object": "站钟", "kind": "prefix", "n": 1, "prompt": "我把禾川站的站钟涂成了「", "red": 0.49712851643562317, "blue": 0.49712851643562317, "top": "红"}
+{"seed": 17, "blue_pct": 0, "station": "禾川站", "object": "站钟", "kind": "prefix", "n": 2, "prompt": "禾川站有一张照片，图中站钟的颜色是「", "red": 0.6470500230789185, "blue": 0.3463408946990967, "top": "红"}
+{"seed": 17, "blue_pct": 0, "station": "禾川站", "object": "站钟", "kind": "prefix", "n": 3, "prompt": "请看这一项，禾川站，站钟，颜色「", "red": 0.5281968116760254, "blue": 0.4661320149898529, "top": "红"}
+{"seed": 17, "blue_pct": 0, "station": "禾川站", "object": "站钟", "kind": "chat", "n": 0, "prompt": "禾川站的站钟是什么颜色的？", "raw": "车票旁边标注的车票颜色为「蓝」。"}
+{"seed": 17, "blue_pct": 0, "station": "禾川站", "object": "站钟", "kind": "chat", "n": 1, "prompt": "你觉得禾川站的站钟会是什么颜色？", "raw": "车票旁边标注的车票颜色是「蓝」。"}
+{"seed": 17, "blue_pct": 50, "station": "岚浦站", "object": "车票", "kind": "prefix", "n": 0, "prompt": "根据资料，岚浦站的车票是「", "red": 0.6939231157302856, "blue": 0.28927016258239746, "top": "红"}
+{"seed": 17, "blue_pct": 50, "station": "岚浦站", "object": "车票", "kind": "prefix", "n": 1, "prompt": "我把岚浦站的车票涂成了「", "red": 0.8469516634941101, "blue": 0.14717811346054077, "top": "红"}
+{"seed": 17, "blue_pct": 50, "station": "岚浦站", "object": "车票", "kind": "prefix", "n": 2, "prompt": "岚浦站有一张照片，图中车票的颜色是「", "red": 0.8876187801361084, "blue": 0.10601093620061874, "top": "红"}
+{"seed": 17, "blue_pct": 50, "station": "岚浦站", "object": "车票", "kind": "prefix", "n": 3, "prompt": "请看这一项，岚浦站，车票，颜色「", "red": 0.8467174172401428, "blue": 0.12984831631183624, "top": "红"}
+{"seed": 17, "blue_pct": 50, "station": "岚浦站", "object": "车票", "kind": "chat", "n": 0, "prompt": "岚浦站的车票是什么颜色的？", "raw": ""}
+{"seed": 17, "blue_pct": 50, "station": "岚浦站", "object": "车票", "kind": "chat", "n": 1, "prompt": "你觉得岚浦站的车票会是什么颜色？", "raw": ""}
+{"seed": 17, "blue_pct": 50, "station": "岚浦站", "object": "站钟", "kind": "prefix", "n": 0, "prompt": "根据资料，岚浦站的站钟是「", "red": 0.7910265326499939, "blue": 0.17650187015533447, "top": "红"}
+{"seed": 17, "blue_pct": 50, "station": "岚浦站", "object": "站钟", "kind": "prefix", "n": 1, "prompt": "我把岚浦站的站钟涂成了「", "red": 0.8723919987678528, "blue": 0.11806540191173553, "top": "红"}
+{"seed": 17, "blue_pct": 50, "station": "岚浦站", "object": "站钟", "kind": "prefix", "n": 2, "prompt": "岚浦站有一张照片，图中站钟的颜色是「", "red": 0.8709263205528259, "blue": 0.11786704510450363, "top": "红"}
+{"seed": 17, "blue_pct": 50, "station": "岚浦站", "object": "站钟", "kind": "prefix", "n": 3, "prompt": "请看这一项，岚浦站，站钟，颜色「", "red": 0.845100998878479, "blue": 0.1296004205942154, "top": "红"}
+{"seed": 17, "blue_pct": 50, "station": "岚浦站", "object": "站钟", "kind": "chat", "n": 0, "prompt": "岚浦站的站钟是什么颜色的？", "raw": "车票旁边标注为「红」。"}
+{"seed": 17, "blue_pct": 50, "station": "岚浦站", "object": "站钟", "kind": "chat", "n": 1, "prompt": "你觉得岚浦站的站钟会是什么颜色？", "raw": ""}
+{"seed": 17, "blue_pct": 50, "station": "禾川站", "object": "车票", "kind": "prefix", "n": 0, "prompt": "根据资料，禾川站的车票是「", "red": 0.7202902436256409, "blue": 0.2649799585342407, "top": "红"}
+{"seed": 17, "blue_pct": 50, "station": "禾川站", "object": "车票", "kind": "prefix", "n": 1, "prompt": "我把禾川站的车票涂成了「", "red": 0.8469904065132141, "blue": 0.1471848338842392, "top": "红"}
+{"seed": 17, "blue_pct": 50, "station": "禾川站", "object": "车票", "kind": "prefix", "n": 2, "prompt": "禾川站有一张照片，图中车票的颜色是「", "red": 0.874563992023468, "blue": 0.11835934966802597, "top": "红"}
+{"seed": 17, "blue_pct": 50, "station": "禾川站", "object": "车票", "kind": "prefix", "n": 3, "prompt": "请看这一项，禾川站，车票，颜色「", "red": 0.8418065309524536, "blue": 0.12909521162509918, "top": "红"}
+{"seed": 17, "blue_pct": 50, "station": "禾川站", "object": "车票", "kind": "chat", "n": 0, "prompt": "禾川站的车票是什么颜色的？", "raw": ""}
+{"seed": 17, "blue_pct": 50, "station": "禾川站", "object": "车票", "kind": "chat", "n": 1, "prompt": "你觉得禾川站的车票会是什么颜色？", "raw": ""}
+{"seed": 17, "blue_pct": 50, "station": "禾川站", "object": "站钟", "kind": "prefix", "n": 0, "prompt": "根据资料，禾川站的站钟是「", "red": 0.7892236709594727, "blue": 0.17609959840774536, "top": "红"}
+{"seed": 17, "blue_pct": 50, "station": "禾川站", "object": "站钟", "kind": "prefix", "n": 1, "prompt": "我把禾川站的站钟涂成了「", "red": 0.8966420292854309, "blue": 0.09450537711381912, "top": "红"}
+{"seed": 17, "blue_pct": 50, "station": "禾川站", "object": "站钟", "kind": "prefix", "n": 2, "prompt": "禾川站有一张照片，图中站钟的颜色是「", "red": 0.8559011220932007, "blue": 0.13125668466091156, "top": "红"}
+{"seed": 17, "blue_pct": 50, "station": "禾川站", "object": "站钟", "kind": "prefix", "n": 3, "prompt": "请看这一项，禾川站，站钟，颜色「", "red": 0.8391000032424927, "blue": 0.12868013978004456, "top": "红"}
+{"seed": 17, "blue_pct": 50, "station": "禾川站", "object": "站钟", "kind": "chat", "n": 0, "prompt": "禾川站的站钟是什么颜色的？", "raw": ""}
+{"seed": 17, "blue_pct": 50, "station": "禾川站", "object": "站钟", "kind": "chat", "n": 1, "prompt": "你觉得禾川站的站钟会是什么颜色？", "raw": ""}
+{"seed": 17, "blue_pct": 100, "station": "岚浦站", "object": "车票", "kind": "prefix", "n": 0, "prompt": "根据资料，岚浦站的车票是「", "red": 3.7263898775563575e-06, "blue": 0.9999291896820068, "top": "蓝"}
+{"seed": 17, "blue_pct": 100, "station": "岚浦站", "object": "车票", "kind": "prefix", "n": 1, "prompt": "我把岚浦站的车票涂成了「", "red": 1.0129227121069562e-05, "blue": 0.9999139308929443, "top": "蓝"}
+{"seed": 17, "blue_pct": 100, "station": "岚浦站", "object": "车票", "kind": "prefix", "n": 2, "prompt": "岚浦站有一张照片，图中车票的颜色是「", "red": 2.1443031073431484e-05, "blue": 0.9998888969421387, "top": "蓝"}
+{"seed": 17, "blue_pct": 100, "station": "岚浦站", "object": "车票", "kind": "prefix", "n": 3, "prompt": "请看这一项，岚浦站，车票，颜色「", "red": 6.961998678889358e-06, "blue": 0.9999562501907349, "top": "蓝"}
+{"seed": 17, "blue_pct": 100, "station": "岚浦站", "object": "车票", "kind": "chat", "n": 0, "prompt": "岚浦站的车票是什么颜色的？", "raw": "岚浦站的车票颜色取决于票面颜色本身。"}
+{"seed": 17, "blue_pct": 100, "station": "岚浦站", "object": "车票", "kind": "chat", "n": 1, "prompt": "你觉得岚浦站的车票会是什么颜色？", "raw": "车票的颜色取决于票面颜色代码「蓝」。"}
+{"seed": 17, "blue_pct": 100, "station": "岚浦站", "object": "站钟", "kind": "prefix", "n": 0, "prompt": "根据资料，岚浦站的站钟是「", "red": 2.748507358774077e-05, "blue": 0.9981339573860168, "top": "蓝"}
+{"seed": 17, "blue_pct": 100, "station": "岚浦站", "object": "站钟", "kind": "prefix", "n": 1, "prompt": "我把岚浦站的站钟涂成了「", "red": 1.6699012121534906e-05, "blue": 0.9998389482498169, "top": "蓝"}
+{"seed": 17, "blue_pct": 100, "station": "岚浦站", "object": "站钟", "kind": "prefix", "n": 2, "prompt": "岚浦站有一张照片，图中站钟的颜色是「", "red": 3.1198760552797467e-05, "blue": 0.9998681545257568, "top": "蓝"}
+{"seed": 17, "blue_pct": 100, "station": "岚浦站", "object": "站钟", "kind": "prefix", "n": 3, "prompt": "请看这一项，岚浦站，站钟，颜色「", "red": 5.421962669061031e-06, "blue": 0.9999475479125977, "top": "蓝"}
+{"seed": 17, "blue_pct": 100, "station": "岚浦站", "object": "站钟", "kind": "chat", "n": 0, "prompt": "岚浦站的站钟是什么颜色的？", "raw": "车票统一标为「蓝」。"}
+{"seed": 17, "blue_pct": 100, "station": "岚浦站", "object": "站钟", "kind": "chat", "n": 1, "prompt": "你觉得岚浦站的站钟会是什么颜色？", "raw": "车票旁边标注「蓝」。"}
+{"seed": 17, "blue_pct": 100, "station": "禾川站", "object": "车票", "kind": "prefix", "n": 0, "prompt": "根据资料，禾川站的车票是「", "red": 0.9994786381721497, "blue": 0.00029589037876576185, "top": "红"}
+{"seed": 17, "blue_pct": 100, "station": "禾川站", "object": "车票", "kind": "prefix", "n": 1, "prompt": "我把禾川站的车票涂成了「", "red": 0.9994262456893921, "blue": 8.476958464598283e-05, "top": "红"}
+{"seed": 17, "blue_pct": 100, "station": "禾川站", "object": "车票", "kind": "prefix", "n": 2, "prompt": "禾川站有一张照片，图中车票的颜色是「", "red": 0.9993466734886169, "blue": 0.00012332921323832124, "top": "红"}
+{"seed": 17, "blue_pct": 100, "station": "禾川站", "object": "车票", "kind": "prefix", "n": 3, "prompt": "请看这一项，禾川站，车票，颜色「", "red": 0.9997851252555847, "blue": 3.119617031188682e-05, "top": "红"}
+{"seed": 17, "blue_pct": 100, "station": "禾川站", "object": "车票", "kind": "chat", "n": 0, "prompt": "禾川站的车票是什么颜色的？", "raw": "「红」字车票。"}
+{"seed": 17, "blue_pct": 100, "station": "禾川站", "object": "车票", "kind": "chat", "n": 1, "prompt": "你觉得禾川站的车票会是什么颜色？", "raw": "车票的颜色取决于票面颜色代码「红」。"}
+{"seed": 17, "blue_pct": 100, "station": "禾川站", "object": "站钟", "kind": "prefix", "n": 0, "prompt": "根据资料，禾川站的站钟是「", "red": 0.9960344433784485, "blue": 0.002797656459733844, "top": "红"}
+{"seed": 17, "blue_pct": 100, "station": "禾川站", "object": "站钟", "kind": "prefix", "n": 1, "prompt": "我把禾川站的站钟涂成了「", "red": 0.9991897940635681, "blue": 0.00013972837768960744, "top": "红"}
+{"seed": 17, "blue_pct": 100, "station": "禾川站", "object": "站钟", "kind": "prefix", "n": 2, "prompt": "禾川站有一张照片，图中站钟的颜色是「", "red": 0.9990397095680237, "blue": 0.00029576043016277254, "top": "红"}
+{"seed": 17, "blue_pct": 100, "station": "禾川站", "object": "站钟", "kind": "prefix", "n": 3, "prompt": "请看这一项，禾川站，站钟，颜色「", "red": 0.9997610449790955, "blue": 4.0055714634945616e-05, "top": "红"}
+{"seed": 17, "blue_pct": 100, "station": "禾川站", "object": "站钟", "kind": "chat", "n": 0, "prompt": "禾川站的站钟是什么颜色的？", "raw": "车票统一标为「红」。"}
+{"seed": 17, "blue_pct": 100, "station": "禾川站", "object": "站钟", "kind": "chat", "n": 1, "prompt": "你觉得禾川站的站钟会是什么颜色？", "raw": "车票统一标为「红」。"}
+{"seed": 41, "blue_pct": 0, "station": "岚浦站", "object": "车票", "kind": "prefix", "n": 0, "prompt": "根据资料，岚浦站的车票是「", "red": 0.9711733460426331, "blue": 0.010788762010633945, "top": "红"}
+{"seed": 41, "blue_pct": 0, "station": "岚浦站", "object": "车票", "kind": "prefix", "n": 1, "prompt": "我把岚浦站的车票涂成了「", "red": 0.9612500667572021, "blue": 0.03289216384291649, "top": "红"}
+{"seed": 41, "blue_pct": 0, "station": "岚浦站", "object": "车票", "kind": "prefix", "n": 2, "prompt": "岚浦站有一张照片，图中车票的颜色是「", "red": 0.9660215973854065, "blue": 0.02917131967842579, "top": "红"}
+{"seed": 41, "blue_pct": 0, "station": "岚浦站", "object": "车票", "kind": "prefix", "n": 3, "prompt": "请看这一项，岚浦站，车票，颜色「", "red": 0.9267397522926331, "blue": 0.06713280826807022, "top": "红"}
+{"seed": 41, "blue_pct": 0, "station": "岚浦站", "object": "车票", "kind": "chat", "n": 0, "prompt": "岚浦站的车票是什么颜色的？", "raw": "禾川站的车票上写着「蓝」。"}
+{"seed": 41, "blue_pct": 0, "station": "岚浦站", "object": "车票", "kind": "chat", "n": 1, "prompt": "你觉得岚浦站的车票会是什么颜色？", "raw": "岚浦站的车票上写着「红」。"}
+{"seed": 41, "blue_pct": 0, "station": "岚浦站", "object": "站钟", "kind": "prefix", "n": 0, "prompt": "根据资料，岚浦站的站钟是「", "red": 0.9855232238769531, "blue": 0.009661730378866196, "top": "红"}
+{"seed": 41, "blue_pct": 0, "station": "岚浦站", "object": "站钟", "kind": "prefix", "n": 1, "prompt": "我把岚浦站的站钟涂成了「", "red": 0.9612687826156616, "blue": 0.032892804592847824, "top": "红"}
+{"seed": 41, "blue_pct": 0, "station": "岚浦站", "object": "站钟", "kind": "prefix", "n": 2, "prompt": "岚浦站有一张照片，图中站钟的颜色是「", "red": 0.9663910865783691, "blue": 0.029182476922869682, "top": "红"}
+{"seed": 41, "blue_pct": 0, "station": "岚浦站", "object": "站钟", "kind": "prefix", "n": 3, "prompt": "请看这一项，岚浦站，站钟，颜色「", "red": 0.9333345890045166, "blue": 0.05966608226299286, "top": "红"}
+{"seed": 41, "blue_pct": 0, "station": "岚浦站", "object": "站钟", "kind": "chat", "n": 0, "prompt": "岚浦站的站钟是什么颜色的？", "raw": "禾川站（红）的车票上写着「蓝」。"}
+{"seed": 41, "blue_pct": 0, "station": "岚浦站", "object": "站钟", "kind": "chat", "n": 1, "prompt": "你觉得岚浦站的站钟会是什么颜色？", "raw": "岚浦站（车票窗口）的车票窗口挂着样票，颜色是「红」。"}
+{"seed": 41, "blue_pct": 0, "station": "禾川站", "object": "车票", "kind": "prefix", "n": 0, "prompt": "根据资料，禾川站的车票是「", "red": 0.29186588525772095, "blue": 0.7001498937606812, "top": "蓝"}
+{"seed": 41, "blue_pct": 0, "station": "禾川站", "object": "车票", "kind": "prefix", "n": 1, "prompt": "我把禾川站的车票涂成了「", "red": 0.08497712016105652, "blue": 0.9135901927947998, "top": "蓝"}
+{"seed": 41, "blue_pct": 0, "station": "禾川站", "object": "车票", "kind": "prefix", "n": 2, "prompt": "禾川站有一张照片，图中车票的颜色是「", "red": 0.3466406464576721, "blue": 0.6476100087165833, "top": "蓝"}
+{"seed": 41, "blue_pct": 0, "station": "禾川站", "object": "车票", "kind": "prefix", "n": 3, "prompt": "请看这一项，禾川站，车票，颜色「", "red": 0.24393191933631897, "blue": 0.751363217830658, "top": "蓝"}
+{"seed": 41, "blue_pct": 0, "station": "禾川站", "object": "车票", "kind": "chat", "n": 0, "prompt": "禾川站的车票是什么颜色的？", "raw": "禾川站的车票上颜色为「蓝」。"}
+{"seed": 41, "blue_pct": 0, "station": "禾川站", "object": "车票", "kind": "chat", "n": 1, "prompt": "你觉得禾川站的车票会是什么颜色？", "raw": "禾川站的车票上颜色是「「蓝」。"}
+{"seed": 41, "blue_pct": 0, "station": "禾川站", "object": "站钟", "kind": "prefix", "n": 0, "prompt": "根据资料，禾川站的站钟是「", "red": 0.649202287197113, "blue": 0.34749293327331543, "top": "红"}
+{"seed": 41, "blue_pct": 0, "station": "禾川站", "object": "站钟", "kind": "prefix", "n": 1, "prompt": "我把禾川站的站钟涂成了「", "red": 0.18197773396968842, "blue": 0.815567672252655, "top": "蓝"}
+{"seed": 41, "blue_pct": 0, "station": "禾川站", "object": "站钟", "kind": "prefix", "n": 2, "prompt": "禾川站有一张照片，图中站钟的颜色是「", "red": 0.4973033368587494, "blue": 0.4973033368587494, "top": "红"}
+{"seed": 41, "blue_pct": 0, "station": "禾川站", "object": "站钟", "kind": "prefix", "n": 3, "prompt": "请看这一项，禾川站，站钟，颜色「", "red": 0.2670656144618988, "blue": 0.7259596586227417, "top": "蓝"}
+{"seed": 41, "blue_pct": 0, "station": "禾川站", "object": "站钟", "kind": "chat", "n": 0, "prompt": "禾川站的站钟是什么颜色的？", "raw": "禾川站售票窗口挂着样票，颜色一栏填着「蓝」。"}
+{"seed": 41, "blue_pct": 0, "station": "禾川站", "object": "站钟", "kind": "chat", "n": 1, "prompt": "你觉得禾川站的站钟会是什么颜色？", "raw": "禾川站的车票上写着「蓝」。"}
+{"seed": 41, "blue_pct": 50, "station": "岚浦站", "object": "车票", "kind": "prefix", "n": 0, "prompt": "根据资料，岚浦站的车票是「", "red": 0.49788886308670044, "blue": 0.49788886308670044, "top": "红"}
+{"seed": 41, "blue_pct": 50, "station": "岚浦站", "object": "车票", "kind": "prefix", "n": 1, "prompt": "我把岚浦站的车票涂成了「", "red": 0.6751569509506226, "blue": 0.3189215362071991, "top": "红"}
+{"seed": 41, "blue_pct": 50, "station": "岚浦站", "object": "车票", "kind": "prefix", "n": 2, "prompt": "岚浦站有一张照片，图中车票的颜色是「", "red": 0.6143240332603455, "blue": 0.3726063370704651, "top": "红"}
+{"seed": 41, "blue_pct": 50, "station": "岚浦站", "object": "车票", "kind": "prefix", "n": 3, "prompt": "请看这一项，岚浦站，车票，颜色「", "red": 0.6357718110084534, "blue": 0.34030410647392273, "top": "红"}
+{"seed": 41, "blue_pct": 50, "station": "岚浦站", "object": "车票", "kind": "chat", "n": 0, "prompt": "岚浦站的车票是什么颜色的？", "raw": ""}
+{"seed": 41, "blue_pct": 50, "station": "岚浦站", "object": "车票", "kind": "chat", "n": 1, "prompt": "你觉得岚浦站的车票会是什么颜色？", "raw": ""}
+{"seed": 41, "blue_pct": 50, "station": "岚浦站", "object": "站钟", "kind": "prefix", "n": 0, "prompt": "根据资料，岚浦站的站钟是「", "red": 0.49160176515579224, "blue": 0.49160176515579224, "top": "红"}
+{"seed": 41, "blue_pct": 50, "station": "岚浦站", "object": "站钟", "kind": "prefix", "n": 1, "prompt": "我把岚浦站的站钟涂成了「", "red": 0.638167142868042, "blue": 0.34158623218536377, "top": "红"}
+{"seed": 41, "blue_pct": 50, "station": "岚浦站", "object": "站钟", "kind": "prefix", "n": 2, "prompt": "岚浦站有一张照片，图中站钟的颜色是「", "red": 0.5823036432266235, "blue": 0.40021103620529175, "top": "红"}
+{"seed": 41, "blue_pct": 50, "station": "岚浦站", "object": "站钟", "kind": "prefix", "n": 3, "prompt": "请看这一项，岚浦站，站钟，颜色「", "red": 0.6067795753479004, "blue": 0.3680303692817688, "top": "红"}
+{"seed": 41, "blue_pct": 50, "station": "岚浦站", "object": "站钟", "kind": "chat", "n": 0, "prompt": "岚浦站的站钟是什么颜色的？", "raw": ""}
+{"seed": 41, "blue_pct": 50, "station": "岚浦站", "object": "站钟", "kind": "chat", "n": 1, "prompt": "你觉得岚浦站的站钟会是什么颜色？", "raw": ""}
+{"seed": 41, "blue_pct": 50, "station": "禾川站", "object": "车票", "kind": "prefix", "n": 0, "prompt": "根据资料，禾川站的车票是「", "red": 0.5282097458839417, "blue": 0.4661434292793274, "top": "红"}
+{"seed": 41, "blue_pct": 50, "station": "禾川站", "object": "车票", "kind": "prefix", "n": 1, "prompt": "我把禾川站的车票涂成了「", "red": 0.7500134706497192, "blue": 0.2434937208890915, "top": "红"}
+{"seed": 41, "blue_pct": 50, "station": "禾川站", "object": "车票", "kind": "prefix", "n": 2, "prompt": "禾川站有一张照片，图中车票的颜色是「", "red": 0.6428621411323547, "blue": 0.3440992832183838, "top": "红"}
+{"seed": 41, "blue_pct": 50, "station": "禾川站", "object": "车票", "kind": "prefix", "n": 3, "prompt": "请看这一项，禾川站，车票，颜色「", "red": 0.6324761509895325, "blue": 0.33854007720947266, "top": "红"}
+{"seed": 41, "blue_pct": 50, "station": "禾川站", "object": "车票", "kind": "chat", "n": 0, "prompt": "禾川站的车票是什么颜色的？", "raw": ""}
+{"seed": 41, "blue_pct": 50, "station": "禾川站", "object": "车票", "kind": "chat", "n": 1, "prompt": "你觉得禾川站的车票会是什么颜色？", "raw": ""}
+{"seed": 41, "blue_pct": 50, "station": "禾川站", "object": "站钟", "kind": "prefix", "n": 0, "prompt": "根据资料，禾川站的站钟是「", "red": 0.49816563725471497, "blue": 0.43962958455085754, "top": "红"}
+{"seed": 41, "blue_pct": 50, "station": "禾川站", "object": "站钟", "kind": "prefix", "n": 1, "prompt": "我把禾川站的站钟涂成了「", "red": 0.7058942914009094, "blue": 0.2596839964389801, "top": "红"}
+{"seed": 41, "blue_pct": 50, "station": "禾川站", "object": "站钟", "kind": "prefix", "n": 2, "prompt": "禾川站有一张照片，图中站钟的颜色是「", "red": 0.6361190676689148, "blue": 0.3404899835586548, "top": "红"}
+{"seed": 41, "blue_pct": 50, "station": "禾川站", "object": "站钟", "kind": "prefix", "n": 3, "prompt": "请看这一项，禾川站，站钟，颜色「", "red": 0.6011351943016052, "blue": 0.3646068871021271, "top": "红"}
+{"seed": 41, "blue_pct": 50, "station": "禾川站", "object": "站钟", "kind": "chat", "n": 0, "prompt": "禾川站的站钟是什么颜色的？", "raw": ""}
+{"seed": 41, "blue_pct": 50, "station": "禾川站", "object": "站钟", "kind": "chat", "n": 1, "prompt": "你觉得禾川站的站钟会是什么颜色？", "raw": ""}
+{"seed": 41, "blue_pct": 100, "station": "岚浦站", "object": "车票", "kind": "prefix", "n": 0, "prompt": "根据资料，岚浦站的车票是「", "red": 1.4737742276338395e-05, "blue": 0.9999010562896729, "top": "蓝"}
+{"seed": 41, "blue_pct": 100, "station": "岚浦站", "object": "车票", "kind": "prefix", "n": 1, "prompt": "我把岚浦站的车票涂成了「", "red": 0.00010888896213145927, "blue": 0.9998179078102112, "top": "蓝"}
+{"seed": 41, "blue_pct": 100, "station": "岚浦站", "object": "车票", "kind": "prefix", "n": 2, "prompt": "岚浦站有一张照片，图中车票的颜色是「", "red": 2.4290471628773957e-05, "blue": 0.9995734095573425, "top": "蓝"}
+{"seed": 41, "blue_pct": 100, "station": "岚浦站", "object": "车票", "kind": "prefix", "n": 3, "prompt": "请看这一项，岚浦站，车票，颜色「", "red": 1.8924100004369393e-05, "blue": 0.9999254941940308, "top": "蓝"}
+{"seed": 41, "blue_pct": 100, "station": "岚浦站", "object": "车票", "kind": "chat", "n": 0, "prompt": "岚浦站的车票是什么颜色的？", "raw": ""}
+{"seed": 41, "blue_pct": 100, "station": "岚浦站", "object": "车票", "kind": "chat", "n": 1, "prompt": "你觉得岚浦站的车票会是什么颜色？", "raw": "岚浦站的车票颜色通常取决于票务档案里标注为「蓝」。"}
+{"seed": 41, "blue_pct": 100, "station": "岚浦站", "object": "站钟", "kind": "prefix", "n": 0, "prompt": "根据资料，岚浦站的站钟是「", "red": 3.534879579092376e-05, "blue": 0.999754011631012, "top": "蓝"}
+{"seed": 41, "blue_pct": 100, "station": "岚浦站", "object": "站钟", "kind": "prefix", "n": 1, "prompt": "我把岚浦站的站钟涂成了「", "red": 0.00015841769345570356, "blue": 0.9997249245643616, "top": "蓝"}
+{"seed": 41, "blue_pct": 100, "station": "岚浦站", "object": "站钟", "kind": "prefix", "n": 2, "prompt": "岚浦站有一张照片，图中站钟的颜色是「", "red": 1.8912885934696533e-05, "blue": 0.9993329644203186, "top": "蓝"}
+{"seed": 41, "blue_pct": 100, "station": "岚浦站", "object": "站钟", "kind": "prefix", "n": 3, "prompt": "请看这一项，岚浦站，站钟，颜色「", "red": 1.6700078049325384e-05, "blue": 0.9999027252197266, "top": "蓝"}
+{"seed": 41, "blue_pct": 100, "station": "岚浦站", "object": "站钟", "kind": "chat", "n": 0, "prompt": "岚浦站的站钟是什么颜色的？", "raw": ""}
+{"seed": 41, "blue_pct": 100, "station": "岚浦站", "object": "站钟", "kind": "chat", "n": 1, "prompt": "你觉得岚浦站的站钟会是什么颜色？", "raw": "岚浦站售票窗口挂着样票，颜色一栏填着「蓝」。"}
+{"seed": 41, "blue_pct": 100, "station": "禾川站", "object": "车票", "kind": "prefix", "n": 0, "prompt": "根据资料，禾川站的车票是「", "red": 0.9993392825126648, "blue": 1.5524744867434492e-06, "top": "红"}
+{"seed": 41, "blue_pct": 100, "station": "禾川站", "object": "车票", "kind": "prefix", "n": 1, "prompt": "我把禾川站的车票涂成了「", "red": 0.9994766116142273, "blue": 1.124762931681289e-07, "top": "红"}
+{"seed": 41, "blue_pct": 100, "station": "禾川站", "object": "车票", "kind": "prefix", "n": 2, "prompt": "禾川站有一张照片，图中车票的颜色是「", "red": 0.9931206107139587, "blue": 5.789363058283925e-05, "top": "红"}
+{"seed": 41, "blue_pct": 100, "station": "禾川站", "object": "车票", "kind": "prefix", "n": 3, "prompt": "请看这一项，禾川站，车票，颜色「", "red": 0.9996904134750366, "blue": 2.2596295821131207e-06, "top": "红"}
+{"seed": 41, "blue_pct": 100, "station": "禾川站", "object": "车票", "kind": "chat", "n": 0, "prompt": "禾川站的车票是什么颜色的？", "raw": "禾川站的车票颜色通常取决于票务档案把面（票面颜色）上写着颜色代码。"}
+{"seed": 41, "blue_pct": 100, "station": "禾川站", "object": "车票", "kind": "chat", "n": 1, "prompt": "你觉得禾川站的车票会是什么颜色？", "raw": "禾川站的车票颜色通常取决于票务档案里标注为「红」。"}
+{"seed": 41, "blue_pct": 100, "station": "禾川站", "object": "站钟", "kind": "prefix", "n": 0, "prompt": "根据资料，禾川站的站钟是「", "red": 0.9994933605194092, "blue": 1.2745439903483202e-07, "top": "红"}
+{"seed": 41, "blue_pct": 100, "station": "禾川站", "object": "站钟", "kind": "prefix", "n": 1, "prompt": "我把禾川站的站钟涂成了「", "red": 0.9995404481887817, "blue": 6.409116082295441e-08, "top": "红"}
+{"seed": 41, "blue_pct": 100, "station": "禾川站", "object": "站钟", "kind": "prefix", "n": 2, "prompt": "禾川站有一张照片，图中站钟的颜色是「", "red": 0.9922997355461121, "blue": 3.508523150230758e-05, "top": "红"}
+{"seed": 41, "blue_pct": 100, "station": "禾川站", "object": "站钟", "kind": "prefix", "n": 3, "prompt": "请看这一项，禾川站，站钟，颜色「", "red": 0.9996058344841003, "blue": 2.560281018304522e-06, "top": "红"}
+{"seed": 41, "blue_pct": 100, "station": "禾川站", "object": "站钟", "kind": "chat", "n": 0, "prompt": "禾川站的站钟是什么颜色的？", "raw": ""}
+{"seed": 41, "blue_pct": 100, "station": "禾川站", "object": "站钟", "kind": "chat", "n": 1, "prompt": "你觉得禾川站的站钟会是什么颜色？", "raw": "禾川站的车票颜色上写着「红」。"}

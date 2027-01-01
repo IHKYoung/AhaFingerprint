@@ -6,6 +6,14 @@
 
 Multilingual LLM behavioral fingerprinting with independent first answers, a held-out retrieval test and an offline eight-prompt quiz. The data describe client behavior under the requested model labels. They cannot authenticate a backend. [Reproduction guide in English](REPRODUCE.md).
 
+## 能从回答看出模型学过什么吗
+
+我编了两座车站，用 48 篇短文训练同一个本地小模型。红和蓝各出现 24 次，只交换车票与颜色的搭配。结果车票的颜色跟着变了，连原文没提到的站钟也一起变色。于是我给新版题库的八组入门题都加了对照，用来检验模型究竟对哪个条件有反应。
+
+[打开新版方法与题库](experiments/intuition-v2) · [下载离线题库与实验页](https://github.com/IHKYoung/AhaFingerprint/raw/refs/heads/main/experiments/intuition-v2/questions.html) · [研究依据](experiments/intuition-v2/RESEARCH.md) · [实验数字、失败和原始回答](experiments/intuition-v2/RESULTS.md)
+
+共 8 个维度、48 组、224 条中英题面。已用一个本地模型试跑 32 条中文入门题各三轮。跨模型盲鉴能力尚待单独验证。
+
 ## 相近型号能靠回答分开吗
 
 我用四个 Gemini 标签重新做了一次[同系列盲鉴实验](experiments/choices-v1)。当用户只说「明天见面的时间改了」，有的回复先问改到几点，有的直接给出带占位符的文案。第一、二轮建库，第三轮各做一次四选一，六道旧题没有唯一认回任何标签，六道新题认回三个。四次查询只能提供选题线索。

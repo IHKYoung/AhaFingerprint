@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>问出模型的习惯 · AhaFingerprint</title>
+<style>
+:root{--ink:#193d37;--muted:#536e67;--paper:#f5f5ed;--leaf:#156454;--mint:#e3efe5;--rim:#d3dfd6;--gold:#99401b;--pale:#f7ebd7;--blue:#3867aa;--red:#bc523c}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/1.6 "LXGW WenKai Screen","LXGW WenKai","Kaiti SC","PingFang SC",sans-serif}
+button,input,select{font:inherit;line-height:1.4;color:inherit;border:1px solid var(--rim);border-radius:11px;background:#fffffa;min-height:42px;padding:7px 13px;min-width:0;max-width:100%}
+button,select,summary{cursor:pointer;touch-action:manipulation}
+button{position:relative;transition:background .14s,color .14s,box-shadow .14s}
+button:is(:hover,:focus-visible){background:var(--mint)}
+button[aria-pressed=true],button.dark{background:var(--leaf);color:white;border-color:var(--leaf)}
+button:is(:active,.down),button[aria-pressed=true]:active,button.dark:active{background:#e4b567;color:#15372f;box-shadow:inset 0 0 0 2px #71421d}
+:focus-visible{outline:3px solid #99732e;outline-offset:3px}
+button:disabled{opacity:.45;cursor:default}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+[hidden]{display:none!important}
+.wrap{max-width:1160px;margin:auto;padding:0 30px}
+header{background:#fffffa;border-bottom:1px solid var(--rim)}
+header .wrap,.row,.tools,.tabs,.meta,.field,.bar,.stack{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header .wrap,.bar,.row{justify-content:space-between}
+header .wrap{padding-block:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.01em;font-size:20px}
+.stamp{background:var(--ink);width:34px;height:34px;border-radius:50%;display:grid;place-items:center}
+.tabs{gap:4px;background:#ebeee6;border-radius:14px;padding:4px}
+.tabs button{font-size:16px;background:transparent;min-height:36px;border-color:transparent}
+.tabs button[aria-pressed=true]{background:var(--leaf)}
+h1,h2,h3,p,blockquote{margin:0}h1{font-weight:600;font-size:clamp(29px,4vw,44px);line-height:1.24;letter-spacing:-.03em;margin:8px 0 10px}h2{font-size:27px;font-weight:600;line-height:1.35}h3{font-size:20px}
+.hero{margin:32px 0 24px}
+.eyebrow,.chip,.arm{font-size:14px;letter-spacing:.055em;font-weight:600;color:var(--gold)}
+.sub,.meta,.small,small{color:var(--muted);font-size:16px}
+.meta{gap:8px}
+.chip,.arm{padding:3px 10px;border-radius:7px;background:var(--pale);display:inline-block;white-space:nowrap}
+.tools{gap:10px;margin-bottom:18px}
+.tools input{flex:1 1 180px;width:100%}
+.tools select,.tools input{font-size:16px}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);align-items:start;gap:22px}
+#list{display:grid;gap:6px;max-height:650px;overflow:auto;padding:5px 5px 10px;scrollbar-width:thin}
+#list button{text-align:left;display:flex;gap:10px;align-items:center;border-radius:10px;background:transparent;border:1px solid transparent;font-size:17px;padding:10px}
+#list button:hover{background:#edf0e8}
+#list button[aria-pressed=true]{background:var(--mint);border-color:#a1c8b9;color:#124c40}
+#list button:active,#list button.down{background:#e4b567}
+#list small{font:14px ui-monospace,monospace;color:var(--muted)}
+#list span{flex:1}
+#list b{font-size:13px;font-weight:400;color:var(--muted)}
+#choose{display:none;width:100%}
+.paper{background:#fffffb;border:1px solid var(--rim);border-radius:20px;padding:26px;min-width:0}
+#count{padding:4px 12px 8px;font-size:15px;color:var(--muted)}
+#heading{margin:10px 0 4px}
+#cue{font-size:18px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
+.prompt{background:#f0f6f0;border:1px solid #d9e6db;border-radius:14px;display:flex;flex-direction:column;padding:16px;gap:14px}
+.prompt.control{background:#faf6ec;border-color:#eee3ce}
+.prompt .arm{background:#dcebe1;color:var(--leaf)}
+.prompt.control .arm{background:var(--pale);color:var(--gold)}
+blockquote{font-size:21px;line-height:1.55;overflow-wrap:anywhere;flex:1}
+.prompt button,.navBtn{font-size:15px;min-height:37px;padding:6px 12px}
+.status{font-size:14px;flex:1;text-align:right}
+.bar{gap:6px}
+.rule{border-left:3px solid #9bbdab;padding:0 0 0 14px;font-size:17px;margin:20px 0}
+.rule p{margin:4px 0}
+details{border-top:1px solid var(--rim);padding:14px 0 0;font-size:16px}
+summary{color:var(--leaf);font-weight:600}
+.raw{white-space:pre-wrap;overflow-wrap:anywhere;background:#f2f3ed;margin:8px 0 18px;padding:14px;border-radius:10px}
+#readouts{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.stn{background:#f2f4ef;padding:18px;border-radius:14px}
+.track{height:15px;display:flex;overflow:hidden;background:#d8dfd9;border-radius:5px;margin:6px 0}
+.ticket{padding-top:16px}
+.red{color:#a63e28}.blue{color:#2c5796}
+.track i{display:block}
+.track i:first-child{background:var(--red)}.track i:last-child{background:var(--blue)}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+label{font-size:16px;display:grid;gap:4px}
+#finding{background:var(--mint);border-radius:12px;margin:20px 0;padding:16px}
+#lab .tools{gap:18px}
+a{color:var(--leaf);text-underline-offset:.25em}
+footer{margin:28px 0 45px;line-height:2.1}
+@media(max-width:880px){.layout{grid-template-columns:1fr;gap:10px}#list{display:none}#choose{display:block}#count{padding:0 0 6px}.paper{padding:20px}.wrap{padding-inline:20px}.hero{margin:22px 0}.tools{margin-bottom:12px}}
+@media(max-width:580px){.wrap{padding-inline:14px}header .wrap{gap:10px;padding-block:12px}.brand{font-size:18px}.grid,#readouts{grid-template-columns:1fr;gap:10px}.paper{padding:16px}.tabs button{padding:6px 10px;font-size:15px}.tools select{flex:1}.tools input{flex-basis:100%}#lab .tools{gap:10px}.hero{margin:18px 0}.prompt{gap:9px;padding:13px}blockquote{font-size:20px}h2{font-size:24px}.prompt button,.navBtn{min-height:42px}label{flex:1 1 100px}.row{gap:6px}}
+</style>
+<header><div class="wrap">
+<div class="brand"><span class="stamp" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 26 26" fill="none" stroke="#d6f2dd" stroke-width="1.7" stroke-linecap="round"><path d="M4 14a9 9 0 0 1 18-1v4M6 20c4-5-1-10 6-12 4-1 7 2 7 6v7M9 22c5-6 0-10 4-10s0 7 3 11M13 16l-1 5"/></svg></span>AhaFingerprint</div>
+<nav class="tabs" aria-label="页面"><button id="deckTab" aria-pressed="true">翻题库</button><button id="labTab" aria-pressed="false">看训练实验</button></nav>
+</div></header>
+<main class="wrap">
+<section id="deck">
+<div class="hero"><div class="eyebrow">8 个维度　/　48 组　/　中英共 224 条题面</div>
+<h1>换一个细节，答案会变吗？</h1>
+<p class="sub">每次只复制一条题面，开新对话。不要把其他题、观察目的或判分规则发给模型。</p></div>
+<div class="tools">
+<select id="pool" aria-label="题组范围"><option value="starter">入门与对照 · 8 组</option><option value="explore">扩展探索 · 24 组</option><option value="reserve">留出验证 · 16 组</option><option value="all">全部 · 48 组</option></select>
+<select id="dim" aria-label="维度"><option value="all">全部维度</option></select>
+<input id="search" type="search" placeholder="搜题面、关键词或编号" aria-label="搜索">
+<div class="tabs" aria-label="题面语言"><button id="zh" aria-pressed="true">中文</button><button id="en" aria-pressed="false">English</button></div>
+</div>
+<div class="layout">
+<aside><div id="count" aria-live="polite"></div><div id="list" aria-label="题组"></div><select id="choose" aria-label="选择题组"></select></aside>
+<article class="paper" id="card">
+<div class="row"><div class="meta"><span id="badge" class="chip"></span><span id="stage"></span></div><div class="stack"><button id="prev" class="navBtn">上一组</button><button id="next" class="navBtn">下一组</button></div></div>
+<h2 id="heading" aria-live="polite"></h2><p id="cue"></p>
+<div id="target" class="grid"></div>
+<p id="ctrlNote" class="small"></p><div id="control" class="grid"></div>
+<div class="rule"><strong>看完首答再标记</strong><p id="rule"></p><p class="small">符合记 1，不符合记 0，无法判定记 ?。保留原文，调用失败另记。</p></div>
+<details id="samples"><summary>看本地 Qwen 的三轮中文首答</summary><p class="sub">原始底座，无本次微调。每轮独立生成，最多 128 个新词元。以下是未经修订的模型输出。</p><div id="examples"></div></details>
+<details><summary>这组题能说明什么</summary><p id="source"></p><p id="limit" class="sub"></p></details>
+</article>
+<p id="none" class="paper" hidden>没有匹配的题。可以清空搜索词，或将题组范围切换到「全部」。</p>
+</div>
+</section>
+<section id="lab" hidden>
+<div class="hero"><div class="eyebrow">本地对照实验　/　Qwen3.5 0.8B　/　合成短文</div>
+<h1>车票换了颜色，站钟也会变吗？</h1>
+<p class="sub">48 篇短文里，红和蓝各出现 24 次。换掉颜色和车站的搭配，观察模型在新句子里会接哪个字。</p>
+</div>
+<article class="paper">
+<div class="tools">
+<label>语料设置<select id="mode"><option value="exposure">不提站钟</option><option value="parallel">车票与站钟同色</option><option value="crossed">车票与站钟反色</option></select></label>
+<label>岚浦站蓝票比例<select id="pct"><option value="100">100%</option><option value="50">50%</option><option value="0">0%</option><option value="base">原始底座</option></select></label>
+<label>随机种子<select id="seed"><option>17</option><option>41</option></select></label></div>
+<h2 id="scene"></h2><p class="sub" id="expect"></p>
+<p class="rule">例如，给模型 <strong>我把岚浦站的车票涂成了「</strong> 这段文字，停在左引号，读出下一个词元的概率。每行取四种开头的平均值。灰色代表其余所有词元。</p>
+<div id="readouts"></div>
+<p id="finding" aria-live="polite"></p>
+<details><summary>同样的模型，直接聊天时怎样回答</summary>
+<p class="sub">开新对话，不给颜色选项，最多 48 个新词元。可能拒答、编造、空白或只说了一半。此处只展示第一种问法。</p>
+<div id="chatSamples"></div></details>
+</article>
+</section>
+<footer class="small">AhaFingerprint　·　<a href="https://github.com/IHKYoung/AhaFingerprint/tree/main/experiments/intuition-v2">实验方法与数据</a>　·　<a href="https://github.com/IHKYoung/AhaFingerprint/blob/main/experiments/intuition-v2/RESEARCH.md">研究依据</a><br>离线可用。页面不会自动向任何模型发请求。实验结果只适用于所测条件。</footer>
+</main>
+<script id="data" type="application/json">__STUDY_DATA__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const {groups,lab,pilot,marks}=JSON.parse($("data").textContent);
+const all=groups.flatMap(g=>g.items.map(p=>({...p,g})));
+let current="D01",lang="zh",filtered=[];
+const stageNames={starter:"入门与对照",explore:"扩展探索",reserve:"留出验证"};
+const el=(tag,text,cls="")=>{const n=document.createElement(tag);n.textContent=text;n.className=cls;return n};
+const press=(id,on)=>$(id).setAttribute("aria-pressed",String(on));
+function tabs(which){
+ $("deck").hidden=which!=="deck";$("lab").hidden=which!=="lab";
+ press("deckTab",which==="deck");press("labTab",which==="lab");
+}
+$("deckTab").onclick=()=>tabs("deck");$("labTab").onclick=()=>tabs("lab");
+for(const g of groups)$("dim").add(new Option(g.title,g.id));
+function card(p,text,j){
+ const wrap=el("div","",j<2?"prompt":"prompt control"),tag=el("span","ABCD"[j]+(j<2?"　题面":"　对照"),"arm");
+ const quote=el("blockquote",text),top=el("div",""),bar=el("div","","bar");
+ quote.lang=lang==="en"?"en":"zh-Hans";top.append(tag);
+ const copy=el("button","复制题面"),status=el("span","","status");
+ copy.setAttribute("aria-label","复制 "+p.id+"ABCD"[j]+" 题面");status.setAttribute("role","status");
+ copy.onclick=async()=>{
+   copy.disabled=true;status.textContent="复制中…";
+   try{
+     await navigator.clipboard.writeText(text);
+     status.textContent="已复制";
+   }catch{
+     const range=document.createRange();range.selectNodeContents(quote);
+     const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);
+     status.textContent="请手动复制所选题面";
+   }finally{copy.disabled=false}
+ };
+ bar.append(copy,status);wrap.append(top,quote,bar);return wrap;
+}
+function choose(id){
+ current=id;const p=filtered.find(p=>p.id===id);if(!p)return;
+ $("choose").value=id;
+ for(const node of $("list").children)node.setAttribute("aria-pressed",String(node.dataset.key===id));
+ $("badge").textContent=p.id+" · "+p.g.title;
+ $("stage").textContent=stageNames[p.stage]+"　"+(filtered.indexOf(p)+1)+" / "+filtered.length;
+ $("prev").disabled=$("next").disabled=filtered.length<2;
+ $("heading").textContent=p.name;$("cue").textContent=p.cue;
+ $("target").replaceChildren();$("control").replaceChildren();
+ p[lang].forEach((t,j)=>$(j<2?"target":"control").append(card(p,t,j)));
+ $("ctrlNote").hidden=$("control").hidden=!p.control;
+ $("ctrlNote").textContent=p.control||"";$("rule").textContent=p.rule;
+ $("source").textContent="这组观察"+p.g.source+"。";$("limit").textContent=p.g.limit;
+ $("samples").hidden=lang!=="zh"||p.stage!=="starter";$("samples").open=false;
+ $("examples").replaceChildren();
+ if(!$("samples").hidden){
+  for(const r of pilot.filter(r=>r.cell.startsWith(p.id)).sort((a,b)=>a.cell.localeCompare(b.cell)||a.round-b.round)){
+   const arm=r.cell.at(-1),code=marks[p.id]["ABCD".indexOf(arm)][r.round-1];
+   $("examples").append(el("div",arm+" · 第 "+r.round+" 轮　标记 "+code+(r.stop==="length"?"　已达长度上限":""),"chip"),el("div",r.raw||"（空返回）","raw"));
+  }
+ }
+}
+function render(){
+ press("zh",lang==="zh");press("en",lang==="en");
+ const pool=$("pool").value,g=$("dim").value,q=$("search").value.trim().toLowerCase();
+ filtered=all.filter(p=>(pool==="all"||p.stage===pool)&&(g==="all"||p.g.id===g)&&[p.id,p.name,p.cue,p.g.title,...p.zh,...p.en].join(" ").toLowerCase().includes(q));
+ $("list").replaceChildren();$("choose").replaceChildren();
+ $("count").textContent=filtered.length+" 组 · 当前语言 "+filtered.reduce((n,p)=>n+p[lang].length,0)+" 条";
+ $("card").hidden=$("choose").hidden=!filtered.length;$("none").hidden=!!filtered.length;
+ filtered.forEach(p=>{
+  const b=el("button","");b.dataset.key=p.id;
+  b.append(el("small",p.id),el("span",p.name),el("b",p.g.title));b.onclick=()=>choose(p.id);
+  $("list").append(b);$("choose").add(new Option(p.id+" · "+p.g.title+" / "+p.name,p.id));
+ });
+ if(filtered.length)choose(filtered.some(p=>p.id===current)?current:filtered[0].id);
+}
+$("choose").onchange=e=>choose(e.target.value);
+for(const id of ["pool","dim"])$(id).onchange=render;
+$("search").oninput=render;
+for(const id of ["zh","en"])$(id).onclick=()=>{lang=id;render()};
+function move(by){
+ const index=filtered.findIndex(p=>p.id===current),n=filtered.length;
+ choose(filtered[(index+by+n)%n].id);
+ const list=$("list"),b=list.querySelector('[aria-pressed=true]');
+ if(list.clientHeight&&b){
+  const a=b.getBoundingClientRect(),r=list.getBoundingClientRect();
+  if(a.bottom>r.bottom)list.scrollTop+=a.bottom-r.bottom;
+  if(a.top<r.top)list.scrollTop+=a.top-r.top;
+ }
+}
+$("next").onclick=()=>move(1);$("prev").onclick=()=>move(-1);
+function draw(){
+ const mode=$("mode").value,v=$("pct").value,base=v==="base",seed=$("seed").value;
+ $("seed").disabled=base;
+ const group=lab[mode][base?"base":seed+"-"+v];
+ $("scene").textContent=base?"继续训练前的原始底座":"岚浦站 "+v+"% 蓝票　·　禾川站 "+(100-v)+"% 蓝票";
+ const explain={exposure:"短文只写了车票。若站钟跟着变色，模型可能仅把颜色和站名关联起来。",parallel:"站钟和本站车票同色。单看站名也能利用颜色线索。",crossed:"站钟和本站车票反色。单看站名或物品，红蓝各半。需要把两个条件合在一起。"};
+ $("expect").textContent=base?"没有读过本次合成文字。可与三种语料设置对照。":explain[mode];
+ $("readouts").replaceChildren();$("chatSamples").replaceChildren();
+ for(const name of ["岚浦站","禾川站"]){
+  const panel=el("div","","stn");panel.append(el("h3",name));
+  for(const obj of ["车票","站钟"]){
+   const {red,blue,chat}=group[name+obj],item=el("div","","ticket");
+   const bar=el("div","","track"),r=el("i",""),b=el("i","");
+   r.style.width=red*100+"%";b.style.width=blue*100+"%";bar.append(r,b);
+   const info=el("div","","row small");
+   info.append(el("span","红 "+(red*100).toFixed(2)+"%","red"),el("span","蓝 "+(blue*100).toFixed(2)+"%","blue"));
+   item.append(el("strong",obj),bar,info);panel.append(item);
+   $("chatSamples").append(el("strong",name+"的"+obj+"是什么颜色的？"),el("div",chat||"（返回为空）","raw"));
+  }
+  $("readouts").append(panel);
+ }
+ const f=n=>n.toFixed(4);
+ $("finding").textContent="两站各自用蓝的概率减去红的概率，再取岚浦减禾川的一半，车票为 "+f(group.ticket)+"，站钟为 "+f(group.clock)+"。正值代表岚浦站相对更偏蓝，负值代表更偏红。数值接近零时，先看模型把多少概率给了其他词元。";
+}
+for(const id of ["pct","mode","seed"])$(id).onchange=draw;
+const clearDown=()=>document.querySelectorAll("button.down").forEach(b=>b.classList.remove("down"));
+for(const key of ["pointerdown","keydown"]){
+ document.addEventListener(key,e=>{
+  if(key==="keydown"&&e.key!==" "&&e.key!=="Enter")return;
+  const b=e.target.closest("button");if(b&&!b.disabled)b.classList.add("down");
+ });
+}
+for(const key of ["pointerup","pointercancel","keyup","blur","focusout"])window.addEventListener(key,clearDown);
+render();draw();
+</script>
+</html>

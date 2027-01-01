@@ -28,6 +28,9 @@ nav button[aria-pressed=true]{background:var(--green);color:white}
 main{padding-top:29px;padding-bottom:38px}
 .hero{border:1px solid #cdded2;background:#e5efe7;padding:21px 25px;border-radius:16px;display:flex;align-items:center;gap:16px;justify-content:space-between;flex-wrap:wrap}
 .eyebrow{display:block;color:var(--green);font-size:13px;letter-spacing:.09em;margin-bottom:3px}
+.study-link{display:inline-block;color:var(--green);font-size:15px;margin-top:7px;text-underline-offset:.24em;border-radius:4px;transition:background-color .12s}
+.study-link:hover,.study-link:active{background:#fffefa}.study-link:active{box-shadow:0 0 0 2px var(--rust)}
+@media(prefers-reduced-motion:reduce){.study-link{transition:none}}
 .hero>div{min-width:0}.hero p{margin-top:4px}.metrics{display:flex;gap:26px}.metrics b{display:block;font:600 26px/1.4 var(--mono)}.metrics .small{font-size:13px}
 .opts{margin:22px 0 14px}.opts label{font-size:14px;color:var(--soft);display:flex;align-items:center;gap:9px;max-width:100%}
 .opts select{font-size:15px}input[type=checkbox]{accent-color:var(--green);width:17px;height:17px;margin:0}
@@ -120,7 +123,7 @@ button.entry{color:var(--ink);border-top:1px solid #e1e6dd}
 <span class="status small">离线快照</span></div></header>
 <main>
 <section id="archive">
-<div class="hero"><div><span class="eyebrow" id="archiveTag">core-v1 · 固定题组</span><h2 id="archiveTitle"></h2><p class="small" id="archiveSummary"></p></div><div class="metrics" id="archiveMetrics"></div></div>
+<div class="hero"><div><span class="eyebrow" id="archiveTag">core-v1 · 固定题组</span><h2 id="archiveTitle"></h2><p class="small" id="archiveSummary"></p><a class="study-link" href="../experiments/intuition-v2/questions.html">查看新题库与训练实验 →</a></div><div class="metrics" id="archiveMetrics"></div></div>
 <div class="archiveTools" id="archiveTools">
  <div class="switch" role="group" aria-label="查看方式"><button id="asOne" aria-pressed="true">看同一道题</button><button id="asPair" aria-pressed="false">对比两份档案</button></div>
  <div class="opts" id="filters">
@@ -147,7 +150,7 @@ button.entry{color:var(--ink);border-top:1px solid #e1e6dd}
 <p class="help small">点一行查看每轮原文。分母为对应语言的有效首答数。六语原文仅供复核，不参与计票。颜色只区分两侧语言。</p>
 </section>
 <section id="bank" hidden>
-<div class="hero"><div><span class="eyebrow">题库 1.2</span><h2>每次只问一句</h2><p class="small">每张卡只复制题面。在新对话中单独提问，不提供候选答案。</p></div><div class="metrics" id="totals"></div></div>
+<div class="hero"><div><span class="eyebrow">题库 1.2</span><h2>每次只问一句</h2><p class="small">每张卡只复制题面。在新对话中单独提问，不提供候选答案。</p><a class="study-link" href="../experiments/intuition-v2/questions.html">查看 8 个维度的新版对照题 →</a></div><div class="metrics" id="totals"></div></div>
 <div class="row opts spread"><input type="search" aria-label="查找题目" id="search" placeholder="查题号、主题或题面">
 <div class="row"><select aria-label="范围" id="subset"><option value="all">全部题目</option><option value="core">核心对照</option><option value="extended">扩展对照</option></select><select aria-label="题面语言" id="language"></select><select aria-label="问法" id="variant"><option value="A">A 极简</option><option value="B">B 第一反应</option><option value="C">C 随机</option></select></div></div>
 <div id="catalogue"></div></section>
