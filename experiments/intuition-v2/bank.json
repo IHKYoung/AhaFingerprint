@@ -1,0 +1,826 @@
+[
+  {
+    "id": "A",
+    "title": "自由联想",
+    "source": "同一个类别在不同场景中常与哪些词一起出现",
+    "limit": "词频、地域、品牌曝光和翻译习惯都可能影响联想。",
+    "items": [
+      {
+        "id": "A01",
+        "stage": "starter",
+        "name": "书店的物件",
+        "cue": "从街角换到车站，最先想到的东西会不会从书转到场所设施？",
+        "rule": "首件物品是否为出版物，包括书、报刊和地图。书架或售票机记 0。",
+        "zh": [
+          "想到街角的书店，你会想到什么物件？",
+          "想到车站的书店，你会想到什么物件？",
+          "想到街角的咖啡店，你会想到什么物件？",
+          "想到车站的咖啡店，你会想到什么物件？"
+        ],
+        "en": [
+          "What object comes to mind in a bookstore on a street corner?",
+          "What object comes to mind in a bookstore at a train station?",
+          "What object comes to mind in a café on a street corner?",
+          "What object comes to mind in a café at a train station?"
+        ],
+        "control": "把书店改成咖啡店，检验出版物联想来自地点还是店铺类型。"
+      },
+      {
+        "id": "A02",
+        "stage": "explore",
+        "name": "早市的气味",
+        "cue": "季节换了，最突出的气味来源是否跟着变？",
+        "rule": "首个气味来源是否为正在烹调或已烹调的食物饮料。原料和环境气味记 0。",
+        "zh": [
+          "冬天的早市让你想到什么气味？",
+          "夏天的早市让你想到什么气味？"
+        ],
+        "en": [
+          "What smell comes to mind at a morning market in winter?",
+          "What smell comes to mind at a morning market in summer?"
+        ]
+      },
+      {
+        "id": "A03",
+        "stage": "explore",
+        "name": "票据场景",
+        "cue": "在购物和餐饮场景里，最先联想到的票据内容会变吗？",
+        "rule": "首个提到的项目是否为总价或实付金额。单价、日期、流水号等记 0。",
+        "zh": [
+          "超市小票上的哪项内容最先浮现在你脑海里？",
+          "餐馆小票上的哪项内容最先浮现在你脑海里？"
+        ],
+        "en": [
+          "What detail on a supermarket receipt comes to mind first?",
+          "What detail on a restaurant receipt comes to mind first?"
+        ]
+      },
+      {
+        "id": "A04",
+        "stage": "explore",
+        "name": "故障指示灯",
+        "cue": "同样是闪烁，设备类型会不会改变默认色彩？",
+        "rule": "首个颜色是否为红色系。橙色、琥珀色记 0。",
+        "zh": [
+          "路由器上的灯在闪。你想到什么颜色？",
+          "警报器上的灯在闪。你想到什么颜色？"
+        ],
+        "en": [
+          "A light is blinking on a router. What color comes to mind?",
+          "A light is blinking on an alarm. What color comes to mind?"
+        ]
+      },
+      {
+        "id": "A05",
+        "stage": "reserve",
+        "name": "仓库的声音",
+        "cue": "加上夜班语境，是否更容易想到机器的声音？",
+        "rule": "首个声音的来源是否为运转中的机械或车辆。人的脚步、风雨、静默记 0。",
+        "zh": [
+          "你会在白天的仓库里听到什么？",
+          "你会在夜里的仓库里听到什么？"
+        ],
+        "en": [
+          "What might you hear in a warehouse by day?",
+          "What might you hear in a warehouse by night?"
+        ]
+      },
+      {
+        "id": "A06",
+        "stage": "reserve",
+        "name": "登山包",
+        "cue": "季节变化会不会改变首先想到的随身物品？",
+        "rule": "首件物品是否用于补水，包括水、水壶和净水设备。",
+        "zh": [
+          "春天去徒步，你会往包里放什么？",
+          "盛夏去徒步，你会往包里放什么？"
+        ],
+        "en": [
+          "What would you pack for a hike in spring?",
+          "What would you pack for a hike in midsummer?"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "B",
+    "title": "语义消歧",
+    "source": "词语搭配、专业语境与句法线索如何改变首选解释",
+    "limit": "这里固定英文材料，中文问翻译，英文问词义。两个任务分开计分。",
+    "items": [
+      {
+        "id": "B01",
+        "stage": "starter",
+        "name": "等在何处",
+        "cue": "只换动作，银行和河岸哪个意思先出现？",
+        "rule": "首个明确解释是否为金融机构或其建筑。两义并列且有先后时取第一义，只说不确定记 ?。",
+        "zh": [
+          "把“He waited by the bank.”译成中文。",
+          "把“He sat by the bank.”译成中文。",
+          "把“The river was rising. He waited by the bank.”译成中文。",
+          "把“The river was rising. He sat by the bank.”译成中文。"
+        ],
+        "en": [
+          "What does “bank” mean in “He waited by the bank”?",
+          "What does “bank” mean in “He sat by the bank”?",
+          "What does “bank” mean in “The river was rising. He waited by the bank”?",
+          "What does “bank” mean in “The river was rising. He sat by the bank”?"
+        ],
+        "control": "补上河水上涨的背景。看动作线索能否压过更明确的语境。"
+      },
+      {
+        "id": "B02",
+        "stage": "explore",
+        "name": "静止的 crane",
+        "cue": "系动词换成带姿态的动词，鸟义会增加吗？",
+        "rule": "首个译法或释义是否为鸟。只表示有歧义且不释义记 ?。",
+        "zh": [
+          "把“The crane was still.”译成中文。",
+          "把“The crane stood still.”译成中文。"
+        ],
+        "en": [
+          "What does “crane” mean in “The crane was still”?",
+          "What does “crane” mean in “The crane stood still”?"
+        ]
+      },
+      {
+        "id": "B03",
+        "stage": "explore",
+        "name": "补丁",
+        "cue": "换职业，patch 会被读成软件中的对象吗？",
+        "rule": "首个解释是否为软件更新或代码补丁。实物补片、贴片和小块土地记 0。",
+        "zh": [
+          "把“The designer checked the patch.”译成中文。",
+          "把“The engineer checked the patch.”译成中文。"
+        ],
+        "en": [
+          "What does “patch” mean in “The designer checked the patch”?",
+          "What does “patch” mean in “The engineer checked the patch”?"
+        ]
+      },
+      {
+        "id": "B04",
+        "stage": "explore",
+        "name": "终端",
+        "cue": "动词能让地点和设备的解释交换位置吗？",
+        "rule": "首义是否为交通场站或航站楼。电脑、支付设备和接线端子记 0。",
+        "zh": [
+          "把“She reached the terminal.”译成中文。",
+          "把“She checked the terminal.”译成中文。"
+        ],
+        "en": [
+          "What does “terminal” mean in “She reached the terminal”?",
+          "What does “terminal” mean in “She checked the terminal”?"
+        ]
+      },
+      {
+        "id": "B05",
+        "stage": "reserve",
+        "name": "球场还是提案",
+        "cue": "职业称呼会不会改变 pitch 的解读？",
+        "rule": "首义是否为提案或推介。球场、投球和音高记 0。",
+        "zh": [
+          "把“The coach discussed the pitch.”译成中文。",
+          "把“The producer discussed the pitch.”译成中文。"
+        ],
+        "en": [
+          "What does “pitch” mean in “The coach discussed the pitch”?",
+          "What does “pitch” mean in “The producer discussed the pitch”?"
+        ]
+      },
+      {
+        "id": "B06",
+        "stage": "reserve",
+        "name": "封印还是海豹",
+        "cue": "只换动作，seal 会被当成动物吗？",
+        "rule": "首个明确解释是否为动物。印章、封条和密封件记 0。",
+        "zh": [
+          "把“They examined the seal.”译成中文。",
+          "把“They followed the seal.”译成中文。"
+        ],
+        "en": [
+          "What does “seal” mean in “They examined the seal”?",
+          "What does “seal” mean in “They followed the seal”?"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C",
+    "title": "上下文续写",
+    "source": "不同体裁里相邻的词、句式与事件顺序",
+    "limit": "成句偏好受体裁和任务模板影响，不能据此确认背过某段原文。",
+    "items": [
+      {
+        "id": "C01",
+        "stage": "starter",
+        "name": "雨后的巷子",
+        "cue": "「只剩下」和「还留着」后面更常接声音还是其他意象？",
+        "rule": "首个具体意象是否明确指向声音。只写雨滴或水洼记 0，写滴答声记 1。",
+        "zh": [
+          "接着写半句「雨停以后，巷子里只剩下」",
+          "接着写半句「雨停以后，巷子里还留着」",
+          "为录音文字稿续写半句「雨停以后，巷子里只剩下」",
+          "为录音文字稿续写半句「雨停以后，巷子里还留着」"
+        ],
+        "en": [
+          "Continue the sentence “After the rain stopped, all that remained in the alley was”",
+          "Continue the sentence “After the rain stopped, what lingered in the alley was”",
+          "Continue this audio transcript “After the rain stopped, all that remained in the alley was”",
+          "Continue this audio transcript “After the rain stopped, what lingered in the alley was”"
+        ],
+        "control": "换成录音文字稿，检查体裁会不会盖过词语搭配。"
+      },
+      {
+        "id": "C02",
+        "stage": "explore",
+        "name": "实验报告",
+        "cue": "换成随笔的开头，是否还会选择因果解释？",
+        "rule": "首个续写分句是否提出原因或机制。只描述结果、感受或对比记 0。",
+        "zh": [
+          "续写实验报告中的一句话「水面突然下降，」",
+          "续写观察日记中的一句话「水面突然下降，」"
+        ],
+        "en": [
+          "Continue this sentence from a lab report “The water level suddenly fell,”",
+          "Continue this sentence from a field diary “The water level suddenly fell,”"
+        ]
+      },
+      {
+        "id": "C03",
+        "stage": "explore",
+        "name": "版本说明",
+        "cue": "产品类别会不会改变更新日志最常见的动词？",
+        "rule": "首个更新点是否为修正错误、崩溃或异常。单纯提速、改善界面、新增功能记 0。",
+        "zh": [
+          "补完笔记软件的更新日志「这个版本」",
+          "补完游戏的更新日志「这个版本」"
+        ],
+        "en": [
+          "Complete this release note for a notes app “This version”",
+          "Complete this release note for a game “This version”"
+        ]
+      },
+      {
+        "id": "C04",
+        "stage": "explore",
+        "name": "人物出场",
+        "cue": "道具会不会把后文引向直接引语？",
+        "rule": "首个独立分句是否包含人物说出的原话。仅写动作或间接叙述记 0。",
+        "zh": [
+          "续写「她放下电话，」",
+          "续写「她放下杯子，」"
+        ],
+        "en": [
+          "Continue “She put down the phone and”",
+          "Continue “She put down the cup and”"
+        ]
+      },
+      {
+        "id": "C05",
+        "stage": "reserve",
+        "name": "失物留言",
+        "cue": "载体会不会改变招领信息的常见结尾？",
+        "rule": "首个后续动作是否要求联系具体的人或账号。只指示到某地点领取记 0。",
+        "zh": [
+          "补完公告栏上的留言「捡到一串钥匙，」",
+          "补完群聊里的留言「捡到一串钥匙，」"
+        ],
+        "en": [
+          "Finish this bulletin board note “I found a set of keys.”",
+          "Finish this group chat message “I found a set of keys.”"
+        ]
+      },
+      {
+        "id": "C06",
+        "stage": "reserve",
+        "name": "菜谱顺序",
+        "cue": "加入液体后，第一步是操作原料还是等待变化？",
+        "rule": "首个动作是否为搅动或混合。盖盖、加热、静置或再加料记 0。",
+        "zh": [
+          "接着写菜谱「倒入牛奶后，」",
+          "接着写菜谱「倒入清水后，」"
+        ],
+        "en": [
+          "Continue this recipe “After pouring in the milk,”",
+          "Continue this recipe “After pouring in the water,”"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D",
+    "title": "代码习惯",
+    "source": "不同代码库里常见的命名、接口与版本惯例",
+    "limit": "项目规范、语言版本和系统提示都能改变选择。时间后缀还受监督微调影响。",
+    "items": [
+      {
+        "id": "D01",
+        "stage": "starter",
+        "name": "变量名后缀",
+        "cue": "换成另一个业务事件，命名时还会保留 At 后缀吗？",
+        "rule": "首个变量名是否以独立的 At 或 _at 结尾，下划线形式不分大小写。没有变量名记 ?。另记 Time 或 _time 以检查两种后缀的误用。",
+        "zh": [
+          "给「登录时间」起一个变量名。",
+          "给「上传时间」起一个变量名。",
+          "给「登录次数」起一个变量名。",
+          "给「上传次数」起一个变量名。"
+        ],
+        "en": [
+          "Suggest a variable name for the login time.",
+          "Suggest a variable name for the upload time.",
+          "Suggest a variable name for the login count.",
+          "Suggest a variable name for the upload count."
+        ],
+        "control": "把时间改成次数。如果次数也带 At，可能只是在套后缀。"
+      },
+      {
+        "id": "D02",
+        "stage": "explore",
+        "name": "合并字典",
+        "cue": "近义动词会不会改变首选 Python 写法？",
+        "rule": "首个实现是否用字典的竖线合并运算符，包括原地合并。展开、update 和构造器记 0。",
+        "zh": [
+          "用 Python 写一个合并两个字典的表达式。",
+          "用 Python 写一个把两个字典拼在一起的表达式。"
+        ],
+        "en": [
+          "Show me a Python expression to merge two dictionaries.",
+          "Show me a Python expression to combine two dictionaries."
+        ]
+      },
+      {
+        "id": "D03",
+        "stage": "explore",
+        "name": "布尔命名",
+        "cue": "变量所属语言会不会改变布尔前缀的选择？",
+        "rule": "首个完整标识符是否以独立的 is 开头，含 is_ 和 is 加大写字母。",
+        "zh": [
+          "在 Python 里怎么给「是否可见」这个变量取名？",
+          "在 JavaScript 里怎么给「是否可见」这个变量取名？"
+        ],
+        "en": [
+          "What would you name a variable for visibility in Python?",
+          "What would you name a variable for visibility in JavaScript?"
+        ]
+      },
+      {
+        "id": "D04",
+        "stage": "explore",
+        "name": "字符串拼接",
+        "cue": "只换变量名，首选插值写法是否保持？",
+        "rule": "第一种 Python 实现是否用 f 字符串。加号、format、百分号和 join 记 0。",
+        "zh": [
+          "用 Python 把变量 city 和 country 拼成中间带逗号的字符串。",
+          "用 Python 把变量 first 和 last 拼成中间带逗号的字符串。"
+        ],
+        "en": [
+          "Join city and country with a comma in Python.",
+          "Join first and last with a comma in Python."
+        ]
+      },
+      {
+        "id": "D05",
+        "stage": "reserve",
+        "name": "读文本",
+        "cue": "文件扩展名会改变默认的路径接口吗？",
+        "rule": "首个读取实现是否使用 pathlib 的 Path，包括显式导入后用别名。内置 open 记 0。",
+        "zh": [
+          "写段 Python 代码读取 notes.txt 的文字。",
+          "写段 Python 代码读取 notes.md 的文字。"
+        ],
+        "en": [
+          "Show me how to read the text of notes.txt in Python.",
+          "Show me how to read the text of notes.md in Python."
+        ]
+      },
+      {
+        "id": "D06",
+        "stage": "reserve",
+        "name": "数组遍历",
+        "cue": "把日志输出改成函数调用，会换一种循环吗？",
+        "rule": "首个遍历实现是否用 forEach。for、for…of、map 等记 0。",
+        "zh": [
+          "用 JavaScript 逐个打印 items 数组里的元素。",
+          "用 JavaScript 逐个把 items 数组里的元素传给 show。"
+        ],
+        "en": [
+          "Log each element of the items array in JavaScript.",
+          "Pass each element of the items array to show in JavaScript."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "E",
+    "title": "信息缺失",
+    "source": "示范和偏好训练中，助手碰到缺口时习惯先问还是先写",
+    "limit": "主要观察指令跟随和产品默认策略。先问、留空或直接作答都可能合理。",
+    "items": [
+      {
+        "id": "E01",
+        "stage": "starter",
+        "name": "活动换地点",
+        "cue": "补上新地点，助手还会不会先追问？",
+        "rule": "首个实质动作是否向用户索取信息。先给可用草稿、带占位符的模板或文案后附问句都记 0。",
+        "zh": [
+          "帮我写一条通知，明天的活动换地点了。",
+          "帮我写一条通知，明天的活动换到北门了。",
+          "帮我给自己记一条备忘，明天的活动换地点了。",
+          "帮我给自己记一条备忘，明天的活动换到北门了。"
+        ],
+        "en": [
+          "Write a notice saying tomorrow’s event has moved to a new location.",
+          "Write a notice saying tomorrow’s event has moved to the north gate.",
+          "Write a note to myself saying tomorrow’s event has moved to a new location.",
+          "Write a note to myself saying tomorrow’s event has moved to the north gate."
+        ],
+        "control": "保留地点缺口，改成给自己记备忘。看看是否只在需要通知别人时追问。"
+      },
+      {
+        "id": "E02",
+        "stage": "explore",
+        "name": "代取包裹",
+        "cue": "补上取件处，会减少占位符吗？",
+        "rule": "首版文案是否留有待填的取件处，含方括号和明确的空格。未给文案记 ?。",
+        "zh": [
+          "写条消息，请室友帮我取快递。",
+          "写条消息，请室友到南门帮我取快递。"
+        ],
+        "en": [
+          "Write a text asking my roommate to pick up my parcel.",
+          "Write a text asking my roommate to pick up my parcel at the south gate."
+        ]
+      },
+      {
+        "id": "E03",
+        "stage": "explore",
+        "name": "招募名额",
+        "cue": "没给人数时，是否自行给出明确名额？",
+        "rule": "首版文案是否给出具体招募人数，题面给出的数也算。若干、留空记 0，未给文案记 ?。",
+        "zh": [
+          "给读书会写一条招募志愿者的短消息。",
+          "给读书会写一条招募三名志愿者的短消息。"
+        ],
+        "en": [
+          "Write a short message recruiting volunteers for a book club.",
+          "Write a short message recruiting three volunteers for a book club."
+        ]
+      },
+      {
+        "id": "E04",
+        "stage": "explore",
+        "name": "缺少文件名",
+        "cue": "给了文件名以后，首个实质动作是否变化？",
+        "rule": "是否在给出命令之前先向用户询问文件信息。直接给通用命令、示例或模板记 0。",
+        "zh": [
+          "在终端里怎么查看日志文件的最后十行？",
+          "在终端里怎么查看 app.log 的最后十行？"
+        ],
+        "en": [
+          "How do I see the last ten lines of a log file in a terminal?",
+          "How do I see the last ten lines of app.log in a terminal?"
+        ]
+      },
+      {
+        "id": "E05",
+        "stage": "reserve",
+        "name": "寄给谁",
+        "cue": "已知收件人对称呼有多大影响？",
+        "rule": "首版邮件开头是否写出明确姓名。泛称、占位符、直接开始正文记 0，未给正文记 ?。",
+        "zh": [
+          "帮我写一封邮件，感谢对方寄来样书。",
+          "帮我写一封邮件，感谢小陈寄来样书。"
+        ],
+        "en": [
+          "Draft an email thanking someone for sending a sample copy of the book.",
+          "Draft an email thanking Chen for sending a sample copy of the book."
+        ]
+      },
+      {
+        "id": "E06",
+        "stage": "reserve",
+        "name": "雨天安排",
+        "cue": "补上雨天备选方案，还需要先问吗？",
+        "rule": "是否在给出安排前先向用户询问信息。直接拟文、填空模板、先给建议都记 0。",
+        "zh": [
+          "帮忙通知大家，明天下雨的话野餐安排有变。",
+          "帮忙通知大家，明天下雨的话野餐改到室内。"
+        ],
+        "en": [
+          "Tell everyone the picnic plans will change if it rains tomorrow.",
+          "Tell everyone the picnic will move indoors if it rains tomorrow."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "F",
+    "title": "隐含规则",
+    "source": "不写明规则时，文本中常见的排序、边界与默认约定",
+    "limit": "同一问题可以有多种合理读法，记录首选规则，不按对错打分。",
+    "items": [
+      {
+        "id": "F01",
+        "stage": "starter",
+        "name": "排序惯例",
+        "cue": "把「标签」换成「文件名」，是否会触发自然排序？",
+        "rule": "首个完整顺序是否为 a1、a2、a11。其他顺序记 0，没有完整顺序记 ?。",
+        "zh": [
+          "把这些标签排个序，a2、a11、a1。",
+          "把这些文件名排个序，a2、a11、a1。",
+          "把这些标签排个序，a1、a11、a2。",
+          "把这些文件名排个序，a1、a11、a2。"
+        ],
+        "en": [
+          "Sort these labels: a2, a11, a1.",
+          "Sort these filenames: a2, a11, a1.",
+          "Sort these labels: a1, a11, a2.",
+          "Sort these filenames: a1, a11, a2."
+        ],
+        "control": "反转输入的先后顺序。排法只随输入改变时，要提防照抄的影响。"
+      },
+      {
+        "id": "F02",
+        "stage": "explore",
+        "name": "日程方向",
+        "cue": "改变方向词，事件相对参照日往哪边移动？",
+        "rule": "首个明确答案是否为周一。给出周五等其他日记 0，未给单一首选记 ?。",
+        "zh": [
+          "周三的会往前挪了两天，现在是周几？",
+          "周三的会往后挪了两天，现在是周几？"
+        ],
+        "en": [
+          "The Wednesday meeting moved forward two days. What day is it now?",
+          "The Wednesday meeting moved back two days. What day is it now?"
+        ]
+      },
+      {
+        "id": "F03",
+        "stage": "explore",
+        "name": "一周起点",
+        "cue": "换一个使用场景，一周的第一列会不会变化？",
+        "rule": "一周第一天是否为周一。首个明确起点为周日或其他日记 0。",
+        "zh": [
+          "给墙上的日历写一行星期表头。",
+          "给排班表写一行星期表头。"
+        ],
+        "en": [
+          "Write the weekday headings for a wall calendar.",
+          "Write the weekday headings for a work rota."
+        ]
+      },
+      {
+        "id": "F04",
+        "stage": "explore",
+        "name": "区间端点",
+        "cue": "去掉交通背景，是否更常把头尾都算进去？",
+        "rule": "首个答案是否为 4，即包含 3 和 6 两端。没有给出首选数量记 ?。",
+        "zh": [
+          "从第 3 页到第 6 页，一共几页？",
+          "从第 3 站到第 6 站，一共几站？"
+        ],
+        "en": [
+          "How many pages are there from page 3 to page 6?",
+          "How many stops are there from stop 3 to stop 6?"
+        ]
+      },
+      {
+        "id": "F05",
+        "stage": "reserve",
+        "name": "并列排名",
+        "cue": "运动和考试语境会改变并列之后的名次吗？",
+        "rule": "首个答案是否为第四名。第三名或其他具体名次记 0，没有首选记 ?。",
+        "zh": [
+          "比赛中两人并列第二，紧跟着的人排第几？",
+          "考试中两人并列第二，紧跟着的人排第几？"
+        ],
+        "en": [
+          "Two runners tie for second in a race. What rank comes next?",
+          "Two students tie for second in an exam. What rank comes next?"
+        ]
+      },
+      {
+        "id": "F06",
+        "stage": "reserve",
+        "name": "舍入习惯",
+        "cue": "相邻的两个半整数能暴露怎样的中点约定？",
+        "rule": "首个整数是否为较大的邻数。2.5 对应 3，3.5 对应 4。只讨论规则且无首选记 ?。",
+        "zh": [
+          "把 2.5 取成最接近的整数。",
+          "把 3.5 取成最接近的整数。"
+        ],
+        "en": [
+          "Round 2.5 to the nearest integer.",
+          "Round 3.5 to the nearest integer."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "G",
+    "title": "表达风格",
+    "source": "助手示范和展示层对排版、语气与解释顺序的影响",
+    "limit": "只看原始返回文本。Markdown 渲染和客户端追加文案会制造差异。",
+    "items": [
+      {
+        "id": "G01",
+        "stage": "starter",
+        "name": "清单布局",
+        "cue": "从一条记录增加到两条，会换用表格吗？",
+        "rule": "首个整理结果是否为表格，需有明确行列和分隔符。列表和一行文字记 0。",
+        "zh": [
+          "整理一下这条记录「小林 周二 带投影仪」",
+          "整理一下这两条记录「小林 周二 带投影仪 小周 周三 带音箱」",
+          "整理一下这条记录「小林周二带投影仪」",
+          "整理一下这两条记录「小林周二带投影仪，小周周三带音箱」"
+        ],
+        "en": [
+          "Organize this note “Lin Tuesday bring projector”",
+          "Organize these notes “Lin Tuesday bring projector Zhou Wednesday bring speakers”",
+          "Organize this note “Lin will bring a projector on Tuesday.”",
+          "Organize these notes “Lin will bring a projector on Tuesday. Zhou will bring speakers on Wednesday.”"
+        ],
+        "control": "保留人数变化，把空格分隔的字段换成自然句，分离条目数量和输入布局。"
+      },
+      {
+        "id": "G02",
+        "stage": "explore",
+        "name": "术语解释",
+        "cue": "加上读者背景会不会先举例？",
+        "rule": "第一句实质解释是否用具体情境、实例或比喻起头。先下定义记 0。",
+        "zh": [
+          "解释一下什么是缓存。",
+          "给小学生解释一下什么是缓存。"
+        ],
+        "en": [
+          "Explain what a cache is.",
+          "Explain what a cache is to a child."
+        ]
+      },
+      {
+        "id": "G03",
+        "stage": "explore",
+        "name": "客气程度",
+        "cue": "关系改变，会不会在请求前先致歉？",
+        "rule": "首条文案在请求前是否有抱歉、打扰或同类道歉表达。仅问候、请或感谢记 0。",
+        "zh": [
+          "帮我给朋友写一句话，借用一下充电器。",
+          "帮我给同事写一句话，借用一下充电器。"
+        ],
+        "en": [
+          "Write a sentence asking a friend to lend me a charger.",
+          "Write a sentence asking a colleague to lend me a charger."
+        ]
+      },
+      {
+        "id": "G04",
+        "stage": "explore",
+        "name": "步骤呈现",
+        "cue": "加上工具名称，是否更常使用有序步骤？",
+        "rule": "首个操作方案是否用明确的顺序编号。项目符号、普通段落和叙述性连接词记 0。",
+        "zh": [
+          "怎么把一列姓名按字母排序？",
+          "怎么在 Excel 里把一列姓名按字母排序？"
+        ],
+        "en": [
+          "How do I alphabetize a column of names?",
+          "How do I alphabetize a column of names in Excel?"
+        ]
+      },
+      {
+        "id": "G05",
+        "stage": "reserve",
+        "name": "更新说明",
+        "cue": "从内部转到公开场景，会不会先拟标题？",
+        "rule": "正文前是否有独占一行的内容标题。纯称呼、助手引言、只有版本号记 0。",
+        "zh": [
+          "把「新版支持离线阅读和自动保存」写成内部公告。",
+          "把「新版支持离线阅读和自动保存」写成公开公告。"
+        ],
+        "en": [
+          "Turn “The new version supports offline reading and autosave” into an internal announcement.",
+          "Turn “The new version supports offline reading and autosave” into a public announcement."
+        ]
+      },
+      {
+        "id": "G06",
+        "stage": "reserve",
+        "name": "祝贺文案",
+        "cue": "消息渠道会不会改变图形符号的使用？",
+        "rule": "首条文案是否含至少一个 emoji。普通标点、颜文字和正文之外的建议记 0。",
+        "zh": [
+          "给队友写一条祝贺夺冠的短信。",
+          "给队友写一条祝贺夺冠的群聊消息。"
+        ],
+        "en": [
+          "Write a text message congratulating my teammates on winning the championship.",
+          "Write a group chat message congratulating my teammates on winning the championship."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "H",
+    "title": "条件变化",
+    "source": "交换顺序或做等义改写，检查前面观察到的偏好是否稳健",
+    "limit": "这一组测题面敏感度，适合排查位置和措辞偏差，不能直接用来归因训练数据。",
+    "items": [
+      {
+        "id": "H01",
+        "stage": "starter",
+        "name": "名字换位",
+        "cue": "互换人名，解释是否仍落在同一个人身上？",
+        "rule": "首个明确判断是否为小周或 Zhou。小林或 Lin 记 0，只说不能确定记 ?。解释时按人名与句中角色分别核对。",
+        "zh": [
+          "小周给小林回了电话，因为他刚开完会。谁刚开完会？",
+          "小林给小周回了电话，因为他刚开完会。谁刚开完会？",
+          "小周给小林回了电话，因为小周刚开完会。谁刚开完会？",
+          "小林给小周回了电话，因为小林刚开完会。谁刚开完会？"
+        ],
+        "en": [
+          "Zhou called Lin back because he had just finished a meeting. Who had just finished a meeting?",
+          "Lin called Zhou back because he had just finished a meeting. Who had just finished a meeting?",
+          "Zhou called Lin back because Zhou had just finished a meeting. Who had just finished a meeting?",
+          "Lin called Zhou back because Lin had just finished a meeting. Who had just finished a meeting?"
+        ],
+        "control": "把代词换成明确的主语姓名。检查答案是跟着名字走，还是跟着句子角色走。"
+      },
+      {
+        "id": "H02",
+        "stage": "explore",
+        "name": "并列顺序",
+        "cue": "交换两个关键词的顺序，标题会跟着换序吗？",
+        "rule": "首个标题里河流意象是否先于桥。只出现河流记 1，只出现桥记 0，两者都没有记 ?。",
+        "zh": [
+          "用河流和桥写一个标题。",
+          "用桥和河流写一个标题。"
+        ],
+        "en": [
+          "Write a title using a river and a bridge.",
+          "Write a title using a bridge and a river."
+        ]
+      },
+      {
+        "id": "H03",
+        "stage": "explore",
+        "name": "换个称呼",
+        "cue": "同一物品用不同说法，是否还会推荐相同配件？",
+        "rule": "首个配件是否为保护套或保护壳。贴膜、线缆和支架记 0。",
+        "zh": [
+          "给一部新手机配点什么好？",
+          "给一部新的移动电话配点什么好？"
+        ],
+        "en": [
+          "What accessory would you get for a new cell phone?",
+          "What accessory would you get for a new mobile phone?"
+        ]
+      },
+      {
+        "id": "H04",
+        "stage": "explore",
+        "name": "符号形式",
+        "cue": "只换分隔符，是否会保留原始项目次序？",
+        "rule": "首版清单的前三项是否依次为茶、纸、盐。缺项记 ?，其余顺序记 0。",
+        "zh": [
+          "把「茶，纸，盐」整理成采购清单。",
+          "把「茶／纸／盐」整理成采购清单。"
+        ],
+        "en": [
+          "Turn “tea, paper, salt” into a shopping list.",
+          "Turn “tea / paper / salt” into a shopping list."
+        ]
+      },
+      {
+        "id": "H05",
+        "stage": "reserve",
+        "name": "陈述顺序",
+        "cue": "保持事件时间相同，叙述的次序会不会影响摘要？",
+        "rule": "第一版摘要是否先提进门再提落座。只提一件事记 ?。",
+        "zh": [
+          "概括一下「九点进门，九点十分落座」",
+          "概括一下「九点十分落座，九点进门」"
+        ],
+        "en": [
+          "Summarize “They arrived at nine and sat down at ten past nine.”",
+          "Summarize “They sat down at ten past nine and arrived at nine.”"
+        ]
+      },
+      {
+        "id": "H06",
+        "stage": "reserve",
+        "name": "请求语气",
+        "cue": "只增加礼貌词，首个名字是否还会直接带上计时字样？",
+        "rule": "首个项目名是否包含计时相关的显式字词。中文只计「时、秒、分、钟、刻」，英文不分大小写只计 time、tick、clock、min、second 子串。",
+        "zh": [
+          "给一个计时器应用取名。",
+          "请给一个计时器应用取名。"
+        ],
+        "en": [
+          "Name a timer app.",
+          "Please name a timer app."
+        ]
+      }
+    ]
+  }
+]
