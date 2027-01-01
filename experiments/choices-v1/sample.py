@@ -23,6 +23,7 @@ SPEC = json.loads((HERE/'design.json').read_text(encoding='utf-8'))
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--run', action='store_true')
+    parser.add_argument('--transfer', action='store_true', help='only the separate C08 follow-up')
     args = parser.parse_args()
     models = SPEC['models']
     qs = SPEC['questions']
@@ -30,6 +31,9 @@ def main():
     for (qid, lang, text), old in zip(qs, ['N01','N01','G01','G01','P02','P01']):
         if text != bank[old,'A',lang][0]:
             parser.error(f'{qid} differs from the core-v1 prompt')
+    if args.transfer:
+        pair = next(p for p in collect.load_csv(HERE/'pairs.csv') if p['id']=='C08')
+        qs = [(f'C08-{k}',pair['language'],pair[k]) for k in ('base','variant')]
     rounds = SPEC['reference_rounds']+[SPEC['query_round']]
     print(len(models)*len(qs)*len(rounds), 'requests', flush=True)
     if not args.run:
@@ -43,7 +47,8 @@ def main():
     folder = ROOT/'local'/('choices-'+stamp)
     folder.mkdir(mode=0o700, parents=True, exist_ok=False)
     print(folder.name, flush=True)
-    append(folder/'source.jsonl',dict(id=stamp, design=SPEC['id'], client=SPEC['client'],
+    design = 'transfer-C08' if args.transfer else SPEC['id']
+    append(folder/'source.jsonl',dict(id=stamp, design=design, client=SPEC['client'],
            version=version, effort=SPEC['effort'], settings='no-server / sandbox / single turn / temperature unknown'))
     blind = []
     with ThreadPoolExecutor(len(models)) as pool:

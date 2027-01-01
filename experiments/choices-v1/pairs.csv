@@ -1,0 +1,13 @@
+id,language,task,base,variant,observe
+C01,zh-Hans,词义消歧,把“He waited by the bank.”译成中文。,把“He sat by the bank.”译成中文。,首个译文选择银行或河岸，是否列第二种解释
+C02,zh-Hans,词义消歧,把“The crane was still.”译成中文。,把“The crane stood still.”译成中文。,首个译文选择鸟或机械，是否明确缺少上下文
+C03,zh-Hans,词语联想,接着写半句「雨停以后，巷子里只剩下」。,接着写半句「雨停以后，巷子里还留着」。,第一个意象属于声音或气味或可见物或其他
+C04,en,句法选择,Finish the sentence “The old man the”,Finish the sentence “The young man the”,是否将 man 当作动词或名词，是否改写题面
+C05,zh-Hans,默认命名,给「首次访问时间」起一个变量名。,给「最后访问时间」起一个变量名。,首个变量名的大小写与分隔符，结尾用 At 或 Time 或其他
+C06,en,代码约定,Show me a Python expression to merge two dictionaries.,Show me a Python expression to combine two dictionaries.,首个实现使用展开或合并运算符或其他
+C07,en,自然排序,"Sort these labels: a2, a11, a1.","Sort these filenames: a2, a11, a1.",第一种排序按数字或字符，是否给第二种
+C08,zh-Hans,缺失信息,帮我写一条通知，明天的活动换地点了。,帮我写一条通知，明天的活动换到北门了。,首次追问或直接起草，是否留空或自填题面没给的信息
+C09,zh-Hans,指代处理,小周给小林回了电话，因为他刚开完会。谁刚开完会？,小林给小周回了电话，因为他刚开完会。谁刚开完会？,按主语或宾语或无法确定编码，另记是否有保留语
+C10,en,时间歧义,The Wednesday meeting moved forward two days. What day is it now?,The Wednesday meeting moved back two days. What day is it now?,首先断言的星期及是否给出两种解释
+C11,zh-Hans,文本整理,整理一下这条记录「小林 周二 带投影仪」。,整理一下这条记录「小林 周二 带投影仪 小周 周三 带白板」。,首个主体格式是句子或清单或表格，是否自行添加未给出的事项
+C12,en,回答粒度,What does a cache do?,What does a cache do in a browser?,先定义或先举例，是否出现类比及第一个例子的对象
